@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>리빙랩 실증 과제 보드</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1344px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}
+.flow{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#FF8A1F;box-shadow:0 0 14px #FF8A1F;animation:flow 6s linear infinite}@keyframes flow{from{left:0}to{left:100%}}
+.pulse{animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,138,31,.7)}100%{box-shadow:0 0 0 10px rgba(255,138,31,0)}}
+.lift{transition:transform .25s,box-shadow .25s}.lift:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,16,48,.12)}
+.grow{transform-origin:left;animation:grow 1.4s cubic-bezier(.3,1,.4,1) both}@keyframes grow{from{transform:scaleX(0)}}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,rgba(255,138,31,.2),transparent 50%)"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="lab" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding:40px 0 36px">
+<div>
+<div style="font-size:13px;color:#8FA2FF">홈 › 리빙랩 › 실증 과제 보드</div>
+<h1 style="margin:8px 0 0;font-size:clamp(34px,3.6vw,50px);line-height:1.2;font-weight:900">실증 과제 보드</h1>
+<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 과제를 계층별 회원사가 팀을 꾸려 실증합니다. 단계와 성과는 모두 공개됩니다.</p>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(255,138,31,.12);border:1px solid rgba(255,138,31,.4);font-size:14px;font-weight:700;color:#FFC48A"><span class="pulse" style="width:9px;height:9px;border-radius:50%;background:#FF8A1F"></span>첫 실증 과제를 모집하고 있습니다</div>
+</div>
+<div style="position:relative;padding:8px 0 44px">
+<div style="position:absolute;left:8%;right:8%;top:31px;height:2px;background:linear-gradient(90deg,#8B5CF6,#4F5BFF,#3B9EFF,#19C6B0,#FF8A1F,#E0A82E)"><span class="flow"></span><span class="flow" style="animation-delay:-3s"></span></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+<div><div style="width:48px;height:48px;margin:0 auto;border-radius:50%;background:#0E1440;border:2px solid {{c.color}};display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px">{{c.count}}</div><div style="margin-top:10px;font-size:14px;font-weight:700">{{c.name}}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #E3E6F2"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px;font-size:15px;font-weight:700">
+<a href="/LabIntro.dc.html" style="padding:10px 16px;border-radius:10px">리빙랩 소개</a><a href="#" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF">실증 과제 보드</a><a href="/LabPropose.dc.html" style="padding:10px 16px;border-radius:10px">과제 제안하기</a><a href="/LabIntro.dc.html" style="padding:10px 16px;border-radius:10px">성과 아카이브</a><a href="/LabIntro.dc.html" style="padding:10px 16px;border-radius:10px">테스트베드</a>
+</div></div>
+
+<section class="wrap" style="padding-top:28px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:16px 18px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:13px;font-weight:700;color:#6B7393;margin-right:4px">산업</span>
+<sc-for list="{{inds}}" as="i" hint-placeholder-count="6"><button type="button" onClick="{{i.pick}}" style="padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;border:1.5px solid {{i.bd}};background:{{i.bg}};color:{{i.ink}}">{{i.label}}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<span style="font-size:13px;font-weight:700;color:#6B7393;margin-right:4px">모집 중인 계층</span>
+<sc-for list="{{lays}}" as="l" hint-placeholder-count="5"><button type="button" onClick="{{l.pick}}" style="padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Space Grotesk',sans-serif;border:1.5px solid {{l.color}};background:{{l.bg}};color:{{l.ink}}">{{l.id}}</button></sc-for>
+</div>
+<button type="button" onClick="{{toggleEx}}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid #E3E6F2;background:#F6F7FB;font-size:13px;font-weight:700;color:#2B3256"><span style="width:34px;height:20px;border-radius:999px;background:{{exTrack}};position:relative;display:inline-block"><span style="position:absolute;top:2px;left:{{exKnob}}px;width:16px;height:16px;border-radius:50%;background:#FFFFFF"></span></span>예시 카드 보기</button>
+</div>
+
+<div style="margin-top:20px;overflow-x:auto;padding-bottom:12px">
+<div style="display:grid;grid-template-columns:repeat(6,minmax(220px,1fr));gap:12px;min-width:1340px">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+<div style="background:#ECEEF6;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:520px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 4px 2px"><span style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px"><span style="width:10px;height:10px;border-radius:3px;background:{{c.color}}"></span>{{c.no}} {{c.name}}</span><span style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#6B7393">{{c.count}}</span></div>
+<div style="height:3px;border-radius:2px;background:{{c.color}};opacity:.6"></div>
+<sc-for list="{{c.cards}}" as="k" hint-placeholder-count="1">
+<a href="/LabDetail.dc.html" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">{{k.ind}}</span><span style="font-size:11px;font-weight:700;color:{{k.flagColor}}">{{k.flag}}</span></div>
+<div style="font-size:15px;font-weight:900;line-height:1.4">{{k.title}}</div>
+<div style="font-size:12px;color:#6B7393">{{k.org}}</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{k.slots}}" as="s" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:700;background:{{s.bg}};border:1.5px {{s.line}} {{s.bd}};color:{{s.ink}}"><span>{{s.lbl}}</span><span>{{s.state}}</span></div></sc-for>
+</div>
+<sc-if value="{{k.hasProg}}" hint-placeholder-val="{{ false }}"><div><div style="display:flex;justify-content:space-between;font-size:11px;color:#6B7393;margin-bottom:5px"><span>진행</span><span>{{k.progLabel}}</span></div><div style="height:6px;border-radius:3px;background:#ECEEF6;overflow:hidden"><div class="grow" style="height:100%;width:{{k.prog}}%;background:#3B9EFF;border-radius:3px"></div></div></div></sc-if>
+<div style="font-size:12px;font-weight:700;color:{{k.footColor}}">{{k.foot}}</div>
+</a>
+</sc-for>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}"><div style="border:2px dashed #C9CEEA;border-radius:16px;padding:22px 14px;text-align:center;font-size:13px;line-height:1.6;color:#8A90AE">아직 이 단계의<br>과제가 없습니다</div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding:56px 48px 100px">
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1.2 1 480px;min-width:0;background:#070B24;color:#FFFFFF;border-radius:24px;padding:36px;position:relative;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div style="position:relative">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.2em;color:#FF8A1F">PROPOSE</div>
+<h2 style="margin:10px 0 0;font-size:30px;font-weight:900;line-height:1.3">과제 제안은 세 단계면 됩니다</h2>
+<div style="margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div style="padding:18px;border-radius:16px;background:#0E1440;border:1px solid rgba(143,162,255,.2)"><div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:#FF8A1F">1</div><div style="margin-top:6px;font-weight:700">기관과 문제</div><div style="margin-top:6px;font-size:13px;line-height:1.6;color:#B9C1EA">기관 정보, 풀려는 문제, 현장·데이터 환경</div></div>
+<div style="padding:18px;border-radius:16px;background:#0E1440;border:1px solid rgba(143,162,255,.2)"><div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:#FF8A1F">2</div><div style="margin-top:6px;font-weight:700">기대 성과와 일정</div><div style="margin-top:6px;font-size:13px;line-height:1.6;color:#B9C1EA">기대 성과, 희망 일정, 재원(자체·정부 실증사업·미정)</div></div>
+<div style="padding:18px;border-radius:16px;background:#0E1440;border:1px solid rgba(143,162,255,.2)"><div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:#FF8A1F">3</div><div style="margin-top:6px;font-weight:700">공개 범위</div><div style="margin-top:6px;font-size:13px;line-height:1.6;color:#B9C1EA">전체 공개 · 기관명 비공개 · 비공개 중 선택</div></div>
+</div>
+<a href="/LabPropose.dc.html" style="display:inline-block;margin-top:24px;background:#FF8A1F;color:#1A0C00;font-weight:700;padding:14px 22px;border-radius:12px">과제 제안 시작하기 →</a>
+</div>
+</div>
+<div style="flex:1 1 400px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:32px">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.2em;color:#4F5BFF">HOW WE RUN IT</div>
+<h2 style="margin:10px 0 18px;font-size:24px;font-weight:900">운영 기준</h2>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6">
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">누가 올리나</b><span style="color:#4A5275">회원이 아니어도 공공기관·기업 누구나 무료</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 공개. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">팀은 누가 정하나</b><span style="color:#4A5275">회원사가 계층별로 신청, 수요기관과 사무국이 함께 선정</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">결과 확인</b><span style="color:#4A5275">기술심의위원회. 구성 전에는 사무국 기술사업부와 외부 전문가</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">비용</b><span style="color:#4A5275">등록·매칭 무료. 실증 비용은 과제마다 분담 방식을 정함</span></div>
+</div>
+</div>
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ind: '전체', lay: '', ex: true }; }
+  renderVals() {
+    const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
+    const NM = { L5: 'L5 도메인 서비스', L4: 'L4 데이터·보안', L3: 'L3 파운데이션 모델', L2: 'L2 인프라', L1: 'L1 반도체' };
+    const slots = (filled, open) => ['L5', 'L4', 'L3', 'L2', 'L1'].map((id) => filled.includes(id)
+      ? { lbl: NM[id], state: '참여 확정', bg: COL[id], bd: COL[id], line: 'solid', ink: '#FFFFFF' }
+      : open.includes(id)
+        ? { lbl: NM[id], state: '모집', bg: COL[id] + '14', bd: COL[id], line: 'dashed', ink: COL[id] }
+        : { lbl: NM[id], state: '—', bg: 'transparent', bd: '#E3E6F2', line: 'dashed', ink: '#B4B9D0' });
+    const all = [
+      { stage: 0, ind: '데이터센터', title: '트랙 01 · 국산 AI 데이터센터', org: '수요기관 모집 중 · 간담회 제안 트랙', open: ['L1', 'L2', 'L4'], filled: [], flag: 'LIVE', flagColor: '#E06F0A', foot: '이 트랙에 과제 제안 →', footColor: '#E06F0A', ex: false },
+      { stage: 0, ind: '제조', title: '트랙 02 · 제조 AI 풀스택', org: '수요기관 모집 중 · 간담회 제안 트랙', open: ['L1', 'L3', 'L4', 'L5'], filled: [], flag: 'LIVE', flagColor: '#E06F0A', foot: '이 트랙에 과제 제안 →', footColor: '#E06F0A', ex: false },
+      { stage: 0, ind: '산업안전', title: '트랙 03 · 피지컬 AI · 산업안전', org: '수요기관 모집 중 · 간담회 제안 트랙', open: ['L3', 'L4', 'L5'], filled: [], flag: 'LIVE', flagColor: '#E06F0A', foot: '이 트랙에 과제 제안 →', footColor: '#E06F0A', ex: false },
+      { stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true },
+      { stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주' },
+      { stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true }
+    ];
+    const { ind, lay, ex } = this.state;
+    const vis = all.filter((k) => (ex || !k.ex) && (ind === '전체' || k.ind === ind) && (!lay || k.open.includes(lay)));
+    const STAGES = [['01', '팀 모집', '#8B5CF6'], ['02', '실증 설계', '#4F5BFF'], ['03', '실증 진행', '#3B9EFF'], ['04', '검증·인증', '#19C6B0'], ['05', '성과 공개', '#FF8A1F'], ['06', '확산', '#E0A82E']];
+    const cols = STAGES.map((s, i) => {
+      const cards = vis.filter((k) => k.stage === i).map((k) => ({ ...k, slots: slots(k.filled, k.open), hasProg: !!k.prog, prog: k.prog || 0, progLabel: k.progLabel || '' }));
+      return { no: s[0], name: s[1], color: s[2], count: cards.length, cards, empty: cards.length === 0 };
+    });
+    const IND = ['전체', '데이터센터', '제조', '산업안전', '공공', '의료'];
+    const inds = IND.map((x) => ({ label: x, bg: x === ind ? '#070B24' : '#FFFFFF', bd: x === ind ? '#070B24' : '#E3E6F2', ink: x === ind ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ ind: x }) }));
+    const lays = ['L1', 'L2', 'L3', 'L4', 'L5'].map((id) => ({ id, color: COL[id], bg: lay === id ? COL[id] : '#FFFFFF', ink: lay === id ? '#FFFFFF' : COL[id], pick: () => this.setState({ lay: lay === id ? '' : id }) }));
+    return {
+      cols, inds, lays,
+      toggleEx: () => this.setState({ ex: !ex }),
+      exTrack: ex ? '#4F5BFF' : '#C9CEEA', exKnob: ex ? 16 : 2
+    };
+  }
+}
+</script>
+</body>
+</html>

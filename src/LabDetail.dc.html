@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>과제 상세 — 제조 AI 풀스택</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}input,textarea{font:inherit}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}.pulse{animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,138,31,.7)}100%{box-shadow:0 0 0 12px rgba(255,138,31,0)}}
+.slb{transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}.bob{animation:bob 2.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}.dash{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-16}}
+.grow{transform-origin:left;animation:grow 1.4s cubic-bezier(.3,1,.4,1) both}@keyframes grow{from{transform:scaleX(0)}}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,138,31,.22),transparent 50%)"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="lab" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:18px 0 40px">
+<div style="font-size:13px;color:#8FA2FF"><a href="/LabIntro.dc.html">리빙랩</a> › <a href="/LivingLab.dc.html">실증 과제 보드</a> › 트랙 02</div>
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700"><span style="padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)">제조</span><span style="padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)">전체 공개</span><span style="display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(255,138,31,.16);color:#FFC48A"><span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#FF8A1F"></span>수요기관 · 회원사 모집 중</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:14px">
+<div><div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#8FA2FF">TRACK 02</div><h1 style="margin:6px 0 0;font-size:clamp(34px,3.6vw,50px);font-weight:900;letter-spacing:-.02em">제조 AI 풀스택</h1><p style="margin:10px 0 0;font-size:17px;color:#B9C1EA">제조 데이터 + AI 모델 + AI 가속기 + 산업 자동화</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="/LabPropose.dc.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:14px 20px;border-radius:12px">수요기관으로 과제 제안</a><a href="#slots" style="border:1px solid rgba(255,255,255,.3);padding:13px 18px;border-radius:12px;font-weight:700">계층 슬롯 참여 신청</a></div>
+</div>
+<div style="margin-top:34px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+<div><div style="height:8px;border-radius:4px;background:#8B5CF6"></div><div style="margin-top:8px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px"><span class="pulse" style="width:8px;height:8px;border-radius:50%;background:#FF8A1F"></span>① 팀 모집 · 지금</div></div>
+<div><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12)"></div><div style="margin-top:8px;font-size:13px;color:#8F98C6">② 실증 설계</div></div>
+<div><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12)"></div><div style="margin-top:8px;font-size:13px;color:#8F98C6">③ 실증 진행</div></div>
+<div><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12)"></div><div style="margin-top:8px;font-size:13px;color:#8F98C6">④ 검증·인증</div></div>
+<div><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12)"></div><div style="margin-top:8px;font-size:13px;color:#8F98C6">⑤ 성과 공개</div></div>
+<div><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.12)"></div><div style="margin-top:8px;font-size:13px;color:#8F98C6">⑥ 확산</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:40px;padding-bottom:100px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<div style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:30px">
+<div style="font-size:13px;font-weight:700;color:#4F5BFF">문제 정의</div>
+<h2 style="margin:8px 0 0;font-size:24px;font-weight:900">제조 데이터를 현장 AI로, 그리고 수출 모델로</h2>
+<p style="margin:14px 0 0;font-size:15px;line-height:1.8;color:#4A5275">간담회에서 제조 분야 기업들은 제조 특화 모델과 가속기를 결합하고, PoC 이후 실제 사업화로 이어지는 구조가 필요하다고 말했습니다. 이 트랙은 제조 데이터 · AI 모델 · AI 가속기 · 산업 자동화를 한 팀으로 묶어 현장에서 검증합니다.</p>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+<div style="padding:16px;border-radius:14px;background:#F6F7FB"><div style="font-weight:900">제조현장 적용</div><div style="margin-top:4px;font-size:13px;color:#6B7393">실제 생산 라인에서 동작 확인</div></div>
+<div style="padding:16px;border-radius:14px;background:#F6F7FB"><div style="font-weight:900">공정 운영 최적화</div><div style="margin-top:4px;font-size:13px;color:#6B7393">품질·공정 데이터로 운영 개선</div></div>
+<div style="padding:16px;border-radius:14px;background:#F6F7FB"><div style="font-weight:900">제조 운영기술 수출</div><div style="margin-top:4px;font-size:13px;color:#6B7393">검증 결과를 수출 패키지로</div></div>
+</div>
+</div>
+
+<div id="slots" style="background:#070B24;color:#FFFFFF;border-radius:24px;padding:30px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px"><div><div style="font-size:13px;font-weight:700;color:#FFC48A">풀스택 구성도</div><h2 style="margin:8px 0 0;font-size:24px;font-weight:900">필요한 계층 4개, 모두 모집 중</h2></div><div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700">0<span style="color:#5A6396"> / 4</span></div></div>
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<div style="flex:1 1 280px;min-width:0">
+<svg viewBox="0 0 320 330" role="img" aria-label="필요 계층이 점선으로 비어 있는 풀스택 구성도, 선택한 계층이 앞으로 나옴" style="display:block;width:100%;height:auto">
+<g class="slb" style="transform:translate({{x1}}px,0);opacity:{{o1}}"><polygon points="80,262 160,302 160,318 80,278" fill="#6D3FE0"/><polygon points="160,302 240,262 240,278 160,318" fill="#5530B8"/><polygon points="160,222 240,262 160,302 80,262" fill="#8B5CF6" fill-opacity=".25" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="6 5" class="dash"/></g>
+<g class="slb" style="opacity:.18"><polygon points="80,212 160,252 160,268 80,228" fill="#3B45D9"/><polygon points="160,252 240,212 240,228 160,268" fill="#2E36B0"/><polygon points="160,172 240,212 160,252 80,212" fill="#4F5BFF"/></g>
+<g class="slb" style="transform:translate({{x3}}px,0);opacity:{{o3}}"><polygon points="80,162 160,202 160,218 80,178" fill="#2A7FDB"/><polygon points="160,202 240,162 240,178 160,218" fill="#1F63B3"/><polygon points="160,122 240,162 160,202 80,162" fill="#3B9EFF" fill-opacity=".25" stroke="#3B9EFF" stroke-width="2" stroke-dasharray="6 5" class="dash"/></g>
+<g class="slb" style="transform:translate({{x4}}px,0);opacity:{{o4}}"><polygon points="80,112 160,152 160,168 80,128" fill="#12A08F"/><polygon points="160,152 240,112 240,128 160,168" fill="#0D7D70"/><polygon points="160,72 240,112 160,152 80,112" fill="#19C6B0" fill-opacity=".25" stroke="#19C6B0" stroke-width="2" stroke-dasharray="6 5" class="dash"/></g>
+<g class="slb" style="transform:translate({{x5}}px,0);opacity:{{o5}}"><polygon points="80,62 160,102 160,118 80,78" fill="#E06F0A"/><polygon points="160,102 240,62 240,78 160,118" fill="#B85A08"/><polygon points="160,22 240,62 160,102 80,62" fill="#FF8A1F" fill-opacity=".25" stroke="#FF8A1F" stroke-width="2" stroke-dasharray="6 5" class="dash"/></g>
+</svg>
+</div>
+<div style="flex:1.2 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{s.pick}}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px {{s.line}} {{s.color}};background:{{s.bg}};color:#FFFFFF;opacity:{{s.op}}">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:{{s.color}};width:26px">{{s.id}}</span><span style="flex:1"><b>{{s.role}}</b><br><span style="font-size:12px;color:#8F98C6">{{s.layer}}</span></span><span style="font-size:12px;font-weight:700;color:{{s.color}}">{{s.state}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:30px">
+<div style="font-size:13px;font-weight:700;color:#4F5BFF">성공 기준 (KPI)</div>
+<h2 style="margin:8px 0 0;font-size:24px;font-weight:900">② 실증 설계 단계에서 수요기관과 함께 정합니다</h2>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<div style="padding:18px;border-radius:16px;border-top:4px solid #3B9EFF;background:#F6F7FB"><div style="font-weight:900">성능</div><div style="margin-top:4px;font-size:13px;color:#6B7393">처리량 · 응답 지연 · 정확도</div><div style="margin-top:12px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#C9CEEA">[목표값]</div></div>
+<div style="padding:18px;border-radius:16px;border-top:4px solid #19C6B0;background:#F6F7FB"><div style="font-weight:900">경제성</div><div style="margin-top:4px;font-size:13px;color:#6B7393">총소유비용 · 전력비</div><div style="margin-top:12px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#C9CEEA">[목표값]</div></div>
+<div style="padding:18px;border-radius:16px;border-top:4px solid #FF8A1F;background:#F6F7FB"><div style="font-weight:900">신뢰성</div><div style="margin-top:4px;font-size:13px;color:#6B7393">망분리 가동 · 가용성</div><div style="margin-top:12px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#C9CEEA">[목표값]</div></div>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:30px">
+<div style="font-size:13px;font-weight:700;color:#4F5BFF">진행 로그</div>
+<div style="margin-top:16px;position:relative;padding-left:26px;border-left:2px solid #E3E6F2;display:flex;flex-direction:column;gap:22px">
+<div style="position:relative"><span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#FF8A1F;border:3px solid #FFFFFF;box-shadow:0 0 0 2px #FF8A1F"></span><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#E06F0A;font-weight:700">[보드 공개일]</div><div style="margin-top:4px;font-weight:900">수요기관 · 회원사 모집 시작</div><div style="margin-top:4px;font-size:14px;color:#6B7393">실증 과제 보드에 트랙 공개</div></div>
+<div style="position:relative"><span style="position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:#4F5BFF;border:3px solid #FFFFFF;box-shadow:0 0 0 2px #4F5BFF"></span><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#4F5BFF;font-weight:700">2026.11.19</div><div style="margin-top:4px;font-weight:900">AI풀스택 정책 간담회에서 공동사업 구조로 도출</div><div style="margin-top:4px;font-size:14px;color:#6B7393">참여 기업 발언을 바탕으로 정리한 예상 구성</div></div>
+</div>
+</div>
+</div>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:22px;padding:24px">
+<div style="font-weight:900;font-size:17px">과제 요약</div>
+<div style="margin-top:14px;display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:14px"><span style="color:#6B7393">구분</span><b>리빙랩 트랙</b><span style="color:#6B7393">산업</span><b>제조</b><span style="color:#6B7393">단계</span><b>① 팀 모집</b><span style="color:#6B7393">실증 기간</span><b>8~12주 (예정)</b><span style="color:#6B7393">공개 범위</span><b>전체 공개</b></div>
+</div>
+<div style="background:#FFFFFF;border:2px solid {{selColor}};border-radius:22px;padding:24px">
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<div style="font-size:12px;font-weight:700;color:{{selColor}}">{{selId}} 슬롯 참여 신청</div>
+<div style="margin-top:4px;font-weight:900;font-size:18px">{{selRole}}</div>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">회원사</span><input type="text" placeholder="회사명" style="padding:11px 12px;border-radius:10px;border:1px solid #D5D9EA"></label>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">제안 솔루션</span><textarea rows="3" placeholder="이 계층에서 무엇을 맡을지" style="padding:11px 12px;border-radius:10px;border:1px solid #D5D9EA;resize:vertical"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:700">투입 자원</span><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:13px"><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input type="checkbox">장비</label><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input type="checkbox">인력</label><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input type="checkbox">테스트베드</label></div></div>
+<button type="button" onClick="{{apply}}" style="margin-top:4px;padding:13px;border-radius:12px;border:none;background:#070B24;color:#FFFFFF;font-weight:700">참여 신청 보내기</button>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:10px 0"><div style="width:52px;height:52px;margin:0 auto;border-radius:50%;background:#19C6B0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">✓</div><div style="margin-top:12px;font-weight:900">{{selId}} 참여 신청을 보냈습니다</div><div style="margin-top:6px;font-size:13px;color:#6B7393">수요기관과 사무국이 함께 검토합니다</div><button type="button" onClick="{{reset}}" style="margin-top:14px;padding:9px 14px;border-radius:10px;border:1px solid #D5D9EA;background:#FFFFFF;font-weight:700">다른 계층 보기</button></div></sc-if>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:22px;padding:24px">
+<div style="font-weight:900;font-size:17px">간담회에서 관련 요구를 낸 기업</div>
+<div style="margin-top:4px;font-size:12px;color:#8A90AE">참여 확정이 아닙니다</div>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div><b>심플랫폼</b><div style="font-size:13px;color:#6B7393">제조 특화 모델·가속기 결합 → 제조 운영 모델 수출</div></div>
+<div><b>핑거</b><div style="font-size:13px;color:#6B7393">제조 AI 협력 및 경험 공유</div></div>
+<div><b>산업 자동화 기업</b><div style="font-size:13px;color:#6B7393">PoC 이후 사업화 연계 (기업명 확인 중)</div></div>
+</div>
+</div>
+</aside>
+</div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 'L3', sent: false }; }
+  renderVals() {
+    const S = [
+      { id: 'L5', role: '산업 자동화', layer: 'L5 도메인 서비스', color: '#FF8A1F', need: true },
+      { id: 'L4', role: '제조 데이터', layer: 'L4 데이터·보안', color: '#19C6B0', need: true },
+      { id: 'L3', role: 'AI 모델', layer: 'L3 파운데이션 모델', color: '#3B9EFF', need: true },
+      { id: 'L2', role: '필요 시 협의', layer: 'L2 인프라', color: '#4F5BFF', need: false },
+      { id: 'L1', role: 'AI 가속기', layer: 'L1 반도체', color: '#8B5CF6', need: true }
+    ];
+    const { sel, sent } = this.state;
+    const cur = S.find((s) => s.id === sel) || S[2];
+    const slots = S.map((s) => ({ ...s, state: s.need ? (s.id === sel ? '선택됨' : '모집') : '선택', line: s.need ? 'dashed' : 'dotted', bg: s.id === sel ? s.color + '33' : 'transparent', op: s.need ? 1 : 0.55, pick: () => this.setState({ sel: s.id, sent: false }) }));
+    const x = (id) => (sel === id ? 22 : 0);
+    const o = (id) => (sel === id ? 1 : 0.55);
+    return {
+      slots, x1: x('L1'), x3: x('L3'), x4: x('L4'), x5: x('L5'), o1: o('L1'), o3: o('L3'), o4: o('L4'), o5: o('L5'),
+      selId: cur.id, selRole: cur.role + ' · ' + cur.layer, selColor: cur.color,
+      showForm: !sent, sent,
+      apply: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

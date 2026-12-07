@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""src/*.dc.html(디자인 시안 원본)을 정적 웹사이트 HTML로 변환합니다.
+
+사용법:  python3 tools/build.py
+결과:    저장소 루트에 index.html 등 페이지, assets/components.js 생성
+이후 사전 렌더링(검색 노출·빠른 첫 화면):  python3 tools/prerender.py
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'src'
+
+SITE_NAME = '(사)글로벌AI풀스택협회 GAIFA'
+SITE_URL = 'https://gaifa.or.kr'  # 공유 미리보기(og:url·og:image)와 sitemap.xml에 쓰입니다
+
+# 원본 파일 → 배포 파일, 페이지 제목, 설명
+PAGES = {
+    'Main': ('index.html', '글로벌AI풀스택협회 GAIFA', 'AI 반도체부터 인프라·클라우드, AI 모델, 데이터, 산업 응용까지 — 한국 AI 기업이 하나의 풀스택으로 결합해 함께 실증하고 세계로 나아갑니다.'),
+    'About': ('about.html', '협회 소개', '설립 취지, 한눈에 보는 GAIFA, 조직과 임원, 연혁과 2027 사업 일정, 경영 공시, 오시는 길.'),
+    'FullStack': ('fullstack.html', 'K-AI 풀스택', '5계층 K-AI 풀스택 아키텍처와 산업별 표준 패키지, 표준·인증 로드맵.'),
+    'LabIntro': ('lab.html', '리빙랩 소개', '수요기관이 과제를 올리고, 회원사가 팀을 꾸려 실증하고, 진행 단계와 성과가 공개되는 GAIFA 리빙랩.'),
+    'LivingLab': ('lab-board.html', '실증 과제 보드', '모집 중인 실증 과제와 진행 단계, 공개된 성과를 한 보드에서 확인하세요.'),
+    'LabDetail': ('lab-detail.html', '과제 상세 — 트랙 02 제조 AI 풀스택', '제조 현장의 AI 풀스택 실증 과제: 문제 정의, 계층별 참여 슬롯, 진행 기록.'),
+    'LabPropose': ('lab-propose.html', '과제 제안하기', '3단계로 실증 과제를 제안하면 사무국이 계층 구성과 팀 매칭을 돕습니다.'),
+    'Members': ('members.html', '회원사', '회원사 디렉토리, 검증 사례, 등급별 회비와 혜택, 가입 문의.'),
+    'MemberDetail': ('member-detail.html', '회원사 상세 — 미소정보기술', '회원사의 계층 역할, 핵심 역량, 실적과 참여 패키지.'),
+    'Global': ('global.html', '글로벌 · Global', 'K-AI Full-Stack packages for global partners: one coalition, one contract, verified in Korea.'),
+    'Insight': ('insight.html', '인사이트', '간담회 기록, 정책 제안·백서, 공급망 인텔리전스, 국·영문 뉴스레터.'),
+    'News': ('news.html', '소식', '협회 공지, 행사, 보도자료와 일정.'),
+}
+COMPONENTS = ['SiteNav', 'SiteFooter']
+
+BLOBS = {
+    'd727998a3cbfe7adb50ab04467828e3a': 'gaifa-symbol.png',
+    'b02b5d7c5cad62e0cb3a0752752215ba': 'misoinfotech.png',
+    '15c335185a8c5dcc34451124cceb5f32': 'megazone.png',
+    '4ddfdbc23577d6cd645bceb06857af70': 'personaai.png',
+    '49add96d9cffe240a86069306e9a1b91': 'upstage.png',
+    '8ecc54577f4be25a95a391177ef564d0': 'hyperaccel.png',
+    '1177bb93318e45db947a90fda0a6d7f6': 'mediq.png',
+    '21e54649d15027bbcb7332f5ddc2ac78': 'metadx.png',
+    '9bb790635ea463ddd8504635d29c4617': 'thesafepartners.png',
+}
+
+
+FONT_SWAPS = [
+    # 본문: Pretendard / 제목·숫자·영문 라벨: Paperlogy
+    ("font-family:'Noto Sans KR',system-ui,sans-serif", 'font-family:var(--f-body)'),
+    ("font-family:'Space Grotesk',sans-serif", 'font-family:var(--f-display)'),
+    ('font-family="Space Grotesk, sans-serif"', 'font-family="Paperlogy, Pretendard Variable, sans-serif"'),
+]
+
+
+def rewrite_fonts(text):
+    for a, b in FONT_SWAPS:
+        text = text.replace(a, b)
+    if 'Space Grotesk' in text or 'Noto Sans KR' in text:
+        left = re.findall(r'.{0,40}(?:Space Grotesk|Noto Sans KR).{0,20}', text)
+        raise SystemExit(f'바꾸지 못한 글꼴 지정이 남아 있습니다: {left[:3]}')
+    return text
+
+
+def rewrite_links(text):
+    text = rewrite_fonts(text)
+
+    def page(m):
+        name = m.group(1)
+        if name not in PAGES:
+            raise SystemExit(f'알 수 없는 페이지 링크: {m.group(0)}')
+        return PAGES[name][0]
+    text = re.sub(r'/([A-Za-z]+)\.dc\.html', page, text)
+
+    def blob(m):
+        bid = m.group(1)
+        if bid not in BLOBS:
+            raise SystemExit(f'알 수 없는 이미지: {bid}')
+        return 'assets/img/' + BLOBS[bid]
+    return re.sub(r'/_blob/([0-9a-f]{32})', blob, text)
+
+
+def parse(name):
+    src = (SRC / f'{name}.dc.html').read_text(encoding='utf-8')
+    xdc = re.search(r'<x-dc>(.*)</x-dc>', src, re.S).group(1)
+    hm = re.search(r'<helmet>(.*?)</helmet>', xdc, re.S)
+    helmet = hm.group(1).strip() if hm else ''
+    tpl = (xdc[:hm.start()] + xdc[hm.end():]) if hm else xdc
+    sm = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', src, re.S)
+    logic = sm.group(1).strip() if sm else 'class Component extends DCLogic {}'
+    return rewrite_links(helmet), rewrite_links(tpl.strip()), rewrite_links(logic)
+
+
+def split_helmet(helmet):
+    """helmet을 (외부 link 태그 목록, 나머지)로 나눕니다. 구글 폰트 링크는 버립니다(글꼴은 사이트에 직접 포함)."""
+    links = [l for l in re.findall(r'<link[^>]*>', helmet) if 'fonts.g' not in l]
+    rest = re.sub(r'<link[^>]*>', '', helmet).strip()
+    return links, rest
+
+
+def logic_js(name, logic, template_expr):
+    if 'class Component' not in logic:
+        raise SystemExit(f'{name}: Component 클래스를 찾지 못했습니다')
+    return (f"DC.register({json.dumps(name)}, {template_expr}, (function () {{\n"
+            f"{logic}\nreturn Component;\n}})());")
+
+
+FONT_LINKS = """<link rel="preload" href="assets/fonts/paperlogy/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/fonts/paperlogy/paperlogy.css">"""
+
+BASE_CSS = """<style>
+:root{--f-body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-display:'Paperlogy','Pretendard Variable',Pretendard,system-ui,sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#070B24;font-family:var(--f-body)}
+h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+h1{line-height:1.24!important}
+button,input,textarea,select{font-family:inherit}
+.dc-import{display:block}
+#dc-root{min-height:100vh;background:#F6F7FB;overflow-x:clip}
+img{max-width:100%}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>"""
+
+
+def build():
+    head_links = []
+    comp_css = []
+    comp_js = ['/* 자동 생성 파일입니다. src/SiteNav.dc.html, src/SiteFooter.dc.html 을 고친 뒤 tools/build.py 를 다시 실행하세요. */']
+    for c in COMPONENTS:
+        helmet, tpl, logic = parse(c)
+        links, rest = split_helmet(helmet)
+        head_links += links
+        if rest:
+            comp_css.append(rest)
+        comp_js.append(logic_js(c, logic, json.dumps(tpl, ensure_ascii=False)))
+    (ROOT / 'assets' / 'components.js').write_text('\n\n'.join(comp_js) + '\n', encoding='utf-8')
+
+    for name, (out, title, desc) in PAGES.items():
+        helmet, tpl, logic = parse(name)
+        links, rest = split_helmet(helmet)
+        seen, all_links = set(), []
+        for l in head_links + links:
+            key = re.sub(r'\s+', ' ', l)
+            if key not in seen:
+                seen.add(key)
+                all_links.append(l)
+        full_title = title if name == 'Main' else f'{title} | {SITE_NAME}'
+        og_url = f'<meta property="og:url" content="{SITE_URL}/{"" if out == "index.html" else out}">\n' if SITE_URL else ''
+        page = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(full_title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{html.escape(SITE_NAME)}">
+<meta property="og:title" content="{html.escape(full_title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{SITE_URL}/assets/img/gaifa-symbol.png">
+{og_url}<meta name="theme-color" content="#070B24">
+<link rel="icon" type="image/png" href="assets/img/gaifa-symbol.png">
+{FONT_LINKS}
+{chr(10).join(all_links)}
+{BASE_CSS}
+{chr(10).join(comp_css)}
+{rest}
+<script src="assets/dc-lite.js"></script>
+<script src="assets/components.js"></script>
+</head>
+<body>
+<div id="dc-root"><!--PRERENDER--></div>
+<template id="dc-page">
+{tpl}
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif;background:#fff">이 페이지의 움직이는 인포그래픽과 메뉴를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+{logic_js(name, logic, "document.getElementById('dc-page').content")}
+DC.mount({json.dumps(name)}, document.getElementById('dc-root'));
+if (location.hash) {{ var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }}
+</script>
+</body>
+</html>
+"""
+        (ROOT / out).write_text(page, encoding='utf-8')
+        print('생성:', out)
+
+    urls = ''.join(f'  <url><loc>{SITE_URL}/{"" if o == "index.html" else o}</loc></url>\n' for o, _, _ in PAGES.values())
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
+    print('생성: sitemap.xml, robots.txt')
+
+
+if __name__ == '__main__':
+    build()

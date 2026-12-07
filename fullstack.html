@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-AI 풀스택 | (사)글로벌AI풀스택협회 GAIFA</title>
+<meta name="description" content="5계층 K-AI 풀스택 아키텍처와 산업별 표준 패키지, 표준·인증 로드맵.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(사)글로벌AI풀스택협회 GAIFA">
+<meta property="og:title" content="K-AI 풀스택 | (사)글로벌AI풀스택협회 GAIFA">
+<meta property="og:description" content="5계층 K-AI 풀스택 아키텍처와 산업별 표준 패키지, 표준·인증 로드맵.">
+<meta property="og:image" content="https://gaifa.or.kr/assets/img/gaifa-symbol.png">
+<meta property="og:url" content="https://gaifa.or.kr/fullstack.html">
+<meta name="theme-color" content="#070B24">
+<link rel="icon" type="image/png" href="assets/img/gaifa-symbol.png">
+<link rel="preload" href="assets/fonts/paperlogy/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/fonts/paperlogy/paperlogy.css">
+
+<style>
+:root{--f-body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-display:'Paperlogy','Pretendard Variable',Pretendard,system-ui,sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#070B24;font-family:var(--f-body)}
+h1,h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+h1{line-height:1.24!important}
+button,input,textarea,select{font-family:inherit}
+.dc-import{display:block}
+#dc-root{min-height:100vh;background:#F6F7FB;overflow-x:clip}
+img{max-width:100%}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+<style>body{margin:0}
+.gn-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#FFFFFF;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:900px){.gn .gn-burger{display:flex}.gn .gn-m{display:none!important}.gn.open .gn-m{display:flex!important;width:100%}.gn.open .gn-menu{flex-direction:column;gap:0!important;font-size:17px!important}.gn.open .gn-menu a{padding:14px 2px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}.gn.open .gn-cta{justify-content:space-between;padding-top:6px}}
+</style>
+<style>body{margin:0}</style>
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}.lift{transition:transform .25s,box-shadow .25s}.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,16,48,.12)}.tab:hover{background:#EEF0FA}.lyr,.slb{transition:all .35s cubic-bezier(.3,1.3,.5,1)}
+.sh .xs{animation:5s cubic-bezier(.6,0,.3,1) infinite both}.sh .x1{animation-name:x1}.sh .x2{animation-name:x2}.sh .x3{animation-name:x3}.sh .x4{animation-name:x4}.sh .x5{animation-name:x5}
+@keyframes x1{0%,15%,90%,100%{transform:translateY(24px)}40%,70%{transform:translateY(84px)}}@keyframes x2{0%,15%,90%,100%{transform:translateY(12px)}40%,70%{transform:translateY(42px)}}@keyframes x3{0%,100%{transform:translateY(0)}}@keyframes x4{0%,15%,90%,100%{transform:translateY(-12px)}40%,70%{transform:translateY(-42px)}}@keyframes x5{0%,15%,90%,100%{transform:translateY(-24px)}40%,70%{transform:translateY(-84px)}}
+.sh .xl{animation:xl 5s infinite both}@keyframes xl{0%,32%{opacity:0;transform:translateX(-10px)}44%,68%{opacity:1;transform:translateX(0)}80%,100%{opacity:0;transform:translateX(0)}}.sh .pu{animation:pu 2.4s ease-in infinite}@keyframes pu{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-200px);opacity:0}}
+.ifc{animation:ifc 2.2s linear infinite}@keyframes ifc{to{background-position:24px 0}}.road{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#FF8A1F;box-shadow:0 0 14px #FF8A1F;animation:road 7s linear infinite}@keyframes road{from{left:0}to{left:100%}}
+.seal{animation:seal 14s linear infinite}@keyframes seal{to{transform:rotate(360deg)}}
+</style>
+<script src="assets/dc-lite.js"></script>
+<script src="assets/components.js"></script>
+</head>
+<body>
+<div id="dc-root">
+<div style="font-family:var(--f-body);background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 66% 55%,rgba(59,158,255,.3),transparent 55%)"></div>
+<div class="wrap" style="position:relative">
+<div class="dc-import" data-name="SiteNav"><nav class="gn" style="font-family:var(--f-body);color:#FFFFFF;background:transparent;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:22px 0px;box-sizing:border-box;word-break:keep-all">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;color:#FFFFFF;text-decoration:none">
+<img src="assets/img/gaifa-symbol.png" alt="" style="height:34px;width:auto">
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-weight:900;font-size:17px">글로벌AI풀스택협회</span><span style="font-family:var(--f-display);font-size:11px;letter-spacing:.16em;color:#8FA2FF">GAIFA</span></span>
+</a>
+<button type="button" class="gn-burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+<div class="gn-m gn-menu" style="display:flex;flex-wrap:wrap;gap:26px;font-size:15px">
+<a href="about.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">협회 소개</a><a href="fullstack.html" style="color:#FFFFFF;font-weight:700;text-decoration:none;padding-bottom:4px;border-bottom:2px solid #FF8A1F">K-AI 풀스택</a><a href="lab.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">리빙랩</a><a href="members.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">회원사</a><a href="global.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">글로벌</a><a href="insight.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">인사이트</a><a href="news.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">소식</a>
+</div>
+<div class="gn-m gn-cta" style="display:flex;align-items:center;gap:14px;font-size:14px">
+<a href="global.html" style="color:#8FA2FF;font-family:var(--f-display);text-decoration:none">KO · EN</a>
+<a href="lab-propose.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">과제 제안하기</a>
+</div>
+</nav></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:24px 0 56px">
+<div style="flex:1 1 420px;min-width:0">
+<div style="font-size:13px;color:#8FA2FF">홈 › K-AI 풀스택</div>
+<div style="margin-top:22px;font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#3B9EFF">K-AI FULL STACK</div>
+<h1 style="margin:12px 0 0;font-size:clamp(36px,4vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.02em">칩에서 서비스까지,<br>다섯 계층이 하나로</h1>
+<p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:520px">국산 기술을 반도체 · 인프라 · 파운데이션 모델 · 데이터·보안 · 도메인 서비스의 단일 공급망으로 묶고, 계층 사이의 연동을 표준으로 검증합니다.</p>
+</div>
+<div class="sh" style="flex:1.2 1 480px;min-width:0">
+<svg viewBox="0 0 640 320" role="img" aria-label="다섯 계층 스택이 위아래로 벌어지며 각 계층 이름이 나타나는 애니메이션" style="display:block;width:100%;height:auto">
+<circle cx="230" cy="160" r="120" fill="#3B9EFF" opacity=".1"></circle>
+<g transform="translate(230 160)">
+<g class="xs x1"><polygon points="-60,0 0,30 0,42 -60,12" fill="#6D3FE0"></polygon><polygon points="0,30 60,0 60,12 0,42" fill="#5530B8"></polygon><polygon points="0,-30 60,0 0,30 -60,0" fill="#8B5CF6"></polygon></g>
+<g class="xs x2"><polygon points="-60,0 0,30 0,42 -60,12" fill="#3B45D9"></polygon><polygon points="0,30 60,0 60,12 0,42" fill="#2E36B0"></polygon><polygon points="0,-30 60,0 0,30 -60,0" fill="#4F5BFF"></polygon></g>
+<g class="xs x3"><polygon points="-60,0 0,30 0,42 -60,12" fill="#2A7FDB"></polygon><polygon points="0,30 60,0 60,12 0,42" fill="#1F63B3"></polygon><polygon points="0,-30 60,0 0,30 -60,0" fill="#3B9EFF"></polygon></g>
+<g class="xs x4"><polygon points="-60,0 0,30 0,42 -60,12" fill="#12A08F"></polygon><polygon points="0,30 60,0 60,12 0,42" fill="#0D7D70"></polygon><polygon points="0,-30 60,0 0,30 -60,0" fill="#19C6B0"></polygon></g>
+<g class="xs x5"><polygon points="-60,0 0,30 0,42 -60,12" fill="#E06F0A"></polygon><polygon points="0,30 60,0 60,12 0,42" fill="#B85A08"></polygon><polygon points="0,-30 60,0 0,30 -60,0" fill="#FF8A1F"></polygon></g>
+<circle class="pu" cx="0" cy="100" r="4" fill="#FFFFFF"></circle><circle class="pu" cx="0" cy="100" r="3" fill="#FFFFFF" style="animation-delay:-1.2s"></circle>
+</g>
+<g font-size="14" font-weight="700" fill="#FFFFFF">
+<g class="xl"><path d="M300 76h32" stroke="rgba(255,255,255,.4)"></path><circle cx="340" cy="76" r="4" fill="#FF8A1F"></circle><text x="352" y="81">L5 도메인 서비스</text></g>
+<g class="xl" style="animation-delay:.08s"><path d="M300 118h32" stroke="rgba(255,255,255,.4)"></path><circle cx="340" cy="118" r="4" fill="#19C6B0"></circle><text x="352" y="123">L4 데이터·보안</text></g>
+<g class="xl" style="animation-delay:.16s"><path d="M300 160h32" stroke="rgba(255,255,255,.4)"></path><circle cx="340" cy="160" r="4" fill="#3B9EFF"></circle><text x="352" y="165">L3 파운데이션 모델</text></g>
+<g class="xl" style="animation-delay:.24s"><path d="M300 202h32" stroke="rgba(255,255,255,.4)"></path><circle cx="340" cy="202" r="4" fill="#4F5BFF"></circle><text x="352" y="207">L2 인프라</text></g>
+<g class="xl" style="animation-delay:.32s"><path d="M300 244h32" stroke="rgba(255,255,255,.4)"></path><circle cx="340" cy="244" r="4" fill="#8B5CF6"></circle><text x="352" y="249">L1 반도체</text></g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #E3E6F2"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px;font-size:15px;font-weight:700">
+<a class="tab" href="#arch" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF">레퍼런스 아키텍처</a><a class="tab" href="#packages" style="padding:10px 16px;border-radius:10px">산업별 통합 패키지</a><a class="tab" href="#standard" style="padding:10px 16px;border-radius:10px">표준·인증</a>
+</div></div>
+
+
+<section id="arch" style="padding:100px 0">
+<div class="wrap">
+<div style="font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#4F5BFF">REFERENCE ARCHITECTURE</div>
+<h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">K-AI Full-Stack 레퍼런스 아키텍처</h2>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275;max-width:760px">계층을 누르면 그 계층의 역할, 핵심 기술, 맡은 회원사, 이 계층을 찾는 리빙랩 트랙이 보입니다. 계층 사이에는 공통 API·데이터 인터페이스·보안·성능 기준이 흐릅니다.</p>
+<div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div style="flex:1 1 440px;min-width:0;background:#070B24;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:6px">
+
+<button type="button" class="lyr" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:#FF8A1F;color:#FFFFFF;transform:translateX(14px);opacity:1">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">L5</span><span style="flex:1;font-weight:900;font-size:18px">도메인 서비스</span><span style="font-size:13px;opacity:.85">12곳</span>
+</button>
+<div class="ifc" aria-hidden="true" style="height:8px;margin:0 30px;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(143,162,255,.55) 0 10px,transparent 10px 24px)"></div>
+
+<button type="button" class="lyr" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:#19C6B0;color:#FFFFFF;transform:translateX(0px);opacity:0.42">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">L4</span><span style="flex:1;font-weight:900;font-size:18px">데이터·보안</span><span style="font-size:13px;opacity:.85">3곳</span>
+</button>
+<div class="ifc" aria-hidden="true" style="height:8px;margin:0 30px;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(143,162,255,.55) 0 10px,transparent 10px 24px)"></div>
+
+<button type="button" class="lyr" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:#3B9EFF;color:#FFFFFF;transform:translateX(0px);opacity:0.42">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">L3</span><span style="flex:1;font-weight:900;font-size:18px">파운데이션 모델</span><span style="font-size:13px;opacity:.85">3곳</span>
+</button>
+<div class="ifc" aria-hidden="true" style="height:8px;margin:0 30px;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(143,162,255,.55) 0 10px,transparent 10px 24px)"></div>
+
+<button type="button" class="lyr" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:#4F5BFF;color:#FFFFFF;transform:translateX(0px);opacity:0.42">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">L2</span><span style="flex:1;font-weight:900;font-size:18px">인프라</span><span style="font-size:13px;opacity:.85">3곳</span>
+</button>
+<div class="ifc" aria-hidden="true" style="height:8px;margin:0 30px;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(143,162,255,.55) 0 10px,transparent 10px 24px)"></div>
+
+<button type="button" class="lyr" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:#8B5CF6;color:#FFFFFF;transform:translateX(0px);opacity:0.42">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">L1</span><span style="flex:1;font-weight:900;font-size:18px">반도체</span><span style="font-size:13px;opacity:.85">6곳</span>
+</button>
+
+
+<button type="button" class="lyr" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:#E0A82E;color:#FFFFFF;transform:translateX(0px);opacity:0.42">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">SP</span><span style="flex:1;font-weight:900;font-size:18px">지원 파트너</span><span style="font-size:13px;opacity:.85">5곳</span>
+</button>
+
+
+<div style="margin-top:10px;font-size:12px;color:#8F98C6;text-align:center">점선 = 계층 간 공통 API · 데이터 인터페이스 · 보안 · 성능 벤치마크</div>
+</div>
+<div style="flex:1.3 1 520px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:28px;padding:30px">
+<div style="display:flex;align-items:center;gap:12px"><span style="padding:6px 12px;border-radius:10px;background:#FF8A1F;color:#FFFFFF;font-family:var(--f-display);font-weight:700">L5</span><span style="font-size:26px;font-weight:900">도메인 서비스</span></div>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">제조·의료·금융·산업안전·로봇·건설 현장에 들어가는 AI 서비스와 에이전트. 피지컬 AI(로봇·AMR)도 이 계층에서 현장과 만납니다.</p>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px"><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">AI 에이전트</span><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">업무 자동화</span><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">로봇·AMR</span><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">산업안전 AI</span><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">의료·수의 진단</span></div>
+<div style="margin-top:24px;font-size:13px;font-weight:700;color:#6B7393">맡은 회원사</div>
+<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+<img src="assets/img/misoinfotech.png" alt="미소정보기술" style="height:26px;max-width:120px;object-fit:contain;object-position:left">
+
+<span style="font-size:11px;color:#5530B8;font-weight:700">회장사</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">티라로보틱스</span>
+<span style="font-size:11px;color:#5530B8;font-weight:700">부회장사</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">비이랩</span>
+<span style="font-size:11px;color:#5530B8;font-weight:700">부회장사</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">핑거</span>
+<span style="font-size:11px;color:#5530B8;font-weight:700">이사사</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">리스크제로</span>
+<span style="font-size:11px;color:#5530B8;font-weight:700">이사사</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">빔스온탑엔지니어링</span>
+<span style="font-size:11px;color:#5530B8;font-weight:700">이사사</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">빅웨이브로보틱스</span>
+<span style="font-size:11px;color:#E06F0A;font-weight:700">참여 예정</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+<img src="assets/img/personaai.png" alt="페르소나AI" style="height:26px;max-width:120px;object-fit:contain;object-position:left">
+
+<span style="font-size:11px;color:#E06F0A;font-weight:700">참여 예정</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+<img src="assets/img/mediq.png" alt="메디큐스타" style="height:26px;max-width:120px;object-fit:contain;object-position:left">
+
+<span style="font-size:11px;color:#1F63B3;font-weight:700">협력기업</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+<img src="assets/img/metadx.png" alt="메타디엑스" style="height:26px;max-width:120px;object-fit:contain;object-position:left">
+
+<span style="font-size:11px;color:#1F63B3;font-weight:700">협력기업</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">유라클</span>
+<span style="font-size:11px;color:#1F63B3;font-weight:700">협력기업</span>
+</a>
+
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+
+<span style="font-weight:700;font-size:14px">심플랫폼</span>
+<span style="font-size:11px;color:#1F63B3;font-weight:700">협력기업</span>
+</a>
+
+</div>
+<div style="margin-top:22px;padding:14px 16px;border-radius:14px;background:#FFF4EA;font-size:14px;line-height:1.6"><b style="color:#E06F0A">이 계층을 찾는 리빙랩 트랙</b> · 제조 AI 풀스택 · 피지컬 AI·산업안전</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="packages" style="background:#070B24;color:#FFFFFF;padding:100px 0;position:relative;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<div style="font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#FF8A1F">K-AI PACKAGES</div>
+<h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">회원사를 조립해 만드는 산업별 통합 패키지</h2>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B9C1EA;max-width:760px">계층마다 맡은 회원사를 끼워 하나의 패키지로 공급합니다. 2027년에는 산업 특화 ‘다중 풀스택 참조 아키텍처’ 3종을 추가로 만듭니다.</p>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+
+<div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--f-display);font-size:28px;font-weight:700;color:#3B4A9A">01</div>
+<div style="font-size:19px;font-weight:900">소버린 AI 기반</div>
+<div style="font-size:13px;line-height:1.6;color:#B9C1EA">정부·공공·규제기관용 Private AI 인프라</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+<div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L5</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#19C6B0;color:#FFFFFF;border:1px dashed #19C6B0">L4</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#19C6B033;color:#FFFFFF">휴네시온</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#3B9EFF;color:#FFFFFF;border:1px dashed #3B9EFF">L3</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#3B9EFF33;color:#FFFFFF">업스테이지</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#4F5BFF;color:#FFFFFF;border:1px dashed #4F5BFF">L2</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#4F5BFF33;color:#FFFFFF">메가존클라우드</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#8B5CF6;color:#FFFFFF;border:1px dashed #8B5CF6">L1</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#8B5CF633;color:#FFFFFF">퓨리오사AI · 하이퍼엑셀</span></div>
+</div>
+</div>
+
+<div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--f-display);font-size:28px;font-weight:700;color:#3B4A9A">02</div>
+<div style="font-size:19px;font-weight:900">문서·에이전트 AI</div>
+<div style="font-size:13px;line-height:1.6;color:#B9C1EA">인허가·검사 문서, 민원, 컨택센터 자동화</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+<div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#FF8A1F;color:#FFFFFF;border:1px dashed #FF8A1F">L5</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#FF8A1F33;color:#FFFFFF">페르소나AI</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#19C6B0;color:#FFFFFF;border:1px dashed #19C6B0">L4</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#19C6B033;color:#FFFFFF">미소정보기술</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#3B9EFF;color:#FFFFFF;border:1px dashed #3B9EFF">L3</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#3B9EFF33;color:#FFFFFF">업스테이지</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L2</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L1</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div>
+</div>
+</div>
+
+<div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--f-display);font-size:28px;font-weight:700;color:#3B4A9A">03</div>
+<div style="font-size:19px;font-weight:900">산업 지능화</div>
+<div style="font-size:13px;line-height:1.6;color:#B9C1EA">제조 공정·품질, 산업안전, 물류 자동화</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+<div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#FF8A1F;color:#FFFFFF;border:1px dashed #FF8A1F">L5</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#FF8A1F33;color:#FFFFFF">리스크제로 · 티라로보틱스 · 빅웨이브로보틱스</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#19C6B0;color:#FFFFFF;border:1px dashed #19C6B0">L4</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#19C6B033;color:#FFFFFF">미소정보기술</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L3</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L2</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L1</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div>
+</div>
+</div>
+
+<div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--f-display);font-size:28px;font-weight:700;color:#3B4A9A">04</div>
+<div style="font-size:19px;font-weight:900">의료 AI</div>
+<div style="font-size:13px;line-height:1.6;color:#B9C1EA">결핵 진단, 진료기록 디지털화, 공공보건</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+<div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#FF8A1F;color:#FFFFFF;border:1px dashed #FF8A1F">L5</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#FF8A1F33;color:#FFFFFF">메디큐스타</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#19C6B0;color:#FFFFFF;border:1px dashed #19C6B0">L4</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#19C6B033;color:#FFFFFF">미소정보기술</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L3</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L2</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L1</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div>
+</div>
+</div>
+
+<div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--f-display);font-size:28px;font-weight:700;color:#3B4A9A">05</div>
+<div style="font-size:19px;font-weight:900">수의 진단</div>
+<div style="font-size:13px;line-height:1.6;color:#B9C1EA">반려동물 진단과 운영</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+<div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#FF8A1F;color:#FFFFFF;border:1px dashed #FF8A1F">L5</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#FF8A1F33;color:#FFFFFF">메타디엑스</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:#19C6B0;color:#FFFFFF;border:1px dashed #19C6B0">L4</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#19C6B033;color:#FFFFFF">미소정보기술</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L3</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L2</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:transparent;color:#5A6396;border:1px dashed #3B4A9A">L1</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:transparent;color:#5A6396">—</span></div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section id="standard" style="padding:100px 0 110px">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1.4 1 520px;min-width:0">
+<div style="font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#4F5BFF">STANDARD &amp; CERTIFICATION</div>
+<h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">연동을 증명하는 표준과 인증</h2>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">이기종 국산 기술이 함께 돌아간다는 것을 기준으로 확인하고 공인합니다. 참조표준 가이드라인은 중소·벤처 기업 누구나 무상으로 열람할 수 있습니다(정관 제4조).</p>
+<div style="margin-top:34px;position:relative">
+<div style="position:absolute;left:2%;right:2%;top:22px;height:2px;background:#C9CEEA"><span class="road"></span></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:13px">
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#8B5CF6;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">1</div><div style="margin-top:10px;font-weight:900">참조표준 v1.0 제정</div><div style="margin-top:4px;color:#6B7393">2027</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#4F5BFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">2</div><div style="margin-top:10px;font-weight:900">기술심의위원회</div><div style="margin-top:4px;color:#6B7393">분기별 심의</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#3B9EFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">3</div><div style="margin-top:10px;font-weight:900">연동 실적 시범 인증</div><div style="margin-top:4px;color:#6B7393">2027</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#19C6B0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">4</div><div style="margin-top:10px;font-weight:900">Verified Full-Stack</div><div style="margin-top:4px;color:#6B7393">2028 정식 인증</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#FF8A1F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">5</div><div style="margin-top:10px;font-weight:900">단체표준 등록</div><div style="margin-top:4px;color:#6B7393">TTA · 국가기술표준원</div></div>
+</div>
+</div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#3B9EFF">성능</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">처리량 · 응답 지연 · 전성비</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#19C6B0">경제성</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">총소유비용(TCO) · 전력비</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#FF8A1F">신뢰성</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">망분리 가동 · 보안 · 가용성</div></div>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:24px">
+<div style="position:relative;width:260px;height:260px">
+<svg class="seal" viewBox="0 0 260 260" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="sealPath" d="M130 130m-104 0a104 104 0 1 1 208 0a104 104 0 1 1-208 0"></path></defs><circle cx="130" cy="130" r="122" fill="none" stroke="#C9CEEA" stroke-width="2" stroke-dasharray="4 6"></circle><text font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="14" font-weight="700" letter-spacing="5" fill="#4F5BFF"><textPath href="#sealPath">GAIFA · VERIFIED FULL-STACK · INTEROPERABILITY · </textPath></text></svg>
+<div style="position:absolute;inset:42px;border-radius:50%;background:#070B24;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 20px 50px rgba(7,11,36,.3)"><img src="assets/img/gaifa-symbol.png" alt="" style="height:44px;width:auto"><div style="font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.06em">VERIFIED</div><div style="font-size:12px;color:#B9C1EA">연동 실적 인증</div></div>
+</div>
+<a href="#" class="lift" style="width:100%;max-width:360px;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><span><b>참조표준 가이드라인 v1.0</b><br><span style="font-size:13px;color:#6B7393">2027 제정 후 무상 공개</span></span><span style="font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#EEF0FA;color:#4F5BFF">공개 예정</span></a>
+</div>
+</div>
+<div style="margin-top:64px;border-radius:28px;background:#070B24;color:#FFFFFF;padding:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+<div><div style="font-size:26px;font-weight:900">패키지는 리빙랩에서 검증됩니다</div><div style="margin-top:8px;color:#B9C1EA">현장 과제를 올리면 계층별 회원사가 팀을 꾸려 실증합니다</div></div>
+<a href="lab.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:15px 24px;border-radius:12px">리빙랩 둘러보기 →</a>
+</div>
+</div>
+</section>
+
+<div class="dc-import" data-name="SiteFooter"><footer style="font-family:var(--f-body);background:#050819;color:#9AA3CC;padding:56px 48px 40px;font-size:14px;box-sizing:border-box;word-break:keep-all">
+<div style="max-width:1184px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:520px">
+<div style="display:flex;align-items:center;gap:12px;color:#FFFFFF"><img src="assets/img/gaifa-symbol.png" alt="" style="height:30px;width:auto"><span style="font-weight:900;font-size:16px">사단법인 글로벌AI풀스택협회</span></div>
+<div>Global AI Fullstack Association · GAIFA</div>
+<div>경기도 과천시 과천대로12길 117 G동 1402호 (문원동, 과천펜타원)</div>
+<div>사무국 kimin@misoinfo.co.kr</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:10px 40px;align-content:flex-start">
+<a href="about.html" style="color:#C9D0F5;text-decoration:none">협회 소개</a><a href="lab.html" style="color:#C9D0F5;text-decoration:none">리빙랩</a><a href="insight.html" style="color:#C9D0F5;text-decoration:none">인사이트</a>
+<a href="fullstack.html" style="color:#C9D0F5;text-decoration:none">K-AI 풀스택</a><a href="members.html" style="color:#C9D0F5;text-decoration:none">회원사</a><a href="news.html" style="color:#C9D0F5;text-decoration:none">소식</a>
+<a href="about.html" style="color:#C9D0F5;text-decoration:none">공개 자료</a><a href="global.html" style="color:#C9D0F5;text-decoration:none">Global</a><a href="#" style="color:#C9D0F5;text-decoration:none">개인정보처리방침</a>
+</div>
+</div>
+<div style="max-width:1184px;margin:36px auto 0;font-size:12px;color:#6B7393">© 2026 Global AI Fullstack Association</div>
+</footer></div>
+</div>
+</div>
+<template id="dc-page">
+<div style="font-family:var(--f-body);background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 66% 55%,rgba(59,158,255,.3),transparent 55%)"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="fullstack" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:24px 0 56px">
+<div style="flex:1 1 420px;min-width:0">
+<div style="font-size:13px;color:#8FA2FF">홈 › K-AI 풀스택</div>
+<div style="margin-top:22px;font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#3B9EFF">K-AI FULL STACK</div>
+<h1 style="margin:12px 0 0;font-size:clamp(36px,4vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.02em">칩에서 서비스까지,<br>다섯 계층이 하나로</h1>
+<p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:520px">국산 기술을 반도체 · 인프라 · 파운데이션 모델 · 데이터·보안 · 도메인 서비스의 단일 공급망으로 묶고, 계층 사이의 연동을 표준으로 검증합니다.</p>
+</div>
+<div class="sh" style="flex:1.2 1 480px;min-width:0">
+<svg viewBox="0 0 640 320" role="img" aria-label="다섯 계층 스택이 위아래로 벌어지며 각 계층 이름이 나타나는 애니메이션" style="display:block;width:100%;height:auto">
+<circle cx="230" cy="160" r="120" fill="#3B9EFF" opacity=".1"/>
+<g transform="translate(230 160)">
+<g class="xs x1"><polygon points="-60,0 0,30 0,42 -60,12" fill="#6D3FE0"/><polygon points="0,30 60,0 60,12 0,42" fill="#5530B8"/><polygon points="0,-30 60,0 0,30 -60,0" fill="#8B5CF6"/></g>
+<g class="xs x2"><polygon points="-60,0 0,30 0,42 -60,12" fill="#3B45D9"/><polygon points="0,30 60,0 60,12 0,42" fill="#2E36B0"/><polygon points="0,-30 60,0 0,30 -60,0" fill="#4F5BFF"/></g>
+<g class="xs x3"><polygon points="-60,0 0,30 0,42 -60,12" fill="#2A7FDB"/><polygon points="0,30 60,0 60,12 0,42" fill="#1F63B3"/><polygon points="0,-30 60,0 0,30 -60,0" fill="#3B9EFF"/></g>
+<g class="xs x4"><polygon points="-60,0 0,30 0,42 -60,12" fill="#12A08F"/><polygon points="0,30 60,0 60,12 0,42" fill="#0D7D70"/><polygon points="0,-30 60,0 0,30 -60,0" fill="#19C6B0"/></g>
+<g class="xs x5"><polygon points="-60,0 0,30 0,42 -60,12" fill="#E06F0A"/><polygon points="0,30 60,0 60,12 0,42" fill="#B85A08"/><polygon points="0,-30 60,0 0,30 -60,0" fill="#FF8A1F"/></g>
+<circle class="pu" cx="0" cy="100" r="4" fill="#FFFFFF"/><circle class="pu" cx="0" cy="100" r="3" fill="#FFFFFF" style="animation-delay:-1.2s"/>
+</g>
+<g font-size="14" font-weight="700" fill="#FFFFFF">
+<g class="xl"><path d="M300 76h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="76" r="4" fill="#FF8A1F"/><text x="352" y="81">L5 도메인 서비스</text></g>
+<g class="xl" style="animation-delay:.08s"><path d="M300 118h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="118" r="4" fill="#19C6B0"/><text x="352" y="123">L4 데이터·보안</text></g>
+<g class="xl" style="animation-delay:.16s"><path d="M300 160h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="160" r="4" fill="#3B9EFF"/><text x="352" y="165">L3 파운데이션 모델</text></g>
+<g class="xl" style="animation-delay:.24s"><path d="M300 202h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="202" r="4" fill="#4F5BFF"/><text x="352" y="207">L2 인프라</text></g>
+<g class="xl" style="animation-delay:.32s"><path d="M300 244h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="244" r="4" fill="#8B5CF6"/><text x="352" y="249">L1 반도체</text></g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #E3E6F2"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px;font-size:15px;font-weight:700">
+<a class="tab" href="#arch" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF">레퍼런스 아키텍처</a><a class="tab" href="#packages" style="padding:10px 16px;border-radius:10px">산업별 통합 패키지</a><a class="tab" href="#standard" style="padding:10px 16px;border-radius:10px">표준·인증</a>
+</div></div>
+
+<!-- ARCHITECTURE -->
+<section id="arch" style="padding:100px 0">
+<div class="wrap">
+<div style="font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#4F5BFF">REFERENCE ARCHITECTURE</div>
+<h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">K-AI Full-Stack 레퍼런스 아키텍처</h2>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275;max-width:760px">계층을 누르면 그 계층의 역할, 핵심 기술, 맡은 회원사, 이 계층을 찾는 리빙랩 트랙이 보입니다. 계층 사이에는 공통 API·데이터 인터페이스·보안·성능 기준이 흐릅니다.</p>
+<div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div style="flex:1 1 440px;min-width:0;background:#070B24;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="6">
+<button type="button" class="lyr" onClick="{{l.pick}}" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:{{l.bg}};color:#FFFFFF;transform:translateX({{l.dx}}px);opacity:{{l.op}}">
+<span style="font-family:var(--f-display);font-weight:700;font-size:16px;width:34px">{{l.id}}</span><span style="flex:1;font-weight:900;font-size:18px">{{l.name}}</span><span style="font-size:13px;opacity:.85">{{l.count}}곳</span>
+</button>
+<sc-if value="{{l.gap}}" hint-placeholder-val="{{ true }}"><div class="ifc" aria-hidden="true" style="height:8px;margin:0 30px;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(143,162,255,.55) 0 10px,transparent 10px 24px)"></div></sc-if>
+</sc-for>
+<div style="margin-top:10px;font-size:12px;color:#8F98C6;text-align:center">점선 = 계층 간 공통 API · 데이터 인터페이스 · 보안 · 성능 벤치마크</div>
+</div>
+<div style="flex:1.3 1 520px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:28px;padding:30px">
+<div style="display:flex;align-items:center;gap:12px"><span style="padding:6px 12px;border-radius:10px;background:{{cur.color}};color:#FFFFFF;font-family:var(--f-display);font-weight:700">{{cur.id}}</span><span style="font-size:26px;font-weight:900">{{cur.name}}</span></div>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">{{cur.desc}}</p>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{cur.tech}}" as="t" hint-placeholder-count="4"><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">{{t}}</span></sc-for></div>
+<div style="margin-top:24px;font-size:13px;font-weight:700;color:#6B7393">맡은 회원사</div>
+<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+<sc-for list="{{cur.cos}}" as="c" hint-placeholder-count="6">
+<a href="member-detail.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+<sc-if value="{{c.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{c.logo}}" alt="{{c.n}}" style="height:26px;max-width:120px;object-fit:contain;object-position:left"></sc-if>
+<sc-if value="{{c.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-weight:700;font-size:14px">{{c.n}}</span></sc-if>
+<span style="font-size:11px;color:{{c.tagColor}};font-weight:700">{{c.tag}}</span>
+</a>
+</sc-for>
+</div>
+<div style="margin-top:22px;padding:14px 16px;border-radius:14px;background:#FFF4EA;font-size:14px;line-height:1.6"><b style="color:#E06F0A">이 계층을 찾는 리빙랩 트랙</b> · {{cur.tracks}}</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="background:#070B24;color:#FFFFFF;padding:100px 0;position:relative;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<div style="font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#FF8A1F">K-AI PACKAGES</div>
+<h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">회원사를 조립해 만드는 산업별 통합 패키지</h2>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B9C1EA;max-width:760px">계층마다 맡은 회원사를 끼워 하나의 패키지로 공급합니다. 2027년에는 산업 특화 ‘다중 풀스택 참조 아키텍처’ 3종을 추가로 만듭니다.</p>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<sc-for list="{{packages}}" as="p" hint-placeholder-count="5">
+<div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--f-display);font-size:28px;font-weight:700;color:#3B4A9A">{{p.no}}</div>
+<div style="font-size:19px;font-weight:900">{{p.title}}</div>
+<div style="font-size:13px;line-height:1.6;color:#B9C1EA">{{p.desc}}</div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
+<sc-for list="{{p.rows}}" as="r" hint-placeholder-count="5"><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:var(--f-display);font-size:11px;font-weight:700;background:{{r.bg}};color:{{r.ink}};border:1px dashed {{r.bd}}">{{r.id}}</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:{{r.fill}};color:{{r.txt}}">{{r.who}}</span></div></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- STANDARD -->
+<section id="standard" style="padding:100px 0 110px">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1.4 1 520px;min-width:0">
+<div style="font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#4F5BFF">STANDARD &amp; CERTIFICATION</div>
+<h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">연동을 증명하는 표준과 인증</h2>
+<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">이기종 국산 기술이 함께 돌아간다는 것을 기준으로 확인하고 공인합니다. 참조표준 가이드라인은 중소·벤처 기업 누구나 무상으로 열람할 수 있습니다(정관 제4조).</p>
+<div style="margin-top:34px;position:relative">
+<div style="position:absolute;left:2%;right:2%;top:22px;height:2px;background:#C9CEEA"><span class="road"></span></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:13px">
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#8B5CF6;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">1</div><div style="margin-top:10px;font-weight:900">참조표준 v1.0 제정</div><div style="margin-top:4px;color:#6B7393">2027</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#4F5BFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">2</div><div style="margin-top:10px;font-weight:900">기술심의위원회</div><div style="margin-top:4px;color:#6B7393">분기별 심의</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#3B9EFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">3</div><div style="margin-top:10px;font-weight:900">연동 실적 시범 인증</div><div style="margin-top:4px;color:#6B7393">2027</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#19C6B0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">4</div><div style="margin-top:10px;font-weight:900">Verified Full-Stack</div><div style="margin-top:4px;color:#6B7393">2028 정식 인증</div></div>
+<div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#FF8A1F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700">5</div><div style="margin-top:10px;font-weight:900">단체표준 등록</div><div style="margin-top:4px;color:#6B7393">TTA · 국가기술표준원</div></div>
+</div>
+</div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#3B9EFF">성능</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">처리량 · 응답 지연 · 전성비</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#19C6B0">경제성</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">총소유비용(TCO) · 전력비</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#FF8A1F">신뢰성</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">망분리 가동 · 보안 · 가용성</div></div>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:24px">
+<div style="position:relative;width:260px;height:260px">
+<svg class="seal" viewBox="0 0 260 260" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="sealPath" d="M130 130m-104 0a104 104 0 1 1 208 0a104 104 0 1 1-208 0"/></defs><circle cx="130" cy="130" r="122" fill="none" stroke="#C9CEEA" stroke-width="2" stroke-dasharray="4 6"/><text font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="14" font-weight="700" letter-spacing="5" fill="#4F5BFF"><textPath href="#sealPath">GAIFA · VERIFIED FULL-STACK · INTEROPERABILITY · </textPath></text></svg>
+<div style="position:absolute;inset:42px;border-radius:50%;background:#070B24;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 20px 50px rgba(7,11,36,.3)"><img src="assets/img/gaifa-symbol.png" alt="" style="height:44px;width:auto"><div style="font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.06em">VERIFIED</div><div style="font-size:12px;color:#B9C1EA">연동 실적 인증</div></div>
+</div>
+<a href="#" class="lift" style="width:100%;max-width:360px;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><span><b>참조표준 가이드라인 v1.0</b><br><span style="font-size:13px;color:#6B7393">2027 제정 후 무상 공개</span></span><span style="font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#EEF0FA;color:#4F5BFF">공개 예정</span></a>
+</div>
+</div>
+<div style="margin-top:64px;border-radius:28px;background:#070B24;color:#FFFFFF;padding:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+<div><div style="font-size:26px;font-weight:900">패키지는 리빙랩에서 검증됩니다</div><div style="margin-top:8px;color:#B9C1EA">현장 과제를 올리면 계층별 회원사가 팀을 꾸려 실증합니다</div></div>
+<a href="lab.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:15px 24px;border-radius:12px">리빙랩 둘러보기 →</a>
+</div>
+</div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif;background:#fff">이 페이지의 움직이는 인포그래픽과 메뉴를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+DC.register("FullStack", document.getElementById('dc-page').content, (function () {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 'L5' }; }
+  renderVals() {
+    const LG = { miso: 'assets/img/misoinfotech.png', mz: 'assets/img/megazone.png', pe: 'assets/img/personaai.png', up: 'assets/img/upstage.png', hy: 'assets/img/hyperaccel.png', mq: 'assets/img/mediq.png', md: 'assets/img/metadx.png', ts: 'assets/img/thesafepartners.png' };
+    const tc = (t) => t === '참여 예정' ? '#E06F0A' : t === '협력기업' ? '#1F63B3' : '#5530B8';
+    const C = (n, tag, logo) => ({ n, tag, logo: logo || '', hasLogo: !!logo, noLogo: !logo, tagColor: tc(tag) });
+    const co = {
+      miso: C('미소정보기술', '회장사', LG.miso), mz: C('메가존클라우드', '부회장사', LG.mz), tira: C('티라로보틱스', '부회장사'), belab: C('비이랩', '부회장사'),
+      finger: C('핑거', '이사사'), rz: C('리스크제로', '이사사'), hune: C('휴네시온', '이사사'), beams: C('빔스온탑엔지니어링', '이사사'), ino: C('이노그리드', '이사사'), bim: C('비아이매트릭스', '이사사'),
+      furi: C('퓨리오사AI', '참여 예정'), deepx: C('딥엑스', '참여 예정'), mobi: C('모빌린트', '참여 예정'), bigw: C('빅웨이브로보틱스', '참여 예정'), pers: C('페르소나AI', '참여 예정', LG.pe),
+      dno: C('디노티시아', '정회원'), ak: C('AK에퀴티파트너스', '정회원'), sejong: C('법무법인 세종', '특별회원'), akbaro: C('아크바로파트너스', '특별회원'), smu: C('서울미디어대학원대학교', '특별회원'),
+      up: C('업스테이지', '협력기업', LG.up), hyper: C('하이퍼엑셀', '협력기업', LG.hy), mediq: C('메디큐스타', '협력기업', LG.mq), metadx: C('메타디엑스', '협력기업', LG.md), tsp: C('더세이프파트너스', '협력기업', LG.ts),
+      rebel: C('리벨리온', '협력기업'), elice: C('엘리스그룹', '협력기업'), lg: C('LG AI연구원', '협력기업'), uracle: C('유라클', '협력기업'), simp: C('심플랫폼', '협력기업')
+    };
+    const L = [
+      { id: 'L5', name: '도메인 서비스', color: '#FF8A1F', desc: '제조·의료·금융·산업안전·로봇·건설 현장에 들어가는 AI 서비스와 에이전트. 피지컬 AI(로봇·AMR)도 이 계층에서 현장과 만납니다.', tech: ['AI 에이전트', '업무 자동화', '로봇·AMR', '산업안전 AI', '의료·수의 진단'], cos: ['miso', 'tira', 'belab', 'finger', 'rz', 'beams', 'bigw', 'pers', 'mediq', 'metadx', 'uracle', 'simp'], tracks: '제조 AI 풀스택 · 피지컬 AI·산업안전' },
+      { id: 'L4', name: '데이터·보안', color: '#19C6B0', desc: '멀티모달 데이터를 통합·표준화하고, 망분리·보안·컴플라이언스를 책임지는 계층입니다.', tech: ['멀티모달 데이터 통합', '데이터 표준화·정제', 'BI·분석', '사이버보안', '망연계'], cos: ['miso', 'hune', 'bim'], tracks: '국산 AI 데이터센터 · 제조 AI 풀스택 · 피지컬 AI·산업안전' },
+      { id: 'L3', name: '파운데이션 모델', color: '#3B9EFF', desc: '국산 LLM과 문서·음성·대화형 AI 모델. 산업 특화 모델과 피지컬 AI 모델로 확장합니다.', tech: ['국산 LLM', 'Document AI', '음성·대화형 AI', '산업 특화 모델'], cos: ['up', 'pers', 'lg'], tracks: '제조 AI 풀스택 · 피지컬 AI·산업안전' },
+      { id: 'L2', name: '인프라', color: '#4F5BFF', desc: '멀티클라우드 운영, GPU·NPU 클라우드, AI 데이터센터와 통합 관리.', tech: ['멀티클라우드', 'NPU 클라우드', 'AI 데이터센터', '운영 플랫폼'], cos: ['mz', 'ino', 'elice'], tracks: '국산 AI 데이터센터' },
+      { id: 'L1', name: '반도체', color: '#8B5CF6', desc: '데이터센터·엣지용 국산 NPU·LPU와 추론 가속기, 엣지 AI 연산 환경.', tech: ['데이터센터 NPU', 'LPU', '엣지 NPU', '추론 가속기'], cos: ['furi', 'deepx', 'mobi', 'dno', 'hyper', 'rebel'], tracks: '국산 AI 데이터센터 · 제조 AI 풀스택' },
+      { id: 'SP', name: '지원 파트너', color: '#E0A82E', desc: '계층 밖에서 수출 PM, 프로젝트 금융·투자, 법률·컴플라이언스, 인재 양성을 맡습니다.', tech: ['수출 PM', '프로젝트 금융', '법률·IP', '인재 양성'], cos: ['tsp', 'ak', 'sejong', 'akbaro', 'smu'], tracks: '모든 트랙 공통 지원' }
+    ];
+    const sel = this.state.sel;
+    const curL = L.find((l) => l.id === sel) || L[0];
+    const layers = L.map((l, i) => ({ id: l.id, name: l.name, count: l.cos.length, bg: l.color, dx: l.id === sel ? 14 : 0, op: l.id === sel ? 1 : 0.42, gap: i < 4, pick: () => this.setState({ sel: l.id }) }));
+    const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
+    const rows = (m) => ['L5', 'L4', 'L3', 'L2', 'L1'].map((id) => m[id]
+      ? { id, who: m[id], bg: COL[id], ink: '#FFFFFF', bd: COL[id], fill: COL[id] + '33', txt: '#FFFFFF' }
+      : { id, who: '—', bg: 'transparent', ink: '#5A6396', bd: '#3B4A9A', fill: 'transparent', txt: '#5A6396' });
+    return {
+      layers,
+      cur: { id: curL.id, name: curL.name, color: curL.color, desc: curL.desc, tech: curL.tech, cos: curL.cos.map((k) => co[k]), tracks: curL.tracks },
+      packages: [
+        { no: '01', title: '소버린 AI 기반', desc: '정부·공공·규제기관용 Private AI 인프라', rows: rows({ L4: '휴네시온', L3: '업스테이지', L2: '메가존클라우드', L1: '퓨리오사AI · 하이퍼엑셀' }) },
+        { no: '02', title: '문서·에이전트 AI', desc: '인허가·검사 문서, 민원, 컨택센터 자동화', rows: rows({ L5: '페르소나AI', L4: '미소정보기술', L3: '업스테이지' }) },
+        { no: '03', title: '산업 지능화', desc: '제조 공정·품질, 산업안전, 물류 자동화', rows: rows({ L5: '리스크제로 · 티라로보틱스 · 빅웨이브로보틱스', L4: '미소정보기술' }) },
+        { no: '04', title: '의료 AI', desc: '결핵 진단, 진료기록 디지털화, 공공보건', rows: rows({ L5: '메디큐스타', L4: '미소정보기술' }) },
+        { no: '05', title: '수의 진단', desc: '반려동물 진단과 운영', rows: rows({ L5: '메타디엑스', L4: '미소정보기술' }) }
+      ]
+    };
+  }
+}
+return Component;
+})());
+DC.mount("FullStack", document.getElementById('dc-root'));
+if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+</script>
+</body>
+</html>

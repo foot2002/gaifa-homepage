@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공통 메뉴바</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}
+.gn-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#FFFFFF;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:900px){.gn .gn-burger{display:flex}.gn .gn-m{display:none!important}.gn.open .gn-m{display:flex!important;width:100%}.gn.open .gn-menu{flex-direction:column;gap:0!important;font-size:17px!important}.gn.open .gn-menu a{padding:14px 2px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}.gn.open .gn-cta{justify-content:space-between;padding-top:6px}}
+</style>
+</helmet>
+<nav class="{{navCls}}" style="font-family:'Noto Sans KR',system-ui,sans-serif;color:#FFFFFF;background:{{bg}};display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:22px {{padX}}px;box-sizing:border-box;word-break:keep-all">
+<a href="/Main.dc.html" style="display:flex;align-items:center;gap:12px;color:#FFFFFF;text-decoration:none">
+<img src="/_blob/d727998a3cbfe7adb50ab04467828e3a" alt="" style="height:34px;width:auto">
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-weight:900;font-size:17px">글로벌AI풀스택협회</span><span style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;color:#8FA2FF">GAIFA</span></span>
+</a>
+<button type="button" class="gn-burger" onClick="{{toggle}}" aria-label="{{burgerLabel}}" aria-expanded="{{expanded}}">{{burgerIcon}}</button>
+<div class="gn-m gn-menu" style="display:flex;flex-wrap:wrap;gap:26px;font-size:15px">
+<sc-for list="{{items}}" as="m" hint-placeholder-count="7"><a href="{{m.href}}" style="color:{{m.color}};font-weight:{{m.weight}};text-decoration:none;padding-bottom:4px;border-bottom:2px solid {{m.line}}">{{m.label}}</a></sc-for>
+</div>
+<div class="gn-m gn-cta" style="display:flex;align-items:center;gap:14px;font-size:14px">
+<a href="/Global.dc.html" style="color:#8FA2FF;font-family:'Space Grotesk',sans-serif;text-decoration:none">KO · EN</a>
+<a href="/LabPropose.dc.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">과제 제안하기</a>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","fullstack","lab","members","global","insight","news"],"default":"home"},"bg":{"editor":"color","default":"#070B24"},"padX":{"editor":"int","default":32},"$preview":{"width":1440,"height":84}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: false }; }
+  renderVals() {
+    const open = this.state.open;
+    const active = this.props.active ?? 'home';
+    const M = [['about', '협회 소개', '/About.dc.html'], ['fullstack', 'K-AI 풀스택', '/FullStack.dc.html'], ['lab', '리빙랩', '/LabIntro.dc.html'], ['members', '회원사', '/Members.dc.html'], ['global', '글로벌', '/Global.dc.html'], ['insight', '인사이트', '/Insight.dc.html'], ['news', '소식', '/News.dc.html']];
+    return {
+      navCls: open ? 'gn open' : 'gn',
+      toggle: () => this.setState({ open: !open }),
+      burgerLabel: open ? '메뉴 닫기' : '메뉴 열기',
+      burgerIcon: open ? '✕' : '☰',
+      expanded: open ? 'true' : 'false',
+      bg: this.props.bg ?? '#070B24',
+      padX: this.props.padX ?? 32,
+      items: M.map((m) => ({ label: m[1], href: m[2], color: m[0] === active ? '#FFFFFF' : '#C9D0F5', weight: m[0] === active ? 700 : 500, line: m[0] === active ? '#FF8A1F' : 'transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

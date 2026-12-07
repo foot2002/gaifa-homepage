@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gaifa.or.kr/sitemap.xml

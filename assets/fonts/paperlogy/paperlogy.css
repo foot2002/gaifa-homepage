@@ -1,0 +1,8 @@
+/* 굵기 900도 ExtraBold 파일을 씁니다(제목이 너무 무거워 보이지 않도록).
+   Paperlogy — 이주임 디자인, SIL Open Font License 1.1 (눈누 projectnoonnu/2408-3 배포본) */
+@font-face{font-family:'Paperlogy';font-weight:400;font-display:swap;src:url(Paperlogy-4Regular.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-display:swap;src:url(Paperlogy-5Medium.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-display:swap;src:url(Paperlogy-6SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-display:swap;src:url(Paperlogy-7Bold.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-display:swap;src:url(Paperlogy-8ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:900;font-display:swap;src:url(Paperlogy-8ExtraBold.woff2) format('woff2')}
