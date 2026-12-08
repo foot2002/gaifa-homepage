@@ -234,6 +234,10 @@
         var frag = document.createDocumentFragment();
         renderComponent(name, props || {}, frag, { path: '', count: {}, schedule: schedule }, '/' + name);
         morphChildren(root, frag);
+        if (window.GAIFA && GAIFA.lang === 'en' && GAIFA.apply) GAIFA.apply(root);
+        if (window.GAIFA && GAIFA.translateChrome) GAIFA.translateChrome();
+        armMotion(root);
+        armSubnav(root);
       }
       function schedule() {
         if (pending) return;
@@ -244,7 +248,91 @@
       render();
       root.setAttribute('data-dc-ready', '');
       document.documentElement.classList.add('dc-ready');
+      if (window.GAIFA && GAIFA.watch) GAIFA.watch(render);
       return { render: render };
     }
   };
+
+  /* 스크롤에 맞춰 섹션이 올라오게. 메뉴를 품은 첫 화면은 내용만 움직여 고정 메뉴가 따라가지 않게 합니다. */
+  var revealIO = null;
+  var revealed = new WeakSet();
+  function ensureRevealIO() {
+    if (revealIO) return revealIO;
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        revealed.add(en.target);
+        revealIO.unobserve(en.target);
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+    return revealIO;
+  }
+  function markReveal(el, delay) {
+    if (!el || el.nodeType !== 1) return;
+    if (el.classList.contains('dots')) return;
+    var rect = el.getBoundingClientRect();
+    if (rect.height < 8) return;
+    el.classList.add('rv');
+    var seen = rect.top < window.innerHeight - 24 && rect.bottom > 48;
+    if (revealed.has(el)) {
+      el.classList.add('in', 'done');
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      el.style.filter = 'none';
+      el.style.animation = 'none';
+      return;
+    }
+    if (seen) {
+      el.style.animationDelay = (delay || 0) + 's';
+      el.classList.add('in');
+      revealed.add(el);
+    } else {
+      el.style.animationDelay = '';
+      el.classList.remove('in');
+      ensureRevealIO().observe(el);
+    }
+  }
+  function armMotion(root) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var delay = 0;
+    root.querySelectorAll('section, footer').forEach(function (section) {
+      if (section.querySelector('[data-name="SiteNav"]')) {
+        var wrap = section.querySelector('.wrap') || section;
+        Array.prototype.forEach.call(wrap.children, function (child) {
+          if (child.getAttribute && child.getAttribute('data-name') === 'SiteNav') return;
+          markReveal(child, delay);
+          delay += 0.08;
+        });
+        return;
+      }
+      markReveal(section, 0);
+    });
+  }
+  function armSubnav(root) {
+    var links = Array.prototype.filter.call(root.querySelectorAll('.subnav a.tab[href^="#"]'), function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return id && document.getElementById(id);
+    });
+    if (links.length < 2) return;
+    function update() {
+      var fresh = Array.prototype.filter.call(document.querySelectorAll('.subnav a.tab[href^="#"]'), function (a) {
+        var id = a.getAttribute('href').slice(1);
+        return id && document.getElementById(id);
+      });
+      if (fresh.length < 2) return;
+      var y = window.scrollY + 160;
+      var current = fresh[0];
+      fresh.forEach(function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el && el.offsetTop <= y) current = a;
+      });
+      fresh.forEach(function (a) { a.classList.toggle('on', a === current); });
+    }
+    if (!window.__gaifaSubnav) {
+      window.__gaifaSubnav = true;
+      window.addEventListener('scroll', update, { passive: true });
+    }
+    update();
+  }
 })();

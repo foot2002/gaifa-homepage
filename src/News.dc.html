@@ -48,9 +48,9 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div>
 </section>
 
-<div style="background:#FFFFFF;border-bottom:1px solid #E3E6F2"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px;font-size:15px;font-weight:700">
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="tab" onClick="{{c.pick}}" style="padding:10px 16px;border-radius:10px;border:none;background:{{c.bg}};color:{{c.ink}};font-weight:700">{{c.label}}</button></sc-for>
-</div></div>
+<nav class="subnav" aria-label="소식 분류"><div class="wrap">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div></nav>
 
 <section style="padding:56px 0 110px">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
@@ -98,7 +98,7 @@ class Component extends DCLogic {
       { cat: '소식', date: '예정', title: '공식 홈페이지 GAIFA.or.kr 오픈', sub: '리빙랩 실증 과제 보드 공개' }
     ];
     const items = ALL.filter((n) => st.cat === '전체' || n.cat === st.cat).map((n) => ({ ...n, bg: CS[n.cat][0], ink: CS[n.cat][1] }));
-    const cats = ['전체', '공지', '소식', '행사'].map((x) => ({ label: x === '전체' ? '전체' : x === '공지' ? '공지사항' : x === '소식' ? '협회 소식·보도자료' : '행사 일정', bg: st.cat === x ? '#070B24' : 'transparent', ink: st.cat === x ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ cat: x }) }));
+    const cats = ['전체', '공지', '소식', '행사'].map((x) => ({ label: x === '전체' ? '전체' : x === '공지' ? '공지사항' : x === '소식' ? '협회 소식·보도자료' : '행사 일정', cls: st.cat === x ? 'tab on' : 'tab', pick: () => this.setState({ cat: x }) }));
     const M = { 11: { label: '2026년 11월', start: 0, days: 30, ev: { 19: ['AI풀스택 정책 간담회', '#FF8A1F'], 28: ['창립 회원 모집 마감', '#3B9EFF'] } }, 12: { label: '2026년 12월', start: 2, days: 31, ev: {} } };
     const cur = M[st.m];
     const cells = [];

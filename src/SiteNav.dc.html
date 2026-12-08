@@ -10,22 +10,27 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>body{margin:0}
+.gn{position:fixed !important;top:0;left:0;right:0;z-index:90;width:100%;box-sizing:border-box;padding:16px max(20px,calc((100% - 1280px) / 2 + 48px)) !important;background:rgba(7,11,36,.86) !important;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.gn.open{background:#070B24 !important}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.lang button{border:0;background:transparent;color:#C9D0F5;font-family:var(--f-display),sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:#070B24}
 .gn-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#FFFFFF;font-size:20px;line-height:1;cursor:pointer}
-@media (max-width:900px){.gn .gn-burger{display:flex}.gn .gn-m{display:none!important}.gn.open .gn-m{display:flex!important;width:100%}.gn.open .gn-menu{flex-direction:column;gap:0!important;font-size:17px!important}.gn.open .gn-menu a{padding:14px 2px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}.gn.open .gn-cta{justify-content:space-between;padding-top:6px}}
+@media (max-width:900px){.gn{padding:12px 20px !important}.gn .gn-burger{display:flex}.gn .gn-m{display:none!important}.gn.open .gn-m{display:flex!important;width:100%}.gn.open .gn-menu{flex-direction:column;gap:0!important;font-size:17px!important}.gn.open .gn-menu a{padding:14px 2px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}.gn.open .gn-cta{justify-content:space-between;padding-top:6px}}
 </style>
 </helmet>
-<nav class="{{navCls}}" style="font-family:'Noto Sans KR',system-ui,sans-serif;color:#FFFFFF;background:{{bg}};display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:22px {{padX}}px;box-sizing:border-box;word-break:keep-all">
+<nav class="{{navCls}}" style="font-family:'Noto Sans KR',system-ui,sans-serif;color:#FFFFFF;background:{{bg}};display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;box-sizing:border-box;word-break:keep-all">
 <a href="/Main.dc.html" style="display:flex;align-items:center;gap:12px;color:#FFFFFF;text-decoration:none">
 <img src="/_blob/d727998a3cbfe7adb50ab04467828e3a" alt="" style="height:34px;width:auto">
 <span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-weight:900;font-size:17px">글로벌AI풀스택협회</span><span style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;color:#8FA2FF">GAIFA</span></span>
 </a>
-<button type="button" class="gn-burger" onClick="{{toggle}}" aria-label="{{burgerLabel}}" aria-expanded="{{expanded}}">{{burgerIcon}}</button>
 <div class="gn-m gn-menu" style="display:flex;flex-wrap:wrap;gap:26px;font-size:15px">
 <sc-for list="{{items}}" as="m" hint-placeholder-count="7"><a href="{{m.href}}" style="color:{{m.color}};font-weight:{{m.weight}};text-decoration:none;padding-bottom:4px;border-bottom:2px solid {{m.line}}">{{m.label}}</a></sc-for>
 </div>
-<div class="gn-m gn-cta" style="display:flex;align-items:center;gap:14px;font-size:14px">
-<a href="/Global.dc.html" style="color:#8FA2FF;font-family:'Space Grotesk',sans-serif;text-decoration:none">KO · EN</a>
-<a href="/LabPropose.dc.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">과제 제안하기</a>
+<div class="gn-end" style="display:flex;align-items:center;gap:10px;margin-left:auto">
+<span class="lang" role="group" aria-label="언어"><button type="button" class="{{koCls}}" onClick="{{setKo}}">KO</button><button type="button" class="{{enCls}}" onClick="{{setEn}}">EN</button></span>
+<button type="button" class="gn-burger" onClick="{{toggle}}" aria-label="{{burgerLabel}}" aria-expanded="{{expanded}}">{{burgerIcon}}</button>
+<a class="gn-m" href="/LabPropose.dc.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">과제 제안하기</a>
 </div>
 </nav>
 </x-dc>
@@ -44,7 +49,11 @@ class Component extends DCLogic {
       expanded: open ? 'true' : 'false',
       bg: this.props.bg ?? '#070B24',
       padX: this.props.padX ?? 32,
-      items: M.map((m) => ({ label: m[1], href: m[2], color: m[0] === active ? '#FFFFFF' : '#C9D0F5', weight: m[0] === active ? 700 : 500, line: m[0] === active ? '#FF8A1F' : 'transparent' }))
+      items: M.map((m) => ({ label: m[1], href: m[2], color: m[0] === active ? '#FFFFFF' : '#C9D0F5', weight: m[0] === active ? 700 : 500, line: m[0] === active ? '#FF8A1F' : 'transparent' })),
+      koCls: (window.GAIFA && GAIFA.lang === 'en') ? '' : 'on',
+      enCls: (window.GAIFA && GAIFA.lang === 'en') ? 'on' : '',
+      setKo: () => { if (window.GAIFA) GAIFA.setLang('ko'); },
+      setEn: () => { if (window.GAIFA) GAIFA.setLang('en'); }
     };
   }
 }

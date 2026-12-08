@@ -121,6 +121,27 @@ button,input,textarea,select{font-family:inherit}
 #dc-root{min-height:100vh;background:#F6F7FB;overflow-x:clip}
 img{max-width:100%}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.dc-import[data-name="SiteNav"]{display:block;height:72px}
+section[id]{scroll-margin-top:148px}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px)}
+.rv.in{animation:gaifa-rise .85s cubic-bezier(.16,1,.3,1) forwards}
+.rv.done{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+@keyframes gaifa-rise{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion: reduce){.rv,.rv.in{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
+.subnav{position:sticky;top:72px;z-index:40;background:rgba(246,247,251,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,23,70,.06);box-shadow:0 10px 28px rgba(15,23,70,.04)}
+.subnav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+.subnav .tab{appearance:none;border:1px solid rgba(15,23,70,.08);background:#fff;color:#2A3158;font:inherit;font-weight:750;font-size:14px;letter-spacing:-.01em;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,70,.05);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.subnav .tab:hover{background:#fff;color:#070B24;transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,70,.1);opacity:1}
+.subnav .tab.on{background:linear-gradient(180deg,#24306e,#070B24);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(7,11,36,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.case{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 22px 20px 24px;border-radius:22px;background:linear-gradient(180deg,#fff,#F8F9FD);border:1px solid rgba(15,23,70,.07);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px rgba(15,23,70,.06);overflow:hidden}
+.case::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--c,#4F5BFF)}
+.case::after{content:"";position:absolute;right:-48px;top:-48px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#4F5BFF) 16%,transparent),transparent 68%);pointer-events:none}
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.case-tag{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--c,#4F5BFF);background:color-mix(in srgb,var(--c,#4F5BFF) 12%,#fff);padding:5px 10px;border-radius:999px}
+.case-co{font-size:12px;font-weight:650;color:#8A90AE}
+.case h3{margin:2px 0 0;font-family:var(--f-display);font-size:18px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+.case p{margin:0;font-size:14px;line-height:1.65;color:#5A6284}
+.soft{background:#fff;border:1px solid rgba(15,23,70,.08);border-radius:22px;box-shadow:0 14px 34px rgba(15,23,70,.05)}
 </style>"""
 
 
@@ -167,6 +188,9 @@ def build():
 {BASE_CSS}
 {chr(10).join(comp_css)}
 {rest}
+<script src="assets/i18n-dict.js"></script>
+<script src="assets/i18n-extra.js"></script>
+<script src="assets/i18n-en.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script src="assets/components.js"></script>
 </head>
