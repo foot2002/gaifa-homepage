@@ -684,6 +684,7 @@ Object.assign(window.GAIFA_DICT, {
 "다섯 계층 스택이 위아래로 벌어지며 각 계층 이름이 나타나는 애니메이션": "Animation of the five-layer stack opening to show each layer",
 "회전하는 지구에서 서울을 출발한 선이 해외 거점으로 날아가는 애니메이션": "Animation of routes leaving Seoul for overseas hubs",
 "다섯 계층의 솔루션이 하나의 풀스택으로 결합하고, 로봇으로 변신해 세계로 나아가는 애니메이션": "Animation of five layers combining into one stack, becoming a robot, and going global",
+"다섯 계층이 모여 태권브이로 변신한 뒤, 발바닥에서 불꽃을 내며 세계로 날아가는 애니메이션": "Animation of five layers becoming Taekwon V, then flying to the world on flames from its feet",
 "5계층 풀스택 구성도, 선택한 계층이 앞으로 나옴": "Five-layer stack diagram, with the selected layer coming forward",
 "패키지 조립, 국내 선실증, 연동 실적 인증, 글로벌 수주로 도는 선순환": "A loop of packaging, domestic proof, certification, and global wins",
 "데이터가 흘러들어 그래프가 자라고 백서로 정리되는 애니메이션": "Animation of data becoming a chart and then a white paper",

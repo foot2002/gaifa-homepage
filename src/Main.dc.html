@@ -25,9 +25,13 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 .hs .pt{animation:pt 12s infinite both}@keyframes pt{0%,30%{transform:translateY(0);opacity:0}31%{opacity:1}37%{transform:translateY(-230px);opacity:0}38%{transform:translateY(0);opacity:0}39%{opacity:1}45%{transform:translateY(-230px);opacity:0}100%{transform:translateY(-230px);opacity:0}}
 .hs .bu,.hs .rp,.hs .pn,.hs .rg{transform-box:fill-box;transform-origin:center}.hs .bu{animation:bu 12s infinite both}@keyframes bu{0%,45%{transform:scale(.2);opacity:0}49%{transform:scale(1);opacity:.95}57%,100%{transform:scale(2.6);opacity:0}}
 .hs .rp{animation:rp 12s cubic-bezier(.3,1.4,.5,1) infinite both}@keyframes rp{0%,46%{transform:scale(.3);opacity:0}54%{transform:scale(1.06);opacity:1}58%,95%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
-.hs .bob{animation:bo 12s infinite both}@keyframes bo{0%,70%,76%,82%,88%,94%,100%{transform:translateY(0)}73%,79%,85%,91%{transform:translateY(-7px)}}
-.hs .lgL{transform-origin:359px 414px;animation:wl 12s infinite both}.hs .lgR{transform-origin:401px 414px;animation:wr 12s infinite both}@keyframes wl{0%,70%,94%,100%{transform:rotate(0deg)}73%,85%{transform:rotate(15deg)}79%,91%{transform:rotate(-15deg)}}@keyframes wr{0%,70%,94%,100%{transform:rotate(0deg)}73%,85%{transform:rotate(-15deg)}79%,91%{transform:rotate(15deg)}}
-.hs .ey{animation:ey 12s infinite both}@keyframes ey{0%,55%{fill:#26346F}59%,83%{fill:#9BF0FF}84%{fill:#26346F}86%,95%{fill:#9BF0FF}100%{fill:#26346F}}.hs .cg{animation:cg 1.4s ease-in-out infinite alternate}@keyframes cg{from{opacity:.45}to{opacity:1}}
+.hs .bob{animation:bo 12s cubic-bezier(.45,0,.2,1) infinite both}@keyframes bo{0%,58%{transform:translate(0,6px)}64%{transform:translate(0,16px)}80%,93%{transform:translate(24px,-176px)}100%{transform:translate(36px,-220px)}}
+.hs .armL{transform-box:view-box;transform-origin:285px 232px;animation:armL 12s infinite both}.hs .armR{transform-box:view-box;transform-origin:475px 232px;animation:armR 12s infinite both}
+@keyframes armL{0%,62%{transform:rotate(6deg)}76%,96%{transform:rotate(118deg)}100%{transform:rotate(118deg)}}
+@keyframes armR{0%,62%{transform:rotate(-6deg)}76%,96%{transform:rotate(-118deg)}100%{transform:rotate(-118deg)}}
+.hs .jet{transform-box:fill-box;transform-origin:50% 0%;animation:jet 12s infinite both}@keyframes jet{0%,60%{transform:scaleY(.05);opacity:0}70%,94%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.3);opacity:0}}
+.hs .flick{transform-box:fill-box;transform-origin:50% 0%;animation:flick .16s ease-in-out infinite alternate}@keyframes flick{to{transform:scale(1.08,.86)}}
+.hs .ey{animation:ey 12s infinite both}@keyframes ey{0%,76%{fill:#FFFFFF}78%,80%{fill:#1A2458}82%,100%{fill:#FFFFFF}}.hs .cg{animation:cg 1.4s ease-in-out infinite alternate}@keyframes cg{from{opacity:.45}to{opacity:1}}
 .hs .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 12s infinite both}@keyframes fl{0%,64%{transform:scaleY(0);opacity:0}70%,95%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}.hs .fw{transform-box:fill-box;transform-origin:0 50%;animation:fw .9s ease-in-out infinite alternate}@keyframes fw{to{transform:skewY(-7deg)}}
 .hs .ar{stroke-dasharray:100;animation:ar 12s infinite both}@keyframes ar{0%,71%{stroke-dashoffset:100;opacity:0}72%{opacity:1}81%,95%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.hs .pn{animation:pn 12s infinite both}@keyframes pn{0%,79%{transform:scale(.2);opacity:0}83%{transform:scale(1.15);opacity:1}86%,95%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
 .hs .rg{animation:rg 1.6s ease-out infinite}@keyframes rg{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}.hs .gd{transform-origin:380px 1160px;animation:gd 12s infinite both}@keyframes gd{0%{transform:rotate(0deg);opacity:0}5%{opacity:.5}68%{transform:rotate(-4deg);opacity:.5}74%{opacity:1}95%{transform:rotate(-18deg);opacity:1}100%{transform:rotate(-18deg);opacity:0}}
@@ -67,13 +71,14 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 </div>
 
 <div class="hs" style="flex:1.4 1 520px;min-width:0">
-<svg viewBox="0 0 760 640" role="img" aria-label="다섯 계층의 솔루션이 하나의 풀스택으로 결합하고, 로봇으로 변신해 세계로 나아가는 애니메이션" style="display:block;width:100%;height:auto;overflow:visible">
+<svg viewBox="0 0 760 640" role="img" aria-label="다섯 계층이 모여 태권브이로 변신한 뒤, 발바닥에서 불꽃을 내며 세계로 날아가는 애니메이션" style="display:block;width:100%;height:auto;overflow:visible">
 <defs>
 <radialGradient id="hPl" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="#28328A"/><stop offset=".55" stop-color="#0D1342"/><stop offset="1" stop-color="#070B24"/></radialGradient>
 <linearGradient id="hBm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A1F" stop-opacity="0"/><stop offset=".3" stop-color="#FF8A1F"/><stop offset=".7" stop-color="#3B9EFF"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
 <radialGradient id="hCo"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C4B0FF"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
 <linearGradient id="hTo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6670FF"/><stop offset="1" stop-color="#323DC4"/></linearGradient>
 <linearGradient id="hHe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BB8FF"/><stop offset="1" stop-color="#2A7FDB"/></linearGradient>
+<linearGradient id="hFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".4" stop-color="#FF8A1F"/><stop offset="1" stop-color="#E23B2F" stop-opacity="0"/></linearGradient>
 <filter id="hGl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
 <clipPath id="hCl"><circle cx="380" cy="1160" r="620"/></clipPath>
 </defs>
@@ -105,12 +110,44 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <g class="bu"><circle cx="380" cy="320" r="120" fill="url(#hCo)" opacity=".55"/><circle cx="380" cy="320" r="120" fill="none" stroke="#FFFFFF" stroke-width="2"/></g>
 
 <g class="bob">
-<g class="rp" style="animation-delay:0s"><g class="lgL"><rect x="346" y="408" width="26" height="112" rx="11" fill="#2E36B0"/><rect x="334" y="512" width="48" height="26" rx="11" fill="#FF8A1F"/></g><g class="lgR"><rect x="388" y="408" width="26" height="112" rx="11" fill="#2E36B0"/><rect x="378" y="512" width="48" height="26" rx="11" fill="#FF8A1F"/></g><rect x="336" y="392" width="88" height="30" rx="12" fill="#3B45D9"/></g>
-<g class="rp" style="animation-delay:.06s"><rect x="306" y="236" width="148" height="166" rx="30" fill="url(#hTo)"/><path d="M332 374h96M342 386h76" stroke="#97A0FF" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="306" cy="262" r="17" fill="#12A08F"/><circle cx="454" cy="262" r="17" fill="#12A08F"/></g>
-<g class="rp" style="animation-delay:.14s"><rect x="272" y="256" width="28" height="120" rx="14" fill="#19C6B0"/><rect x="460" y="256" width="28" height="120" rx="14" fill="#19C6B0"/><circle cx="286" cy="386" r="15" fill="#FF8A1F"/><circle cx="474" cy="386" r="15" fill="#FF8A1F"/><path d="M262 290l32 12v32c0 24-14 36-32 42c-18-6-32-18-32-42v-32z" fill="#19C6B0" stroke="#0B6F64" stroke-width="3"/><path d="M253 330h18v16h-18z" fill="#0B4F48"/><path d="M256 330v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#0B4F48" stroke-width="3"/></g>
-<g class="rp" style="animation-delay:.22s"><circle class="cg" cx="380" cy="302" r="46" fill="url(#hCo)"/><circle cx="380" cy="302" r="22" fill="#8B5CF6" stroke="#D6CBFF" stroke-width="3"/><rect x="371" y="293" width="18" height="18" rx="3" fill="#FFFFFF"/><path d="M366 268v8M380 268v8M394 268v8M366 328v8M380 328v8M394 328v8M346 288h8M346 302h8M346 316h8M406 288h8M406 302h8M406 316h8" stroke="#D6CBFF" stroke-width="2.5" stroke-linecap="round"/></g>
-<g class="rp" style="animation-delay:.3s"><rect x="366" y="222" width="28" height="18" rx="4" fill="#1F2A7A"/><path d="M380 146V126" stroke="#8FB8FF" stroke-width="4" stroke-linecap="round"/><circle cx="380" cy="118" r="8" fill="#FF8A1F"/><rect x="326" y="146" width="108" height="82" rx="26" fill="url(#hHe)"/><circle cx="326" cy="187" r="9" fill="#1F63B3"/><circle cx="434" cy="187" r="9" fill="#1F63B3"/><rect x="342" y="168" width="76" height="36" rx="15" fill="#08103A"/><circle class="ey" cx="366" cy="186" r="7"/><circle class="ey" cx="394" cy="186" r="7"/></g>
-<g class="fl"><path d="M474 386V210" stroke="#E6E9FF" stroke-width="4" stroke-linecap="round"/><g class="fw"><path d="M476 212h88l-14 23l14 23h-88z" fill="#FF8A1F"/><text x="514" y="241" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">K-AI</text></g></g>
+<g class="rp" style="animation-delay:0s">
+<rect x="334" y="348" width="34" height="70" rx="8" fill="#F4F6FB"/><rect x="392" y="348" width="34" height="70" rx="8" fill="#E4E7F2"/>
+<rect x="330" y="396" width="40" height="18" rx="6" fill="#3146C4"/><rect x="390" y="396" width="40" height="18" rx="6" fill="#3146C4"/>
+<path d="M332 414h36l6 90h-48z" fill="#14161E"/><path d="M392 414h36l6 90h-48z" fill="#14161E"/>
+<rect x="324" y="498" width="52" height="12" rx="3" fill="#E23B2F"/><rect x="384" y="498" width="52" height="12" rx="3" fill="#E23B2F"/>
+<g class="jet"><path class="flick" d="M328 510c-2 28 10 48 22 66c12-18 24-38 22-66z" fill="url(#hFire)"/><path class="flick" d="M340 510c0 18 6 32 10 44c4-12 10-26 10-44z" fill="#FFF3C4" style="animation-delay:.05s"/></g>
+<g class="jet"><path class="flick" d="M388 510c-2 28 10 48 22 66c12-18 24-38 22-66z" fill="url(#hFire)" style="animation-delay:.07s"/><path class="flick" d="M400 510c0 18 6 32 10 44c4-12 10-26 10-44z" fill="#FFF3C4" style="animation-delay:.12s"/></g>
+</g>
+<g class="rp" style="animation-delay:.06s">
+<polygon points="292,214 270,188 300,236" fill="#3146C4"/><polygon points="468,214 490,188 460,236" fill="#3146C4"/>
+<polygon points="286,228 266,214 292,250" fill="#3146C4"/><polygon points="474,228 494,214 468,250" fill="#3146C4"/>
+<rect x="286" y="206" width="188" height="52" rx="18" fill="#3146C4"/>
+<rect x="314" y="236" width="132" height="108" rx="16" fill="#14161E"/>
+<path d="M346 250l34 52 34-52h-16l-18 26-18-26z" fill="#E23B2F"/>
+<rect x="326" y="332" width="108" height="34" rx="10" fill="#14161E"/>
+<circle cx="362" cy="349" r="5.5" fill="#E23B2F"/><circle cx="398" cy="349" r="5.5" fill="#E23B2F"/>
+</g>
+<g class="rp" style="animation-delay:.14s"><g class="armL">
+<rect x="268" y="228" width="34" height="72" rx="14" fill="#3146C4"/>
+<polygon points="268,250 250,242 272,272" fill="#3146C4"/>
+<rect x="266" y="292" width="36" height="58" rx="12" fill="#E7EAF3"/>
+<circle cx="284" cy="362" r="16" fill="#2A3BB8"/>
+</g></g>
+<g class="rp" style="animation-delay:.18s"><g class="armR">
+<rect x="458" y="228" width="34" height="72" rx="14" fill="#3146C4"/>
+<polygon points="492,250 510,242 488,272" fill="#3146C4"/>
+<rect x="458" y="292" width="36" height="58" rx="12" fill="#E7EAF3"/>
+<circle cx="476" cy="362" r="16" fill="#2A3BB8"/>
+</g></g>
+<g class="rp" style="animation-delay:.3s">
+<polygon points="350,156 360,124 370,158" fill="#E23B2F"/><polygon points="410,156 400,124 390,158" fill="#E23B2F"/>
+<path d="M334 176c0-28 20-48 46-48s46 20 46 48v28H334z" fill="#3A4FD0"/>
+<rect x="324" y="178" width="16" height="24" rx="4" fill="#F5C542"/><rect x="420" y="178" width="16" height="24" rx="4" fill="#F5C542"/>
+<rect x="350" y="166" width="60" height="42" rx="8" fill="#F5C542"/>
+<rect class="ey" x="358" y="174" width="16" height="8" rx="2" fill="#FFFFFF"/><rect class="ey" x="386" y="174" width="16" height="8" rx="2" fill="#FFFFFF"/>
+<rect x="358" y="188" width="44" height="14" rx="3" fill="#E23B2F"/>
+<path d="M366 188v14M374 188v14M382 188v14M390 188v14" stroke="#8E1A14" stroke-width="1.6"/>
+</g>
 </g>
 
 <g fill="none" stroke-linecap="round"><path class="ar" pathLength="100" d="M380 300Q170 170 108 603" stroke="#FF8A1F" stroke-width="7" opacity=".35" filter="url(#hGl)"/><path class="ar" pathLength="100" d="M380 300Q170 170 108 603" stroke="#FFC48A" stroke-width="2.5"/><path class="ar" pathLength="100" d="M380 300Q250 250 251 554" stroke="#FFC48A" stroke-width="2.5" style="animation-delay:.25s"/><path class="ar" pathLength="100" d="M380 300Q510 250 509 554" stroke="#FFC48A" stroke-width="2.5" style="animation-delay:.5s"/><path class="ar" pathLength="100" d="M380 300Q600 170 652 603" stroke="#FF8A1F" stroke-width="7" opacity=".35" filter="url(#hGl)" style="animation-delay:.75s"/><path class="ar" pathLength="100" d="M380 300Q600 170 652 603" stroke="#FFC48A" stroke-width="2.5" style="animation-delay:.75s"/></g>
