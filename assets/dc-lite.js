@@ -253,56 +253,61 @@
     }
   };
 
-  /* 스크롤에 맞춰 섹션이 올라오게. 메뉴를 품은 첫 화면은 내용만 움직여 고정 메뉴가 따라가지 않게 합니다. */
+  /* 화면에 들어올 때마다 천천히 올라옵니다. 화면을 벗어나면 다시 숨겨, 다음 스크롤에서 또 나타납니다. */
   var revealIO = null;
-  var revealed = new WeakSet();
   function ensureRevealIO() {
     if (revealIO) return revealIO;
     revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('in');
-        revealed.add(en.target);
-        revealIO.unobserve(en.target);
+        if (en.isIntersecting) {
+          if (!en.target.classList.contains('in')) en.target.classList.add('in');
+        } else {
+          en.target.classList.remove('in', 'shown');
+        }
       });
-    }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -48px 0px' });
     return revealIO;
   }
   function markReveal(el, delay) {
     if (!el || el.nodeType !== 1) return;
-    if (el.classList.contains('dots')) return;
+    if (el.classList.contains('dots') || el.classList.contains('mq')) return;
+    if (el.closest && el.closest('.mq')) return;
     var rect = el.getBoundingClientRect();
-    if (rect.height < 8) return;
+    if (rect.height < 8 || rect.width < 8) return;
+    if (!el.dataset.rvBound) {
+      el.dataset.rvBound = '1';
+      el.addEventListener('animationend', function (ev) {
+        if (ev.animationName === 'gaifa-rise') el.classList.add('shown');
+      });
+    }
     el.classList.add('rv');
-    var seen = rect.top < window.innerHeight - 24 && rect.bottom > 48;
-    if (revealed.has(el)) {
-      el.classList.add('in', 'done');
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-      el.style.filter = 'none';
-      el.style.animation = 'none';
-      return;
-    }
-    if (seen) {
-      el.style.animationDelay = (delay || 0) + 's';
-      el.classList.add('in');
-      revealed.add(el);
-    } else {
-      el.style.animationDelay = '';
-      el.classList.remove('in');
-      ensureRevealIO().observe(el);
-    }
+    el.style.animationDelay = delay ? delay + 's' : '';
+    var vh = window.innerHeight;
+    var seen = rect.top < vh - 48 && rect.bottom > 48;
+    if (seen) el.classList.add('in');
+    else el.classList.remove('in', 'shown');
+    ensureRevealIO().observe(el);
   }
   function armMotion(root) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var delay = 0;
+    var cardSel = '.lift, .case, .prog, .person, .phase, .bed, .mcard, .benefit, .kpi, .soft';
     root.querySelectorAll('section, footer').forEach(function (section) {
       if (section.querySelector('[data-name="SiteNav"]')) {
         var wrap = section.querySelector('.wrap') || section;
+        var delay = 0;
         Array.prototype.forEach.call(wrap.children, function (child) {
           if (child.getAttribute && child.getAttribute('data-name') === 'SiteNav') return;
           markReveal(child, delay);
-          delay += 0.08;
+          delay += 0.12;
+        });
+        return;
+      }
+      var cards = section.querySelectorAll(cardSel);
+      if (cards.length >= 2) {
+        var head = section.querySelector('h2');
+        if (head) markReveal(head, 0);
+        Array.prototype.forEach.call(cards, function (el, i) {
+          markReveal(el, (i % 4) * 0.14);
         });
         return;
       }
