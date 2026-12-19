@@ -69,7 +69,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 4px 2px"><span style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px"><span style="width:10px;height:10px;border-radius:3px;background:{{c.color}}"></span>{{c.no}} {{c.name}}</span><span style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#6B7393">{{c.count}}</span></div>
 <div style="height:3px;border-radius:2px;background:{{c.color}};opacity:.6"></div>
 <sc-for list="{{c.cards}}" as="k" hint-placeholder-count="1">
-<a href="/LabDetail.dc.html" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
+<a href="{{k.href}}" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">{{k.ind}}</span><span style="font-size:11px;font-weight:700;color:{{k.flagColor}}">{{k.flag}}</span></div>
 <div style="font-size:15px;font-weight:900;line-height:1.4">{{k.title}}</div>
 <div style="font-size:12px;color:#6B7393">{{k.org}}</div>
@@ -120,7 +120,13 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { ind: '전체', lay: '', ex: true }; }
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    /* 트랙·과제는 DB(lab_projects)에서: 처음엔 스냅숏으로 그리고, 최신 데이터를 받으면 바꿉니다. 실패하면 스냅숏 유지 */
+    this.state = { ind: '전체', lay: '', ex: true, db: (API && API.snapshot('lab_projects')) || [] };
+    if (API) API.projects().then((rows) => this.setState({ db: rows || [] })).catch(() => {});
+  }
   renderVals() {
     const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
     const NM = { L5: 'L5 도메인 서비스', L4: 'L4 데이터·보안', L3: 'L3 파운데이션 모델', L2: 'L2 인프라', L1: 'L1 반도체' };
@@ -130,13 +136,22 @@ class Component extends DCLogic {
         ? { lbl: NM[id], state: '모집', bg: COL[id] + '14', bd: COL[id], line: 'dashed', ink: COL[id] }
         : { lbl: NM[id], state: '—', bg: 'transparent', bd: '#E3E6F2', line: 'dashed', ink: '#B4B9D0' });
     const all = [
-      { stage: 0, ind: '데이터센터', title: '트랙 01 · 국산 AI 데이터센터', org: '수요기관 모집 중 · 간담회 제안 트랙', open: ['L1', 'L2', 'L4'], filled: [], flag: 'LIVE', flagColor: '#E06F0A', foot: '이 트랙에 과제 제안 →', footColor: '#E06F0A', ex: false },
-      { stage: 0, ind: '제조', title: '트랙 02 · 제조 AI 풀스택', org: '수요기관 모집 중 · 간담회 제안 트랙', open: ['L1', 'L3', 'L4', 'L5'], filled: [], flag: 'LIVE', flagColor: '#E06F0A', foot: '이 트랙에 과제 제안 →', footColor: '#E06F0A', ex: false },
-      { stage: 0, ind: '산업안전', title: '트랙 03 · 피지컬 AI · 산업안전', org: '수요기관 모집 중 · 간담회 제안 트랙', open: ['L3', 'L4', 'L5'], filled: [], flag: 'LIVE', flagColor: '#E06F0A', foot: '이 트랙에 과제 제안 →', footColor: '#E06F0A', ex: false },
-      { stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true },
-      { stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주' },
-      { stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true }
+      { stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true, href: '/LabIntro.dc.html#how' },
+      { stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주', href: '/LabIntro.dc.html#how' },
+      { stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true, href: '/LabIntro.dc.html#how' }
     ];
+    const FOOT = ['', '실증 설계 중', '현장 실증 중', '검증·인증 중', '✓ 성과 공개', '확산 중'];
+    const FOOTC = ['#E06F0A', '#4F5BFF', '#1F63B3', '#0D7D70', '#0D7D70', '#B07A0E'];
+    const dbCards = (this.state.db || []).map((r) => {
+      const st = Math.min(6, Math.max(1, r.stage || 1)) - 1;
+      const open = r.layers_open || [];
+      const track = r.kind === 'track';
+      return { stage: st, ind: r.industry || '기타', title: r.title, org: r.org_display || '[기관명 비공개]', open, filled: Object.keys(r.team || {}),
+        flag: st === 0 ? 'LIVE' : 'NEW', flagColor: st === 0 ? '#E06F0A' : '#4F5BFF',
+        foot: st === 0 ? (track ? '이 트랙에 과제 제안 →' : open.length ? '계층 ' + open.length + '개 모집 중 · 참여 신청 →' : '팀 구성 중') : FOOT[st], footColor: FOOTC[st], ex: false,
+        href: '/LabProject.dc.html?p=' + encodeURIComponent(r.slug || r.id) };
+    });
+    all.unshift(...dbCards);
     const { ind, lay, ex } = this.state;
     const vis = all.filter((k) => (ex || !k.ex) && (ind === '전체' || k.ind === ind) && (!lay || k.open.includes(lay)));
     const STAGES = [['01', '팀 모집', '#8B5CF6'], ['02', '실증 설계', '#4F5BFF'], ['03', '실증 진행', '#3B9EFF'], ['04', '검증·인증', '#19C6B0'], ['05', '성과 공개', '#FF8A1F'], ['06', '확산', '#E0A82E']];
@@ -145,6 +160,7 @@ class Component extends DCLogic {
       return { no: s[0], name: s[1], color: s[2], count: cards.length, cards, empty: cards.length === 0 };
     });
     const IND = ['전체', '데이터센터', '제조', '산업안전', '공공', '의료'];
+    dbCards.forEach((k) => { if (!IND.includes(k.ind)) IND.push(k.ind); });
     const inds = IND.map((x) => ({ label: x, bg: x === ind ? '#070B24' : '#FFFFFF', bd: x === ind ? '#070B24' : '#E3E6F2', ink: x === ind ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ ind: x }) }));
     const lays = ['L1', 'L2', 'L3', 'L4', 'L5'].map((id) => ({ id, color: COL[id], bg: lay === id ? COL[id] : '#FFFFFF', ink: lay === id ? '#FFFFFF' : COL[id], pick: () => this.setState({ lay: lay === id ? '' : id }) }));
     return {

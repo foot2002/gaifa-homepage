@@ -84,7 +84,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="margin-top:24px;font-size:13px;font-weight:700;color:#6B7393">맡은 회원사</div>
 <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
 <sc-for list="{{cur.cos}}" as="c" hint-placeholder-count="6">
-<a href="/MemberDetail.dc.html" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
+<a href="{{c.href}}" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
 <sc-if value="{{c.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{c.logo}}" alt="{{c.n}}" style="height:26px;max-width:120px;object-fit:contain;object-position:left"></sc-if>
 <sc-if value="{{c.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-weight:700;font-size:14px">{{c.n}}</span></sc-if>
 <span style="font-size:11px;color:{{c.tagColor}};font-weight:700">{{c.tag}}</span>
@@ -163,27 +163,34 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sel: 'L5' }; }
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    this.state = { sel: 'L5', members: (API && API.snapshot('members')) || [] };
+    this.loadMembers();
+  }
+  loadMembers() {
+    const API = window.GAIFA_API;
+    if (!API || !API.members) return;
+    API.members().then((rows) => this.setState({ members: rows || [] })).catch(() => {});
+  }
   renderVals() {
-    const LG = { miso: '/_blob/b02b5d7c5cad62e0cb3a0752752215ba', mz: '/_blob/15c335185a8c5dcc34451124cceb5f32', pe: '/_blob/4ddfdbc23577d6cd645bceb06857af70', up: '/_blob/49add96d9cffe240a86069306e9a1b91', hy: '/_blob/8ecc54577f4be25a95a391177ef564d0', mq: '/_blob/1177bb93318e45db947a90fda0a6d7f6', md: '/_blob/21e54649d15027bbcb7332f5ddc2ac78', ts: '/_blob/9bb790635ea463ddd8504635d29c4617' };
+    const API = window.GAIFA_API || {};
     const tc = (t) => t === '참여 예정' ? '#E06F0A' : t === '협력기업' ? '#1F63B3' : '#5530B8';
-    const C = (n, tag, logo) => ({ n, tag, logo: logo || '', hasLogo: !!logo, noLogo: !logo, tagColor: tc(tag) });
-    const co = {
-      miso: C('미소정보기술', '회장사', LG.miso), mz: C('메가존클라우드', '부회장사', LG.mz), tira: C('티라로보틱스', '부회장사'), belab: C('비이랩', '부회장사'),
-      finger: C('핑거', '이사사'), rz: C('리스크제로', '이사사'), hune: C('휴네시온', '이사사'), beams: C('빔스온탑엔지니어링', '이사사'), ino: C('이노그리드', '이사사'), bim: C('비아이매트릭스', '이사사'),
-      furi: C('퓨리오사AI', '참여 예정'), deepx: C('딥엑스', '참여 예정'), mobi: C('모빌린트', '참여 예정'), bigw: C('빅웨이브로보틱스', '참여 예정'), pers: C('페르소나AI', '참여 예정', LG.pe),
-      dno: C('디노티시아', '정회원'), ak: C('AK에퀴티파트너스', '정회원'), sejong: C('법무법인 세종', '특별회원'), akbaro: C('아크바로파트너스', '특별회원'), smu: C('서울미디어대학원대학교', '특별회원'),
-      up: C('업스테이지', '협력기업', LG.up), hyper: C('하이퍼엑셀', '협력기업', LG.hy), mediq: C('메디큐스타', '협력기업', LG.mq), metadx: C('메타디엑스', '협력기업', LG.md), tsp: C('더세이프파트너스', '협력기업', LG.ts),
-      rebel: C('리벨리온', '협력기업'), elice: C('엘리스그룹', '협력기업'), lg: C('LG AI연구원', '협력기업'), uracle: C('유라클', '협력기업'), simp: C('심플랫폼', '협력기업')
+    const card = (m) => {
+      const tag = API.tagOf ? API.tagOf(m) : '';
+      const logo = m.logo_url || '';
+      return { n: m.name, tag, logo, hasLogo: !!logo, noLogo: !logo, tagColor: tc(tag), href: '/MemberDetail.dc.html?id=' + encodeURIComponent(m.id) };
     };
+    const members = this.state.members || [];
     const L = [
-      { id: 'L5', name: '도메인 서비스', color: '#FF8A1F', desc: '제조·의료·금융·산업안전·로봇·건설 현장에 들어가는 AI 서비스와 에이전트. 피지컬 AI(로봇·AMR)도 이 계층에서 현장과 만납니다.', tech: ['AI 에이전트', '업무 자동화', '로봇·AMR', '산업안전 AI', '의료·수의 진단'], cos: ['miso', 'tira', 'belab', 'finger', 'rz', 'beams', 'bigw', 'pers', 'mediq', 'metadx', 'uracle', 'simp'], tracks: '제조 AI 풀스택 · 피지컬 AI·산업안전' },
-      { id: 'L4', name: '데이터·보안', color: '#19C6B0', desc: '멀티모달 데이터를 통합·표준화하고, 망분리·보안·컴플라이언스를 책임지는 계층입니다.', tech: ['멀티모달 데이터 통합', '데이터 표준화·정제', 'BI·분석', '사이버보안', '망연계'], cos: ['miso', 'hune', 'bim'], tracks: '국산 AI 데이터센터 · 제조 AI 풀스택 · 피지컬 AI·산업안전' },
-      { id: 'L3', name: '파운데이션 모델', color: '#3B9EFF', desc: '국산 LLM과 문서·음성·대화형 AI 모델. 산업 특화 모델과 피지컬 AI 모델로 확장합니다.', tech: ['국산 LLM', 'Document AI', '음성·대화형 AI', '산업 특화 모델'], cos: ['up', 'pers', 'lg'], tracks: '제조 AI 풀스택 · 피지컬 AI·산업안전' },
-      { id: 'L2', name: '인프라', color: '#4F5BFF', desc: '멀티클라우드 운영, GPU·NPU 클라우드, AI 데이터센터와 통합 관리.', tech: ['멀티클라우드', 'NPU 클라우드', 'AI 데이터센터', '운영 플랫폼'], cos: ['mz', 'ino', 'elice'], tracks: '국산 AI 데이터센터' },
-      { id: 'L1', name: '반도체', color: '#8B5CF6', desc: '데이터센터·엣지용 국산 NPU·LPU와 추론 가속기, 엣지 AI 연산 환경.', tech: ['데이터센터 NPU', 'LPU', '엣지 NPU', '추론 가속기'], cos: ['furi', 'deepx', 'mobi', 'dno', 'hyper', 'rebel'], tracks: '국산 AI 데이터센터 · 제조 AI 풀스택' },
-      { id: 'SP', name: '지원 파트너', color: '#E0A82E', desc: '계층 밖에서 수출 PM, 프로젝트 금융·투자, 법률·컴플라이언스, 인재 양성을 맡습니다.', tech: ['수출 PM', '프로젝트 금융', '법률·IP', '인재 양성'], cos: ['tsp', 'ak', 'sejong', 'akbaro', 'smu'], tracks: '모든 트랙 공통 지원' }
-    ];
+      { id: 'L5', name: '도메인 서비스', color: '#FF8A1F', desc: '제조·의료·금융·산업안전·로봇·건설 현장에 들어가는 AI 서비스와 에이전트. 피지컬 AI(로봇·AMR)도 이 계층에서 현장과 만납니다.', tech: ['AI 에이전트', '업무 자동화', '로봇·AMR', '산업안전 AI', '의료·수의 진단'], tracks: '제조 AI 풀스택 · 피지컬 AI·산업안전' },
+      { id: 'L4', name: '데이터·보안', color: '#19C6B0', desc: '멀티모달 데이터를 통합·표준화하고, 망분리·보안·컴플라이언스를 책임지는 계층입니다.', tech: ['멀티모달 데이터 통합', '데이터 표준화·정제', 'BI·분석', '사이버보안', '망연계'], tracks: '국산 AI 데이터센터 · 제조 AI 풀스택 · 피지컬 AI·산업안전' },
+      { id: 'L3', name: '파운데이션 모델', color: '#3B9EFF', desc: '국산 LLM과 문서·음성·대화형 AI 모델. 산업 특화 모델과 피지컬 AI 모델로 확장합니다.', tech: ['국산 LLM', 'Document AI', '음성·대화형 AI', '산업 특화 모델'], tracks: '제조 AI 풀스택 · 피지컬 AI·산업안전' },
+      { id: 'L2', name: '인프라', color: '#4F5BFF', desc: '멀티클라우드 운영, GPU·NPU 클라우드, AI 데이터센터와 통합 관리.', tech: ['멀티클라우드', 'NPU 클라우드', 'AI 데이터센터', '운영 플랫폼'], tracks: '국산 AI 데이터센터' },
+      { id: 'L1', name: '반도체', color: '#8B5CF6', desc: '데이터센터·엣지용 국산 NPU·LPU와 추론 가속기, 엣지 AI 연산 환경.', tech: ['데이터센터 NPU', 'LPU', '엣지 NPU', '추론 가속기'], tracks: '국산 AI 데이터센터 · 제조 AI 풀스택' },
+      { id: 'SP', name: '지원 파트너', color: '#E0A82E', desc: '계층 밖에서 수출 PM, 프로젝트 금융·투자, 법률·컴플라이언스, 인재 양성을 맡습니다.', tech: ['수출 PM', '프로젝트 금융', '법률·IP', '인재 양성'], tracks: '모든 트랙 공통 지원' }
+    ].map((l) => ({ ...l, cos: members.filter((m) => (m.layers || []).includes(l.id)).map(card) }));
     const sel = this.state.sel;
     const curL = L.find((l) => l.id === sel) || L[0];
     const layers = L.map((l, i) => ({ id: l.id, name: l.name, count: l.cos.length, bg: l.color, dx: l.id === sel ? 14 : 0, op: l.id === sel ? 1 : 0.42, gap: i < 4, pick: () => this.setState({ sel: l.id }) }));
@@ -193,7 +200,7 @@ class Component extends DCLogic {
       : { id, who: '—', bg: 'transparent', ink: '#5A6396', bd: '#3B4A9A', fill: 'transparent', txt: '#5A6396' });
     return {
       layers,
-      cur: { id: curL.id, name: curL.name, color: curL.color, desc: curL.desc, tech: curL.tech, cos: curL.cos.map((k) => co[k]), tracks: curL.tracks },
+      cur: { id: curL.id, name: curL.name, color: curL.color, desc: curL.desc, tech: curL.tech, cos: curL.cos, tracks: curL.tracks },
       packages: [
         { no: '01', title: '소버린 AI 기반', desc: '정부·공공·규제기관용 Private AI 인프라', rows: rows({ L4: '휴네시온', L3: '업스테이지', L2: '메가존클라우드', L1: '퓨리오사AI · 하이퍼엑셀' }) },
         { no: '02', title: '문서·에이전트 AI', desc: '인허가·검사 문서, 민원, 컨택센터 자동화', rows: rows({ L5: '페르소나AI', L4: '미소정보기술', L3: '업스테이지' }) },

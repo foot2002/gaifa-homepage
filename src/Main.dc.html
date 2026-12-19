@@ -167,7 +167,7 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <section style="background:#0B1133;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.08)">
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0">
 <div style="padding:34px 24px 34px 0;border-right:1px solid rgba(255,255,255,.08)"><div style="font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#8B5CF6;line-height:1">5</div><div style="margin-top:10px;font-size:15px;color:#C9D0F5">기술 계층 — 반도체부터 도메인 서비스까지</div></div>
-<div style="padding:34px 24px;border-right:1px solid rgba(255,255,255,.08)"><div style="font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#3B9EFF;line-height:1">30</div><div style="margin-top:10px;font-size:15px;color:#C9D0F5">참여·협력 기업</div></div>
+<div style="padding:34px 24px;border-right:1px solid rgba(255,255,255,.08)"><div style="font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#3B9EFF;line-height:1">{{memberCount}}</div><div style="margin-top:10px;font-size:15px;color:#C9D0F5">참여·협력 기업</div></div>
 <div style="padding:34px 24px;border-right:1px solid rgba(255,255,255,.08)"><div style="font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#19C6B0;line-height:1">1</div><div style="margin-top:10px;font-size:15px;color:#C9D0F5">단일 협력 창구</div></div>
 <div style="padding:34px 24px"><div style="font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#FF8A1F;line-height:1">3</div><div style="margin-top:10px;font-size:15px;color:#C9D0F5">첫 리빙랩 트랙 — 수요기관 모집 중</div></div>
 </div>
@@ -253,7 +253,7 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:9px;font-size:13px;background:{{r.bg}};border:1.5px {{r.line}} {{r.color}};color:{{r.ink}}"><span style="font-weight:700">{{r.lbl}}</span><span>{{r.state}}</span></div>
 </sc-for>
 </div>
-<a href="/LabDetail.dc.html" style="margin-top:auto;text-align:center;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:14px">트랙 자세히 보기 →</a>
+<a href="{{t.href}}" style="margin-top:auto;text-align:center;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:14px">트랙 자세히 보기 →</a>
 </div>
 </sc-for>
 </div>
@@ -349,7 +349,7 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
 <div><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#4F5BFF">MEMBERS</div>
 <h2 style="margin:14px 0 0;font-size:clamp(30px,3vw,42px);line-height:1.25;font-weight:900;letter-spacing:-.02em">함께하는 기업</h2></div>
-<div style="display:flex;gap:18px;font-size:14px;color:#4A5275"><span><b style="color:#0B1030">15</b> 가입 확정</span><span><b style="color:#0B1030">5</b> 참여 예정</span><span><b style="color:#0B1030">10</b> 협력기업</span></div>
+<div style="display:flex;gap:18px;font-size:14px;color:#4A5275"><span><b style="color:#0B1030">{{joinedCount}}</b> 가입 확정</span><span><b style="color:#0B1030">{{prospectCount}}</b> 참여 예정</span><span><b style="color:#0B1030">{{partnerCount}}</b> 협력기업</span></div>
 </div>
 <div style="margin-top:36px;display:flex;flex-direction:column;gap:14px">
 <div class="mq"><sc-for list="{{row1}}" as="c" hint-placeholder-count="8"><div style="flex:0 0 auto;width:220px;height:84px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(11,16,48,.08);display:flex;align-items:center;padding:0 16px"><sc-if value="{{c.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{c.logo}}" alt="{{c.n}}" style="height:28px;max-width:150px;object-fit:contain"></sc-if><sc-if value="{{c.noLogo}}" hint-placeholder-val="{{ true }}"><span class="brand"><span class="brand-mark">{{c.mark}}</span><span class="brand-name">{{c.n}}</span></span></sc-if></div></sc-for></div>
@@ -373,28 +373,46 @@ body{margin:0}a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sel: 'L5' }; }
-  renderVals() {
-    const LG = { miso: '/_blob/b02b5d7c5cad62e0cb3a0752752215ba', mz: '/_blob/15c335185a8c5dcc34451124cceb5f32', pe: '/_blob/4ddfdbc23577d6cd645bceb06857af70', up: '/_blob/49add96d9cffe240a86069306e9a1b91', hy: '/_blob/8ecc54577f4be25a95a391177ef564d0', mq: '/_blob/1177bb93318e45db947a90fda0a6d7f6', md: '/_blob/21e54649d15027bbcb7332f5ddc2ac78', ts: '/_blob/9bb790635ea463ddd8504635d29c4617' };
-    const tagColor = (t) => t === '참여 예정' ? '#E06F0A' : t === '협력기업' ? '#1F63B3' : '#5530B8';
-    const MARK = { '티라로보틱스': 'TR', '비이랩': 'BE', '핑거': 'FG', '리스크제로': 'RZ', '휴네시온': 'HN', '빔스온탑엔지니어링': 'BT', '이노그리드': 'IG', '비아이매트릭스': 'BI', '디노티시아': 'DN', 'AK에퀴티파트너스': 'AK', '법무법인 세종': 'SJ', '아크바로파트너스': 'AR', '서울미디어대학원대학교': 'SM', '퓨리오사AI': 'FU', '딥엑스': 'DX', '모빌린트': 'MB', '빅웨이브로보틱스': 'BW', '리벨리온': 'RB', '엘리스그룹': 'EL', 'LG AI연구원': 'LG', '유라클': 'UR', '심플랫폼': 'SI' };
-    const C = (n, tag, logo) => ({ n, tag, logo: logo || '', hasLogo: !!logo, noLogo: !logo, mark: MARK[n] || n.slice(0, 1), tagColor: tagColor(tag) });
-    const co = {
-      miso: C('미소정보기술', '회장사', LG.miso), mz: C('메가존클라우드', '부회장사', LG.mz), tira: C('티라로보틱스', '부회장사'), belab: C('비이랩', '부회장사'),
-      finger: C('핑거', '이사사'), rz: C('리스크제로', '이사사'), hune: C('휴네시온', '이사사'), beams: C('빔스온탑엔지니어링', '이사사'), ino: C('이노그리드', '이사사'), bim: C('비아이매트릭스', '이사사'),
-      furi: C('퓨리오사AI', '참여 예정'), deepx: C('딥엑스', '참여 예정'), mobi: C('모빌린트', '참여 예정'), bigw: C('빅웨이브로보틱스', '참여 예정'), pers: C('페르소나AI', '참여 예정', LG.pe),
-      dno: C('디노티시아', '정회원'), ak: C('AK에퀴티파트너스', '정회원'), sejong: C('법무법인 세종', '특별회원'), akbaro: C('아크바로파트너스', '특별회원'), smu: C('서울미디어대학원대학교', '특별회원'),
-      up: C('업스테이지', '협력기업', LG.up), hyper: C('하이퍼엑셀', '협력기업', LG.hy), mediq: C('메디큐스타', '협력기업', LG.mq), metadx: C('메타디엑스', '협력기업', LG.md), tsp: C('더세이프파트너스', '협력기업', LG.ts),
-      rebel: C('리벨리온', '협력기업'), elice: C('엘리스그룹', '협력기업'), lg: C('LG AI연구원', '협력기업'), uracle: C('유라클', '협력기업'), simp: C('심플랫폼', '협력기업')
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    this.state = {
+      sel: 'L5',
+      members: (API && API.snapshot('members')) || [],
+      projects: (API && API.snapshot('lab_projects')) || [],
+      cases: (API && API.snapshot('cases')) || []
     };
+    this.loadMembers();
+    this.loadLab();
+  }
+  loadMembers() {
+    const API = window.GAIFA_API;
+    if (!API || !API.members) return;
+    API.members().then((rows) => this.setState({ members: rows || [] })).catch(() => {});
+  }
+  loadLab() {
+    const API = window.GAIFA_API;
+    if (!API) return;
+    if (API.projects) API.projects().then((rows) => this.setState({ projects: rows || [] })).catch(() => {});
+    if (API.cases) API.cases().then((rows) => this.setState({ cases: rows || [] })).catch(() => {});
+  }
+  renderVals() {
+    const API = window.GAIFA_API || {};
+    const tagColor = (t) => t === '참여 예정' ? '#E06F0A' : t === '협력기업' ? '#1F63B3' : '#5530B8';
+    const card = (m) => {
+      const tag = API.tagOf ? API.tagOf(m) : '';
+      const logo = m.logo_url || '';
+      return { n: m.name, tag, logo, hasLogo: !!logo, noLogo: !logo, mark: m.short_name || (m.name || '').slice(0, 1), tagColor: tagColor(tag) };
+    };
+    const members = this.state.members || [];
     const L = [
-      { id: 'L5', name: '도메인 서비스', color: '#FF8A1F', desc: '제조·의료·금융·산업안전·로봇·건설 현장에 들어가는 AI 서비스와 에이전트', cos: ['miso', 'tira', 'belab', 'finger', 'rz', 'beams', 'bigw', 'pers', 'mediq', 'metadx', 'uracle', 'simp'] },
-      { id: 'L4', name: '데이터·보안', color: '#19C6B0', desc: '멀티모달 데이터 플랫폼, 데이터 분석·BI, 사이버보안과 망연계', cos: ['miso', 'hune', 'bim'] },
-      { id: 'L3', name: '파운데이션 모델', color: '#3B9EFF', desc: '국산 LLM, 문서·음성 AI, 대화형 AI 모델', cos: ['up', 'pers', 'lg'] },
-      { id: 'L2', name: '인프라', color: '#4F5BFF', desc: '멀티클라우드 운영, GPU·NPU 클라우드, AI 데이터센터', cos: ['mz', 'ino', 'elice'] },
-      { id: 'L1', name: '반도체', color: '#8B5CF6', desc: '데이터센터·엣지용 국산 NPU·LPU와 추론 가속기', cos: ['furi', 'deepx', 'mobi', 'dno', 'hyper', 'rebel'] },
-      { id: 'SP', name: '지원 파트너', color: '#E0A82E', desc: '수출 PM, 프로젝트 금융·투자, 법률·컴플라이언스, 인재 양성', cos: ['tsp', 'ak', 'sejong', 'akbaro', 'smu'] }
-    ];
+      { id: 'L5', name: '도메인 서비스', color: '#FF8A1F', desc: '제조·의료·금융·산업안전·로봇·건설 현장에 들어가는 AI 서비스와 에이전트' },
+      { id: 'L4', name: '데이터·보안', color: '#19C6B0', desc: '멀티모달 데이터 플랫폼, 데이터 분석·BI, 사이버보안과 망연계' },
+      { id: 'L3', name: '파운데이션 모델', color: '#3B9EFF', desc: '국산 LLM, 문서·음성 AI, 대화형 AI 모델' },
+      { id: 'L2', name: '인프라', color: '#4F5BFF', desc: '멀티클라우드 운영, GPU·NPU 클라우드, AI 데이터센터' },
+      { id: 'L1', name: '반도체', color: '#8B5CF6', desc: '데이터센터·엣지용 국산 NPU·LPU와 추론 가속기' },
+      { id: 'SP', name: '지원 파트너', color: '#E0A82E', desc: '수출 PM, 프로젝트 금융·투자, 법률·컴플라이언스, 인재 양성' }
+    ].map((l) => ({ ...l, cos: members.filter((m) => (m.layers || []).includes(l.id)).map(card) }));
     const sel = this.state.sel;
     const cur = L.find((l) => l.id === sel) || L[0];
     const layers = L.map((l) => ({ id: l.id, name: l.name, color: l.color, count: l.cos.length, bg: l.id === sel ? '#F3F4FF' : '#FFFFFF', bd: l.id === sel ? l.color : '#E3E6F2', pick: () => this.setState({ sel: l.id }) }));
@@ -404,23 +422,45 @@ class Component extends DCLogic {
     const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
     const segs = (lit) => ORDER.map((id) => ({ id, bg: lit.includes(id) ? COL[id] : 'transparent', ink: lit.includes(id) ? '#FFFFFF' : '#A0A6C3', bd: lit.includes(id) ? COL[id] : '#C9CEEA' }));
     const NAMES = { L5: 'L5 도메인 서비스', L4: 'L4 데이터·보안', L3: 'L3 파운데이션 모델', L2: 'L2 인프라', L1: 'L1 반도체' };
-    const rows = (need) => ['L5', 'L4', 'L3', 'L2', 'L1'].map((id) => need.includes(id)
-      ? { lbl: NAMES[id], state: '참여 모집', bg: COL[id] + '26', color: COL[id], line: 'solid', ink: '#FFFFFF' }
-      : { lbl: NAMES[id], state: '—', bg: 'transparent', color: 'rgba(143,162,255,.25)', line: 'dashed', ink: '#6E77A8' });
-    const half1 = ['miso', 'mz', 'tira', 'belab', 'finger', 'rz', 'hune', 'beams', 'ino', 'bim', 'dno', 'ak', 'sejong', 'akbaro', 'smu'].map((k) => co[k]);
-    const half2 = ['furi', 'deepx', 'mobi', 'bigw', 'pers', 'up', 'hyper', 'mediq', 'metadx', 'tsp', 'rebel', 'elice', 'lg', 'uracle', 'simp'].map((k) => co[k]);
+    const trackRows = (open, team) => ['L5', 'L4', 'L3', 'L2', 'L1'].map((id) => (team && team[id])
+      ? { lbl: NAMES[id], state: '참여 확정', bg: COL[id], color: COL[id], line: 'solid', ink: '#FFFFFF' }
+      : (open || []).includes(id)
+        ? { lbl: NAMES[id], state: '모집', bg: COL[id] + '26', color: COL[id], line: 'solid', ink: '#FFFFFF' }
+        : { lbl: NAMES[id], state: '—', bg: 'transparent', color: 'rgba(143,162,255,.25)', line: 'dashed', ink: '#6E77A8' });
+    const trackNo = (slug) => {
+      const m = String(slug || '').match(/(\d+)/);
+      return 'TRACK ' + (m ? m[1].padStart(2, '0') : '');
+    };
+    const trackTitle = (title) => {
+      const t = String(title || '');
+      const i = t.indexOf(' · ');
+      return i >= 0 ? t.slice(i + 3) : t;
+    };
+    const tracks = (this.state.projects || []).filter((p) => p.kind === 'track').map((p) => ({
+      no: trackNo(p.slug),
+      title: trackTitle(p.title),
+      goal: p.subtitle || '',
+      rows: trackRows(p.layers_open || [], p.team || {}),
+      href: '/LabProject.dc.html?p=' + encodeURIComponent(p.slug || p.id)
+    }));
+    const ICO = { '의료 진단': 'M12 5v14M5 12h14', '해외 의료': 'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c2.4 2.6 3.6 5.8 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.8-3.6-9s1.2-6.4 3.6-9z', '공공 · 국방': 'M12 3l8 3v6c0 4.5-3.2 7.2-8 9-4.8-1.8-8-4.5-8-9V6z', '수의 진단': 'M12 5v14M5 12h14', '제조': 'M3 20V10l6 3V10l6 3V6l6 3v11z', 'AI 모델': 'M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z', '대화형 AI': 'M5 6h14v9H8l-3 3z', 'AI 인프라': 'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z', '피지컬 AI': 'M9 11h6v7H9zM12 11V8M8 8h8' };
+    const featured = (this.state.cases || []).filter((c) => c.is_featured).slice(0, 9).map((c) => ({
+      area: c.area || '', co: c.company || '', a: c.title || '', b: c.detail || '', icon: ICO[c.area] || 'M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z'
+    }));
+    const half1 = members.filter((m) => m.relation === 'member').map(card);
+    const half2 = members.filter((m) => m.relation !== 'member').map(card);
     return {
+      memberCount: members.length,
+      joinedCount: members.filter((m) => m.relation === 'member').length,
+      prospectCount: members.filter((m) => m.relation === 'prospect').length,
+      partnerCount: members.filter((m) => m.relation === 'partner').length,
       layers,
       selTitle: cur.id === 'SP' ? cur.name : cur.id + ' ' + cur.name,
-      selColor: cur.color, selDesc: cur.desc, selCos: cur.cos.map((k) => co[k]),
+      selColor: cur.color, selDesc: cur.desc, selCos: cur.cos,
       s1x: sx('L1'), s2x: sx('L2'), s3x: sx('L3'), s4x: sx('L4'), s5x: sx('L5'),
       s1o: sel === 'SP' ? 0.28 : so('L1'), s2o: sel === 'SP' ? 0.28 : so('L2'), s3o: sel === 'SP' ? 0.28 : so('L3'), s4o: sel === 'SP' ? 0.28 : so('L4'), s5o: sel === 'SP' ? 0.28 : so('L5'),
       spOp: sel === 'SP' ? 1 : 0.25,
-      tracks: [
-        { no: 'TRACK 01', title: '국산 AI 데이터센터', goal: 'AI 반도체 + 데이터센터 + 클라우드·플랫폼 + 사이버보안. 국산 장비를 장기간 실제 운영해 검증하고 공공 수요와 수출 레퍼런스를 만듭니다.', rows: rows(['L1', 'L2', 'L4']) },
-        { no: 'TRACK 02', title: '제조 AI 풀스택', goal: '제조 데이터 + AI 모델 + AI 가속기 + 산업 자동화. 제조 현장에 적용하고 공정 운영 기술까지 수출 모델로 만듭니다.', rows: rows(['L1', 'L3', 'L4', 'L5']) },
-        { no: 'TRACK 03', title: '피지컬 AI · 산업안전', goal: '로봇·AMR + AI 분석 + 산업안전·시설관리. 실제 산업 현장에서 함께 개발하고 검증해 사업화로 잇습니다.', rows: rows(['L3', 'L4', 'L5']) }
-      ],
+      tracks,
       packages: [
         { no: '01', title: '소버린 AI 기반', desc: '정부·공공·규제기관용 Private AI 인프라', segs: segs(['L1', 'L2', 'L3', 'L4']), members: ['메가존클라우드', '퓨리오사AI', '하이퍼엑셀', '업스테이지', '휴네시온'] },
         { no: '02', title: '문서·에이전트 AI', desc: '인허가·검사 문서, 민원, 컨택센터 자동화', segs: segs(['L3', 'L4', 'L5']), members: ['미소정보기술', '업스테이지', '페르소나AI'] },
@@ -428,17 +468,7 @@ class Component extends DCLogic {
         { no: '04', title: '의료 AI', desc: '결핵 진단, 진료기록 디지털화, 공공보건', segs: segs(['L4', 'L5']), members: ['메디큐스타', '미소정보기술'] },
         { no: '05', title: '수의 진단', desc: '반려동물 진단과 운영', segs: segs(['L4', 'L5']), members: ['메타디엑스', '미소정보기술'] }
       ],
-      cases: [
-        { area: '의료 진단', co: '메디큐스타', a: '결핵 진단 기간 30일 → 3~7일', b: 'AI 현미경 결핵 진단, 식약처 의료기기 인허가', icon: 'M12 5v14M5 12h14' },
-        { area: '해외 의료', co: '미소정보기술', a: '키르기스 공화국 심장내과 병원', b: '진료기록 디지털화 · AI 챗봇 PoC', icon: 'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c2.4 2.6 3.6 5.8 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.8-3.6-9s1.2-6.4 3.6-9z' },
-        { area: '공공 · 국방', co: '미소정보기술', a: '농림축산검역본부 X-ray AI 판독 보조', b: '국방부 정보지능화 사업 수주', icon: 'M12 3l8 3v6c0 4.5-3.2 7.2-8 9-4.8-1.8-8-4.5-8-9V6z' },
-        { area: '수의 진단', co: '메타디엑스', a: '혈액 기반 반려동물 암 선별 AI', b: '누적 고객 90곳 이상', icon: 'M12 5v14M5 12h14' },
-        { area: '제조', co: '미소정보기술', a: '철강 교정조건 AI 추천', b: '실리콘 홀 Vision AI 품질검사', icon: 'M3 20V10l6 3V10l6 3V6l6 3v11z' },
-        { area: 'AI 모델', co: '업스테이지', a: 'Solar LLM · Document AI', b: 'CB Insights 글로벌 AI 100 선정', icon: 'M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z' },
-        { area: '대화형 AI', co: '페르소나AI', a: '국내 첫 AI 클라우드 컨택센터', b: '한국마이크로소프트 협력', icon: 'M5 6h14v9H8l-3 3z' },
-        { area: 'AI 인프라', co: '메가존클라우드', a: '임직원 2,800여 명', b: '해외 10개국 거점의 클라우드 운영', icon: 'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z' },
-        { area: '피지컬 AI', co: '빅웨이브로보틱스', a: '군 최초 AI·로봇 대규모 물류 실증 참여', b: '로봇·물류 현장 실증', icon: 'M9 11h6v7H9zM12 11V8M8 8h8' }
-      ],
+      cases: featured,
       row1: half1.concat(half1),
       row2: half2.concat(half2)
     };

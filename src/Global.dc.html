@@ -131,17 +131,25 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#FF8A1F">PARTNER WITH US</div><h2 style="margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.2">Let’s build your sovereign AI together.</h2><p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:#B9C1EA">해외 정부·기관·기업, 주한 대사관 상무관의 협력 문의를 받습니다.</p></div>
 <div style="font-size:14px;color:#C9D0F5">Global AI Fullstack Association (GAIFA)<br>Gwacheon, Republic of Korea</div>
 </div>
-<div style="flex:1.4 1 480px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:26px;padding:32px">
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:14px">
-<label style="display:flex;flex-direction:column;gap:6px"><b>Organization</b><input type="text" style="padding:12px;border-radius:10px;border:1px solid #D5D9EA"></label>
-<label style="display:flex;flex-direction:column;gap:6px"><b>Country</b><input type="text" style="padding:12px;border-radius:10px;border:1px solid #D5D9EA"></label>
-<label style="display:flex;flex-direction:column;gap:6px"><b>Name</b><input type="text" style="padding:12px;border-radius:10px;border:1px solid #D5D9EA"></label>
-<label style="display:flex;flex-direction:column;gap:6px"><b>Email</b><input type="email" style="padding:12px;border-radius:10px;border:1px solid #D5D9EA"></label>
+<div data-form="inquiry" style="flex:1.4 1 480px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:26px;padding:32px;position:relative">
+<sc-if value="{{gShowForm}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;font-size:14px">
+<label style="display:flex;flex-direction:column;gap:6px"><b>Organization</b><input name="org" class="gf-in" type="text" autocomplete="organization"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><b>Country</b><input name="country" class="gf-in" type="text" autocomplete="country-name"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><b>Name</b><input name="name" class="gf-in" type="text" autocomplete="name"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><b>Email</b><input name="email" class="gf-in" type="email" autocomplete="email"></label>
 </div>
 <div style="margin-top:16px;font-size:14px;font-weight:700">Area of interest</div>
 <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{areas}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.pick}}" style="padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;border:1.5px solid {{a.bd}};background:{{a.bg}};color:{{a.ink}}">{{a.label}}</button></sc-for></div>
-<label style="margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:14px"><b>Message</b><textarea rows="4" style="padding:12px;border-radius:10px;border:1px solid #D5D9EA;resize:vertical"></textarea></label>
-<button type="button" style="margin-top:16px;width:100%;padding:14px;border-radius:12px;border:none;background:#FF8A1F;color:#1A0C00;font-weight:700">Send inquiry · 문의 보내기</button>
+<label style="margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:14px"><b>Message</b><textarea name="message" class="gf-in" rows="4" style="resize:vertical"></textarea></label>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="gf-hp">
+<label class="gf-consent"><input name="consent" data-bool="" type="checkbox"><span><b>[Required] I agree to the collection and use of my personal data.</b><small>Collected: organization, country, name, email · Purpose: replying to this inquiry · Kept for 1 year after it is handled. · [필수] 개인정보 수집·이용 동의 — 수집 항목: 기관명, 국가, 이름, 이메일 · 목적: 문의 회신 · 보유 기간: 처리 완료 후 1년</small></span></label>
+<sc-if value="{{gHasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert">{{gErr}}<br><a href="mailto:{{contact}}">{{contact}}</a></div></sc-if>
+<button type="button" class="gf-btn" onClick="{{gSend}}" style="margin-top:16px;width:100%;padding:14px;border-radius:12px;border:none;background:#FF8A1F;color:#1A0C00;font-weight:700;cursor:pointer">{{gBtn}}</button>
+</sc-if>
+<sc-if value="{{gDone}}" hint-placeholder-val="{{ false }}">
+<div class="gf-ok"><b>Thank you — we received your inquiry.</b>The GAIFA secretariat will reply by email. · 문의를 받았습니다. 사무국이 이메일로 회신드립니다.<br><button type="button" onClick="{{gAgain}}" style="margin-top:14px;padding:10px 16px;border-radius:10px;border:1px solid #BDEFE3;background:#FFFFFF;color:#0D5C52;font-weight:700;cursor:pointer">Send another · 다른 문의</button></div>
+</sc-if>
 </div>
 </div>
 </div>
@@ -152,12 +160,25 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { picked: ['Sovereign Infrastructure'] }; }
+  constructor(props) { super(props); this.state = { picked: ['Sovereign Infrastructure'], gBusy: false, gDone: false, gErr: '' }; }
+  sendInquiry(e) {
+    const API = window.GAIFA_API; const st = this.state;
+    if (!API || st.gBusy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    if (API.missing(f, ['org', 'name', 'email', 'consent']).length) { this.setState({ gErr: 'Please enter organization, name and a valid email, and tick the consent box. · 기관명, 이름, 이메일을 입력하고 동의에 체크해 주세요.' }); return; }
+    this.setState({ gBusy: true, gErr: '' });
+    API.submit('inquiry', { org: f.org, name: f.name, email: f.email, consent: true, website: f.website, title: 'Global inquiry — ' + st.picked.join(', '),
+      data: { country: f.country, areas: st.picked, message: f.message } })
+      .then(() => this.setState({ gBusy: false, gDone: true }))
+      .catch((er) => this.setState({ gBusy: false, gErr: (er && er.message === 'NOT_CONFIGURED' ? 'Online inquiries are not open yet. Please email us. · 온라인 접수 연결 전입니다. 아래 이메일로 보내 주세요.' : 'We could not send your inquiry. Please try again or email us. · 전송하지 못했습니다. 아래 이메일로 보내 주세요.') }));
+  }
   renderVals() {
     const pk = this.state.picked;
     const areas = ['Public & Industrial AI', 'Sovereign Infrastructure', 'Talent & AI Lab', 'Localization'].map((x) => { const on = pk.includes(x); return { label: x, bg: on ? '#070B24' : '#FFFFFF', bd: on ? '#070B24' : '#E3E6F2', ink: on ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ picked: on ? pk.filter((y) => y !== x) : pk.concat(x) }) }; });
     return {
       areas,
+      gShowForm: !this.state.gDone, gDone: this.state.gDone, gHasErr: !!this.state.gErr, gErr: this.state.gErr, contact: (window.GAIFA_API || {}).contact || 'kimin@misoinfo.co.kr',
+      gBtn: this.state.gBusy ? 'Sending… · 보내는 중' : 'Send inquiry · 문의 보내기', gSend: (e) => this.sendInquiry(e), gAgain: () => this.setState({ gDone: false, gErr: '' }),
       pains: [
         { k: '통합 부담', pain: '반도체·클라우드·모델·응용을 직접 골라 붙이느라 비용과 기간이 늘어남', fix: '사전 통합·검증된 패키지로 구축 기간과 총소유비용 절감', color: '#8B5CF6' },
         { k: '책임 분산', pain: '여러 공급사가 얽혀 장애가 나면 책임 소재가 불분명함', fix: '협회 컨소시엄이 하나의 창구로 기획·구축·운영 책임', color: '#4F5BFF' },

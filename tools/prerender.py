@@ -41,13 +41,28 @@ def main():
         page = browser.new_page(viewport={'width': 1440, 'height': 900})
         for _, (out, _, _) in PAGES.items():
             path = ROOT / out
+            if out in ('lab-project.html', 'lab-detail.html', 'news-post.html'):
+                print('건너뜀(주소의 질의로 내용이 정해지거나 이동 페이지):', out)
+                continue
             text = path.read_text(encoding='utf-8')
             if MARK not in text:
                 print('건너뜀(이미 사전 렌더링됨 — build.py를 먼저 실행하세요):', out)
                 continue
             page.goto(base + out, wait_until='load')
             page.wait_for_selector('#dc-root[data-dc-ready]')
-            inner = page.eval_on_selector('#dc-root', 'el => el.innerHTML')
+            try:
+                page.wait_for_load_state('networkidle', timeout=15000)
+            except Exception:
+                pass
+            inner = page.eval_on_selector('#dc-root', '''el => {
+              el.querySelectorAll('[data-rv]').forEach(function (n) {
+                n.removeAttribute('data-rv');
+                n.removeAttribute('data-rv-delay');
+                n.style.animationDelay = '';
+                if (!n.getAttribute('style')) n.removeAttribute('style');
+              });
+              return el.innerHTML;
+            }''')
             if '{{' in re.sub(r'<script.*?</script>', '', inner, flags=re.S):
                 raise SystemExit(f'{out}: 치환되지 않은 {{{{ }}}} 가 남아 있습니다')
             path.write_text(text.replace(MARK, f'<div id="dc-root">{inner}</div>'), encoding='utf-8')

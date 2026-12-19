@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""공개 회원사·실증 과제·성과 사례·소식을 받아 assets/snapshot.js에 저장합니다.
+
+사용법:  python3 tools/snapshot.py
+실패하면 기존 snapshot.js를 그대로 두고 경고만 출력합니다.
+파일이 없으면 빈 스냅숏을 만듭니다.
+"""
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / 'assets' / 'supabase-config.js'
+OUT = ROOT / 'assets' / 'snapshot.js'
+QUERIES = {
+    'members': (
+        'members?select=id,name,name_en,short_name,member_type,relation,grade,'
+        'layers,summary,logo_url,website,sort_order&order=sort_order.asc,name.asc'
+    ),
+    'lab_projects': 'lab_projects?select=*&order=sort_order.asc,updated_at.desc',
+    'cases': 'cases?select=*&order=sort_order.asc',
+    'posts': (
+        'posts?select=id,category,title,summary,cover_url,event_start,event_end,'
+        'location,date_label,pinned,published_at&order=pinned.desc,published_at.desc'
+    ),
+}
+
+
+def read_config():
+    text = CONFIG.read_text(encoding='utf-8')
+    url = re.search(r"url:\s*'([^']*)'", text)
+    key = re.search(r"key:\s*'([^']*)'", text)
+    if not url or not key or not url.group(1) or not key.group(1):
+        raise RuntimeError('supabase-config.js에서 url·key를 읽지 못했습니다')
+    return url.group(1).rstrip('/'), key.group(1)
+
+
+def fetch_rows(url, key, query, label):
+    req = urllib.request.Request(
+        url + '/rest/v1/' + query,
+        headers={'apikey': key, 'Accept': 'application/json'},
+    )
+    with urllib.request.urlopen(req, timeout=30) as res:
+        data = json.loads(res.read().decode('utf-8'))
+    if not isinstance(data, list):
+        raise RuntimeError(label + ' 응답이 배열이 아닙니다')
+    return data
+
+
+def write_snapshot(payload):
+    OUT.write_text(
+        'window.GAIFA_SNAPSHOT = ' + json.dumps(payload, ensure_ascii=False) + ';\n',
+        encoding='utf-8',
+    )
+
+
+def write_empty():
+    write_snapshot({'generated_at': '', 'members': [], 'lab_projects': [], 'cases': [], 'posts': []})
+
+
+def main():
+    try:
+        url, key = read_config()
+        payload = {
+            'generated_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        }
+        for name, query in QUERIES.items():
+            payload[name] = fetch_rows(url, key, query, name)
+        write_snapshot(payload)
+        print(
+            '생성: assets/snapshot.js',
+            f"(회원사 {len(payload['members'])}곳, 과제 {len(payload['lab_projects'])}건, 사례 {len(payload['cases'])}건, 소식 {len(payload['posts'])}건)",
+        )
+    except (OSError, RuntimeError, ValueError, urllib.error.URLError, json.JSONDecodeError) as err:
+        print('경고: 스냅숏을 갱신하지 못했습니다:', err, file=sys.stderr)
+        if OUT.exists():
+            print('기존 assets/snapshot.js를 유지합니다', file=sys.stderr)
+        else:
+            write_empty()
+            print('빈 assets/snapshot.js를 만들었습니다', file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()

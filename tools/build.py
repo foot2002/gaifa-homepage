@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """src/*.dc.html(디자인 시안 원본)을 정적 웹사이트 HTML로 변환합니다.
 
-사용법:  python3 tools/build.py
+사용법:  python3 tools/snapshot.py && python3 tools/build.py
 결과:    저장소 루트에 index.html 등 페이지, assets/components.js 생성
 이후 사전 렌더링(검색 노출·빠른 첫 화면):  python3 tools/prerender.py
 """
@@ -23,6 +23,7 @@ PAGES = {
     'FullStack': ('fullstack.html', 'K-AI 풀스택', '5계층 K-AI 풀스택 아키텍처와 산업별 표준 패키지, 표준·인증 로드맵.'),
     'LabIntro': ('lab.html', '리빙랩 소개', '수요기관이 과제를 올리고, 회원사가 팀을 꾸려 실증하고, 진행 단계와 성과가 공개되는 GAIFA 리빙랩.'),
     'LivingLab': ('lab-board.html', '실증 과제 보드', '모집 중인 실증 과제와 진행 단계, 공개된 성과를 한 보드에서 확인하세요.'),
+    'LabProject': ('lab-project.html', '실증 과제', '사무국이 게시한 실증 과제의 문제 정의, 계층별 팀 구성, 진행 기록과 성과.'),
     'LabDetail': ('lab-detail.html', '과제 상세 — 트랙 02 제조 AI 풀스택', '제조 현장의 AI 풀스택 실증 과제: 문제 정의, 계층별 참여 슬롯, 진행 기록.'),
     'LabPropose': ('lab-propose.html', '과제 제안하기', '3단계로 실증 과제를 제안하면 사무국이 계층 구성과 팀 매칭을 돕습니다.'),
     'Members': ('members.html', '회원사', '회원사 디렉토리, 검증 사례, 등급별 회비와 혜택, 가입 문의.'),
@@ -30,6 +31,8 @@ PAGES = {
     'Global': ('global.html', '글로벌 · Global', 'K-AI Full-Stack packages for global partners: one coalition, one contract, verified in Korea.'),
     'Insight': ('insight.html', '인사이트', '간담회 기록, 정책 제안·백서, 공급망 인텔리전스, 국·영문 뉴스레터.'),
     'News': ('news.html', '소식', '협회 공지, 행사, 보도자료와 일정.'),
+    'NewsPost': ('news-post.html', '소식', '협회 공지, 소식, 행사 안내'),
+    'Privacy': ('privacy.html', '개인정보처리방침', '(사)글로벌AI풀스택협회 개인정보처리방침'),
 }
 COMPONENTS = ['SiteNav', 'SiteFooter']
 
@@ -121,14 +124,16 @@ button,input,textarea,select{font-family:inherit}
 #dc-root{min-height:100vh;background:#F6F7FB;overflow-x:clip}
 img{max-width:100%}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-.dc-import[data-name="SiteNav"]{display:block;height:72px}
-section[id]{scroll-margin-top:148px}
-.rv{opacity:0;transform:translateY(28px)}
-.rv.in{animation:gaifa-rise 1.55s cubic-bezier(.22,1,.36,1) both}
-.rv.shown{opacity:1;transform:none;animation:none}
+.dc-import[data-name="SiteNav"]{display:block;height:var(--nav-h,72px)}
+section[id]{scroll-margin-top:calc(var(--nav-h,72px) + 76px)}
+[data-rv]{opacity:0;transform:translateY(28px)}
+[data-rv="in"]{animation:gaifa-rise 1.55s cubic-bezier(.22,1,.36,1) both}
+[data-rv="shown"]{opacity:1;transform:none;animation:none}
 @keyframes gaifa-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.rv,.rv.in,.rv.shown{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
-.subnav{position:sticky;top:72px;z-index:40;background:rgba(246,247,251,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,23,70,.06);box-shadow:0 10px 28px rgba(15,23,70,.04)}
+@media (prefers-reduced-motion: reduce){[data-rv]{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
+html[lang=en] .gn-name{display:block;max-width:190px;font-size:14px!important;line-height:1.2}
+@media (max-width:1199px){html[lang=en] nav.gn{gap:10px!important}html[lang=en] .gn-menu{gap:12px!important}html[lang=en] .gn-name{max-width:150px}}
+.subnav{position:sticky;top:var(--nav-h,72px);z-index:40;background:rgba(246,247,251,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,23,70,.06);box-shadow:0 10px 28px rgba(15,23,70,.04)}
 .subnav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
 .subnav .tab{appearance:none;border:1px solid rgba(15,23,70,.08);background:#fff;color:#2A3158;font:inherit;font-weight:750;font-size:14px;letter-spacing:-.01em;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,70,.05);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .subnav .tab:hover{background:#fff;color:#070B24;transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,70,.1);opacity:1}
@@ -170,6 +175,16 @@ section[id]{scroll-margin-top:148px}
 .ly::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#0B1030)}
 .soft{background:#F7F8FB;border:1px solid rgba(11,16,48,.06);border-radius:16px}
 .kpi .val{margin-top:8px;font-family:var(--f-display);font-size:20px;font-weight:700;color:#C5CADB}
+.gf-in{padding:12px;border-radius:10px;border:1px solid #D5D9EA;font:inherit;font-size:14px;background:#fff;color:#0B1030;width:100%;box-sizing:border-box}
+.gf-in:focus,.fld:focus{outline:2px solid #4F5BFF;outline-offset:1px;border-color:#4F5BFF}
+.gf-hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+.gf-consent{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:#2B3256;cursor:pointer}
+.gf-consent input{margin-top:4px;flex:none;width:16px;height:16px}
+.gf-consent small{display:block;margin-top:2px;color:#6B7393;font-size:12px;line-height:1.55}
+.gf-err{margin-top:12px;padding:12px 14px;border-radius:10px;background:#FFF1EC;border:1px solid #FFC9B5;color:#9A2B0B;font-size:13px;line-height:1.6}
+.gf-err a{color:#9A2B0B;font-weight:700;text-decoration:underline}
+.gf-ok{margin-top:16px;padding:22px;border-radius:16px;background:#ECFBF7;border:1px solid #BDEFE3;color:#0D5C52;text-align:center;font-size:14px;line-height:1.7}
+.gf-ok b{display:block;margin-bottom:4px;font-size:18px;color:#0B3F38}
 </style>"""
 
 
@@ -218,7 +233,11 @@ def build():
 {rest}
 <script src="assets/i18n-dict.js"></script>
 <script src="assets/i18n-extra.js"></script>
+<script src="assets/i18n-forms.js"></script>
 <script src="assets/i18n-en.js"></script>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/snapshot.js"></script>
+<script src="assets/gaifa-api.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script src="assets/components.js"></script>
 </head>
@@ -239,9 +258,50 @@ if (location.hash) {{ var t = document.getElementById(decodeURIComponent(locatio
         (ROOT / out).write_text(page, encoding='utf-8')
         print('생성:', out)
 
-    urls = ''.join(f'  <url><loc>{SITE_URL}/{"" if o == "index.html" else o}</loc></url>\n' for o, _, _ in PAGES.values())
+    (ROOT / 'lab-detail.html').write_text("""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0;url=lab-project.html?p=track-02">
+<title>트랙 02 페이지로 이동합니다 | """ + SITE_NAME + """</title>
+<script>location.replace('lab-project.html?p=track-02');</script>
+</head>
+<body>
+<p style="padding:24px;font-family:sans-serif"><a href="lab-project.html?p=track-02">트랙 02 페이지로 이동합니다</a></p>
+</body>
+</html>
+""", encoding='utf-8')
+    print('생성: lab-detail.html')
+
+    skip_sitemap = {'lab-detail.html', 'lab-project.html', 'news-post.html'}
+    urls = ''.join(
+        f'  <url><loc>{SITE_URL}/{"" if o == "index.html" else o}</loc></url>\n'
+        for o, _, _ in PAGES.values() if o not in skip_sitemap
+    )
+    snap_path = ROOT / 'assets' / 'snapshot.js'
+    if snap_path.exists():
+        snap_text = snap_path.read_text(encoding='utf-8')
+        snap_m = re.search(r'window\.GAIFA_SNAPSHOT\s*=\s*(\{.*\})\s*;', snap_text, re.S)
+        if snap_m:
+            try:
+                snap = json.loads(snap_m.group(1))
+            except json.JSONDecodeError:
+                snap = {}
+            for row in snap.get('members') or []:
+                mid = row.get('id')
+                if mid:
+                    urls += f'  <url><loc>{SITE_URL}/member-detail.html?id={html.escape(str(mid), quote=True)}</loc></url>\n'
+            for row in snap.get('lab_projects') or []:
+                key = row.get('slug') or row.get('id')
+                if key:
+                    urls += f'  <url><loc>{SITE_URL}/lab-project.html?p={html.escape(str(key), quote=True)}</loc></url>\n'
+            for row in snap.get('posts') or []:
+                pid = row.get('id')
+                if pid:
+                    urls += f'  <url><loc>{SITE_URL}/news-post.html?id={html.escape(str(pid), quote=True)}</loc></url>\n'
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
-    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
     print('생성: sitemap.xml, robots.txt')
 
 

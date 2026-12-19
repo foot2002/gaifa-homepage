@@ -7,6 +7,8 @@
   function translateCore(core) {
     var D = dict();
     if (Object.prototype.hasOwnProperty.call(D, core)) return D[core];
+    var P = window.GAIFA_PATTERNS || [];
+    for (var pi = 0; pi < P.length; pi++) { var pm = P[pi][0].exec(core); if (pm) return P[pi][1](pm, D); }
     var month = /^(\d{4})년\s*(\d{1,2})월$/.exec(core);
     if (month) return MONTHS[Number(month[2]) - 1] + ' ' + month[1];
     var layerOpen = /^계층 (\d+)개 모집 중$/.exec(core);

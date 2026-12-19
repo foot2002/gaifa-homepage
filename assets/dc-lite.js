@@ -168,11 +168,13 @@
     if (t === 'input' || t === 'textarea' || t === 'select') return attrKey(a) === attrKey(b);
     return true;
   }
+  function runtimeAttr(name) { return name.indexOf('data-rv') === 0; }
   function patchAttrs(a, b) {
     var i, at;
+    var styleChanged = a.getAttribute('style') !== b.getAttribute('style');
     for (i = a.attributes.length - 1; i >= 0; i--) {
       at = a.attributes[i];
-      if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+      if (!b.hasAttribute(at.name) && !runtimeAttr(at.name)) a.removeAttribute(at.name);
     }
     for (i = 0; i < b.attributes.length; i++) {
       at = b.attributes[i];
@@ -181,6 +183,7 @@
         else a.setAttribute(at.name, at.value);
       }
     }
+    if (styleChanged && a.hasAttribute('data-rv-delay')) a.style.animationDelay = a.getAttribute('data-rv-delay');
   }
   function morphChildren(from, to) {
     var next = Array.prototype.slice.call(to.childNodes);
@@ -237,6 +240,7 @@
         if (window.GAIFA && GAIFA.lang === 'en' && GAIFA.apply) GAIFA.apply(root);
         if (window.GAIFA && GAIFA.translateChrome) GAIFA.translateChrome();
         armMotion(root);
+        syncNavH();
         armSubnav(root);
       }
       function schedule() {
@@ -260,9 +264,9 @@
     revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          if (!en.target.classList.contains('in')) en.target.classList.add('in');
+          if (en.target.getAttribute('data-rv') === '') en.target.setAttribute('data-rv', 'in');
         } else {
-          en.target.classList.remove('in', 'shown');
+          en.target.setAttribute('data-rv', '');
         }
       });
     }, { threshold: 0, rootMargin: '0px 0px -48px 0px' });
@@ -272,22 +276,21 @@
     if (!el || el.nodeType !== 1) return;
     if (el.classList.contains('dots') || el.classList.contains('mq')) return;
     if (el.closest && el.closest('.mq')) return;
+    if (el.hasAttribute('data-rv')) return;
     var rect = el.getBoundingClientRect();
     if (rect.height < 8 || rect.width < 8) return;
-    if (!el.dataset.rvBound) {
-      el.dataset.rvBound = '1';
-      el.addEventListener('animationend', function (ev) {
-        if (ev.animationName === 'gaifa-rise') el.classList.add('shown');
-      });
-    }
-    el.classList.add('rv');
-    el.style.animationDelay = delay ? delay + 's' : '';
+    el.addEventListener('animationend', function (ev) {
+      if (ev.animationName === 'gaifa-rise') el.setAttribute('data-rv', 'shown');
+    });
+    var delayCss = delay ? delay + 's' : '';
+    if (delayCss) el.setAttribute('data-rv-delay', delayCss);
+    el.style.animationDelay = delayCss;
     var vh = window.innerHeight;
     var seen = rect.top < vh - 48 && rect.bottom > 48;
-    if (seen) el.classList.add('in');
-    else el.classList.remove('in', 'shown');
+    el.setAttribute('data-rv', seen ? 'in' : '');
     ensureRevealIO().observe(el);
   }
+  var cardRevealSections = typeof WeakSet === 'function' ? new WeakSet() : null;
   function armMotion(root) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var cardSel = '.lift, .case, .prog, .person, .phase, .bed, .mcard, .benefit, .kpi, .soft';
@@ -303,7 +306,9 @@
         return;
       }
       var cards = section.querySelectorAll(cardSel);
-      if (cards.length >= 2) {
+      /* 카드가 2장 이상이던 섹션은 필터로 줄어도 섹션 전체를 다시 숨기지 않습니다 */
+      if (cards.length >= 2 && cardRevealSections) cardRevealSections.add(section);
+      if (cards.length >= 2 || (cardRevealSections && cardRevealSections.has(section))) {
         var head = section.querySelector('h2');
         if (head) markReveal(head, 0);
         Array.prototype.forEach.call(cards, function (el, i) {
@@ -313,6 +318,16 @@
       }
       markReveal(section, 0);
     });
+  }
+  var navRO = null;
+  function syncNavH() {
+    var nav = document.querySelector('nav.gn');
+    if (!nav) return;
+    document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+    if (!navRO && window.ResizeObserver) {
+      navRO = new ResizeObserver(function () { syncNavH(); });
+      navRO.observe(nav);
+    }
   }
   function armSubnav(root) {
     var links = Array.prototype.filter.call(root.querySelectorAll('.subnav a.tab[href^="#"]'), function (a) {

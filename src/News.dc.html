@@ -56,13 +56,14 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 <div style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;overflow:hidden">
 <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
-<a href="#" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<a href="{{n.href}}" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
 <span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:{{n.bg}};color:{{n.ink}}">{{n.cat}}</span>
 <span style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#6B7393">{{n.date}}</span>
-<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">{{n.title}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">{{n.sub}}</span></span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px"><sc-if value="{{n.pinned}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-right:6px;padding:2px 7px;border-radius:999px;background:#FFF1E4;color:#B85A08;font-size:11px;font-weight:700;vertical-align:middle">고정</span></sc-if>{{n.title}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">{{n.sub}}</span></span>
 <span style="color:#A0A6C3">›</span>
 </a>
 </sc-for>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#8A90AE">등록된 소식이 없습니다</div></sc-if>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#8A90AE">이 분류의 글이 아직 없습니다</div></sc-if>
 </div>
 
@@ -72,8 +73,9 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
 <sc-for list="{{cells}}" as="d" hint-placeholder-count="35"><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Space Grotesk',sans-serif;font-size:14px;background:{{d.bg}};color:{{d.ink}};font-weight:{{d.fw}}"><span>{{d.n}}</span><span style="width:6px;height:6px;border-radius:50%;background:{{d.dot}}"></span></div></sc-for>
 </div>
-<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px">
-<sc-for list="{{evs}}" as="e" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{e.color}}"></span><b style="font-family:'Space Grotesk',sans-serif;width:42px">{{e.day}}</b><span>{{e.t}}</span></div></sc-for>
+<div style="margin-top:18px;font-weight:900;font-size:15px">이 달의 일정</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<sc-for list="{{evs}}" as="e" hint-placeholder-count="2"><a href="{{e.href}}" style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{e.color}}"></span><b style="font-family:'Space Grotesk',sans-serif;width:42px">{{e.day}}</b><span>{{e.t}}</span></a></sc-for>
 <sc-if value="{{noEv}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;align-items:center;color:#6B7393"><span class="ping" style="width:10px;height:10px;border-radius:50%;background:#FF8A1F"></span>창립총회 · 설립허가 신청은 일정 확정 후 표시됩니다</div></sc-if>
 </div>
 </aside>
@@ -85,29 +87,107 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { cat: '전체', m: 11 }; }
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    const posts = (API && API.snapshot('posts')) || [];
+    const ym = this.pickMonth(posts);
+    this.state = { cat: '전체', y: ym.y, m: ym.m, moved: false, posts };
+    this.loadPosts();
+  }
+  todayYmd() {
+    const k = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const p = (n) => (n < 10 ? '0' : '') + n;
+    return k.getUTCFullYear() + '-' + p(k.getUTCMonth() + 1) + '-' + p(k.getUTCDate());
+  }
+  pickMonth(posts) {
+    const today = this.todayYmd();
+    const ev = (posts || []).filter((p) => p.event_start);
+    const upcoming = ev.filter((p) => (p.event_end || p.event_start) >= today)
+      .sort((a, b) => String(a.event_start).localeCompare(String(b.event_start)));
+    const recent = ev.slice().sort((a, b) => String(b.event_end || b.event_start).localeCompare(String(a.event_end || a.event_start)));
+    const src = upcoming[0] || recent[0];
+    if (src) {
+      const key = upcoming[0] ? src.event_start : (src.event_end || src.event_start);
+      return { y: Number(String(key).slice(0, 4)), m: Number(String(key).slice(5, 7)) };
+    }
+    const k = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1 };
+  }
+  loadPosts() {
+    const API = window.GAIFA_API;
+    if (!API || !API.posts) return;
+    API.posts().then((rows) => {
+      const posts = rows || [];
+      const next = { posts };
+      if (!this.state.moved) {
+        const ym = this.pickMonth(posts);
+        next.y = ym.y;
+        next.m = ym.m;
+      }
+      this.setState(next);
+    }).catch(() => {});
+  }
+  shiftMonth(delta) {
+    let y = this.state.y;
+    let m = this.state.m + delta;
+    if (m < 1) { m = 12; y -= 1; }
+    if (m > 12) { m = 1; y += 1; }
+    this.setState({ y, m, moved: true });
+  }
   renderVals() {
     const st = this.state;
+    const API = window.GAIFA_API || {};
     const CS = { '공지': ['#EFEAFF', '#5530B8'], '소식': ['#E8F2FF', '#1F63B3'], '행사': ['#FFF1E4', '#B85A08'] };
-    const ALL = [
-      { cat: '행사', date: '2026.11.19', title: 'AI풀스택 정책 간담회 개최', sub: '국회의원회관 · 김종민 의원실 주최 · 참여 기업 요구사항 정리' },
-      { cat: '공지', date: '2026.11', title: '임원사 및 회원사 모집 공고', sub: '신청기간 ~2026.11.28 18:00 · 이메일 접수' },
-      { cat: '공지', date: '2026.11.28', title: '창립 회원 모집 마감', sub: '임원사 · 정회원사 신청 마감' },
-      { cat: '소식', date: '예정', title: '창립총회', sub: '설립 의결 · 정관 승인 · 임원 선임' },
-      { cat: '소식', date: '예정', title: '산업통상부 설립허가 신청', sub: '사단법인 글로벌AI풀스택협회' },
-      { cat: '소식', date: '예정', title: '공식 홈페이지 GAIFA.or.kr 오픈', sub: '리빙랩 실증 과제 보드 공개' }
-    ];
-    const items = ALL.filter((n) => st.cat === '전체' || n.cat === st.cat).map((n) => ({ ...n, bg: CS[n.cat][0], ink: CS[n.cat][1] }));
+    const COL = { '행사': '#FF8A1F', '공지': '#3B9EFF', '소식': '#4F5BFF' };
+    const posts = st.posts || [];
+    const dateOf = (p) => (API.dateOf ? API.dateOf(p) : (p.date_label || ''));
+    const items = posts.filter((n) => st.cat === '전체' || n.category === st.cat).map((n) => ({
+      cat: n.category, date: dateOf(n), title: n.title || '', sub: n.summary || '',
+      pinned: !!n.pinned, href: '/NewsPost.dc.html?id=' + encodeURIComponent(n.id),
+      bg: (CS[n.category] || CS['소식'])[0], ink: (CS[n.category] || CS['소식'])[1]
+    }));
     const cats = ['전체', '공지', '소식', '행사'].map((x) => ({ label: x === '전체' ? '전체' : x === '공지' ? '공지사항' : x === '소식' ? '협회 소식·보도자료' : '행사 일정', cls: st.cat === x ? 'tab on' : 'tab', pick: () => this.setState({ cat: x }) }));
-    const M = { 11: { label: '2026년 11월', start: 0, days: 30, ev: { 19: ['AI풀스택 정책 간담회', '#FF8A1F'], 28: ['창립 회원 모집 마감', '#3B9EFF'] } }, 12: { label: '2026년 12월', start: 2, days: 31, ev: {} } };
-    const cur = M[st.m];
+    const y = st.y;
+    const m = st.m;
+    const start = new Date(y, m - 1, 1).getDay();
+    const days = new Date(y, m, 0).getDate();
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const monthStart = y + '-' + pad(m) + '-01';
+    const monthEnd = y + '-' + pad(m) + '-' + pad(days);
+    const marks = {};
+    posts.forEach((p) => {
+      if (!p.event_start) return;
+      const from = p.event_start;
+      const to = p.event_end || p.event_start;
+      if (to < monthStart || from > monthEnd) return;
+      let d = from < monthStart ? monthStart : from;
+      const last = to > monthEnd ? monthEnd : to;
+      while (d <= last) {
+        const day = Number(d.slice(8, 10));
+        if (!marks[day]) marks[day] = COL[p.category] || '#4F5BFF';
+        const next = new Date(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)) + 1);
+        d = next.getFullYear() + '-' + pad(next.getMonth() + 1) + '-' + pad(next.getDate());
+      }
+    });
     const cells = [];
-    for (let i = 0; i < cur.start; i++) cells.push({ n: '', bg: 'transparent', ink: '#0B1030', fw: 400, dot: 'transparent' });
-    for (let d = 1; d <= cur.days; d++) { const e = cur.ev[d]; cells.push({ n: d, bg: e ? e[1] + '22' : '#F6F7FB', ink: e ? '#0B1030' : '#4A5275', fw: e ? 700 : 400, dot: e ? e[1] : 'transparent' }); }
-    const evs = Object.keys(cur.ev).map((d) => ({ day: (st.m) + '.' + d, t: cur.ev[d][0], color: cur.ev[d][1] }));
+    for (let i = 0; i < start; i++) cells.push({ n: '', bg: 'transparent', ink: '#0B1030', fw: 400, dot: 'transparent' });
+    for (let d = 1; d <= days; d++) {
+      const color = marks[d];
+      cells.push({ n: d, bg: color ? color + '22' : '#F6F7FB', ink: color ? '#0B1030' : '#4A5275', fw: color ? 700 : 400, dot: color || 'transparent' });
+    }
+    const evs = posts.filter((p) => p.event_start && (p.event_end || p.event_start) >= monthStart && p.event_start <= monthEnd)
+      .sort((a, b) => String(a.event_start).localeCompare(String(b.event_start)))
+      .map((p) => ({
+        day: m + '.' + Number(String(p.event_start < monthStart ? monthStart : p.event_start).slice(8, 10)),
+        t: p.title || '',
+        color: COL[p.category] || '#4F5BFF',
+        href: '/NewsPost.dc.html?id=' + encodeURIComponent(p.id)
+      }));
     return {
-      cats, items, empty: items.length === 0, cells, evs, noEv: evs.length === 0, monthLabel: cur.label,
-      prevM: () => this.setState({ m: 11 }), nextM: () => this.setState({ m: 12 })
+      cats, items, none: posts.length === 0, empty: posts.length > 0 && items.length === 0,
+      cells, evs, noEv: evs.length === 0, monthLabel: y + '년 ' + m + '월',
+      prevM: () => this.shiftMonth(-1), nextM: () => this.shiftMonth(1)
     };
   }
 }

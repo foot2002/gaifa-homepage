@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>회원사 상세 — 미소정보기술</title>
+<title>회원사 상세</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,6 +18,21 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 </helmet>
 <div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
 
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="members" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:24px 0 72px">
+<div style="font-size:13px;color:#8FA2FF"><a href="/Members.dc.html">회원사</a></div>
+<h1 style="margin:18px 0 0;font-size:clamp(32px,3.4vw,46px);font-weight:900">회원사를 찾을 수 없습니다</h1>
+<a href="/Members.dc.html" style="display:inline-block;margin-top:24px;background:#FF8A1F;color:#1A0C00;font-weight:700;padding:13px 20px;border-radius:12px">회원사 목록 보기</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{found}}" hint-placeholder-val="{{ true }}">
 <section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
 <div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,rgba(25,198,176,.22),transparent 50%)"></div>
@@ -25,19 +40,25 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 <dc-import name="SiteNav" active="members" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding:18px 0 56px">
 <div style="flex:1 1 460px;min-width:0">
-<div style="font-size:13px;color:#8FA2FF"><a href="/Members.dc.html">회원사</a> › 미소정보기술</div>
-<div style="margin-top:22px;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;border-radius:16px;padding:14px 20px"><img src="/_blob/b02b5d7c5cad62e0cb3a0752752215ba" alt="미소정보기술 MISO InfoTech" style="height:46px;width:auto"></div>
-<h1 style="margin:20px 0 0;font-size:clamp(34px,3.6vw,50px);font-weight:900;letter-spacing:-.02em">산업 데이터를 연결하고,<br>AI의 가치를 완성합니다</h1>
-<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700"><span style="padding:6px 12px;border-radius:999px;background:#FF8A1F;color:#1A0C00">회장사</span><span style="padding:6px 12px;border-radius:999px;background:#19C6B0">L4 데이터·보안</span><span style="padding:6px 12px;border-radius:999px;background:#E06F0A">L5 도메인 서비스</span><span style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1)">제조 · 의료 · 금융 · 공공</span></div>
+<div style="font-size:13px;color:#8FA2FF"><a href="/Members.dc.html">회원사</a> › {{name}}</div>
+<sc-if value="{{hasLogo}}" hint-placeholder-val="{{ true }}"><div style="margin-top:22px;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;border-radius:16px;padding:14px 20px"><img src="{{logo}}" alt="{{name}}" style="height:46px;width:auto"></div></sc-if>
+<sc-if value="{{noLogo}}" hint-placeholder-val="{{ false }}"><div style="margin-top:22px;display:inline-flex;align-items:center;gap:10px"><span class="brand"><span class="brand-mark">{{mark}}</span><span class="brand-name" style="color:#FFFFFF">{{name}}</span></span></div></sc-if>
+<h1 style="margin:20px 0 0;font-size:clamp(34px,3.6vw,50px);font-weight:900;letter-spacing:-.02em"><sc-if value="{{headline2}}" hint-placeholder-val="{{ true }}">{{headline1}}<br>{{headline2}}</sc-if><sc-if value="{{headlinePlain}}" hint-placeholder-val="{{ false }}">{{headline1}}</sc-if></h1>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700">
+<span style="padding:6px 12px;border-radius:999px;background:#FF8A1F;color:#1A0C00">{{tag}}</span>
+<sc-for list="{{layerChips}}" as="h" hint-placeholder-count="2"><span style="padding:6px 12px;border-radius:999px;background:{{h.bg}};color:{{h.ink}}">{{h.label}}</span></sc-for>
+<sc-if value="{{industries}}" hint-placeholder-val="{{ true }}"><span style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1)">{{industries}}</span></sc-if>
+</div>
+<sc-if value="{{summaryOnly}}" hint-placeholder-val="{{ false }}"><p style="margin:18px 0 0;font-size:16px;line-height:1.7;color:#B9C1EA">{{summary}}</p></sc-if>
 </div>
 <div style="flex:0 1 340px;min-width:0">
-<svg viewBox="0 0 300 300" role="img" aria-label="미소정보기술이 맡은 L4와 L5 계층이 빛나는 스택" style="display:block;width:100%;height:auto">
-<g opacity=".22"><polygon points="70,250 150,290 150,302 70,262" fill="#6D3FE0"/><polygon points="150,290 230,250 230,262 150,302" fill="#5530B8"/><polygon points="150,210 230,250 150,290 70,250" fill="#8B5CF6"/></g>
-<g opacity=".22"><polygon points="70,206 150,246 150,258 70,218" fill="#3B45D9"/><polygon points="150,246 230,206 230,218 150,258" fill="#2E36B0"/><polygon points="150,166 230,206 150,246 70,206" fill="#4F5BFF"/></g>
-<g opacity=".22"><polygon points="70,162 150,202 150,214 70,174" fill="#2A7FDB"/><polygon points="150,202 230,162 230,174 150,214" fill="#1F63B3"/><polygon points="150,122 230,162 150,202 70,162" fill="#3B9EFF"/></g>
-<g class="lit"><polygon points="70,118 150,158 150,170 70,130" fill="#12A08F"/><polygon points="150,158 230,118 230,130 150,170" fill="#0D7D70"/><polygon points="150,78 230,118 150,158 70,118" fill="#19C6B0"/></g>
-<g class="lit" style="animation-delay:-1.2s"><polygon points="70,74 150,114 150,126 70,86" fill="#E06F0A"/><polygon points="150,114 230,74 230,86 150,126" fill="#B85A08"/><polygon points="150,34 230,74 150,114 70,74" fill="#FF8A1F"/></g>
-<g font-size="12" font-weight="700" fill="#FFFFFF"><text x="238" y="78">L5</text><text x="238" y="122">L4</text></g>
+<svg viewBox="0 0 300 300" role="img" aria-label="{{stackLabel}}" style="display:block;width:100%;height:auto">
+<g opacity="{{l1op}}"><polygon points="70,250 150,290 150,302 70,262" fill="#6D3FE0"/><polygon points="150,290 230,250 230,262 150,302" fill="#5530B8"/><polygon points="150,210 230,250 150,290 70,250" fill="#8B5CF6"/></g>
+<g opacity="{{l2op}}"><polygon points="70,206 150,246 150,258 70,218" fill="#3B45D9"/><polygon points="150,246 230,206 230,218 150,258" fill="#2E36B0"/><polygon points="150,166 230,206 150,246 70,206" fill="#4F5BFF"/></g>
+<g opacity="{{l3op}}"><polygon points="70,162 150,202 150,214 70,174" fill="#2A7FDB"/><polygon points="150,202 230,162 230,174 150,214" fill="#1F63B3"/><polygon points="150,122 230,162 150,202 70,162" fill="#3B9EFF"/></g>
+<g class="{{l4cls}}" opacity="{{l4op}}"><polygon points="70,118 150,158 150,170 70,130" fill="#12A08F"/><polygon points="150,158 230,118 230,130 150,170" fill="#0D7D70"/><polygon points="150,78 230,118 150,158 70,118" fill="#19C6B0"/></g>
+<g class="{{l5cls}}" opacity="{{l5op}}" style="animation-delay:-1.2s"><polygon points="70,74 150,114 150,126 70,86" fill="#E06F0A"/><polygon points="150,114 230,74 230,86 150,126" fill="#B85A08"/><polygon points="150,34 230,74 150,114 70,74" fill="#FF8A1F"/></g>
+<g font-size="12" font-weight="700" fill="#FFFFFF"><sc-for list="{{stackLabels}}" as="s" hint-placeholder-count="2"><text x="238" y="{{s.y}}">{{s.id}}</text></sc-for></g>
 </svg>
 </div>
 </div>
@@ -46,53 +67,180 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 
 <section style="padding:80px 0 60px">
 <div class="wrap">
+<sc-if value="{{preparing}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 28px;font-size:16px;line-height:1.7;color:#4A5275">상세 소개를 준비하고 있습니다</p></sc-if>
+<sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-<article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><div class="idx">역할</div><p>제조·의료·금융·공공 분야의 멀티모달 데이터 통합과 AI 학습 최적화를 담당하는 데이터 백본</p></article>
-<article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></span><div class="idx">핵심 역량</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#3E4664"><li>멀티모달 데이터 통합</li><li>데이터 표준화·정제</li><li>AI 학습 최적화</li><li>산업별 AI Factory 구축</li></ul></article>
-<article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><div class="idx">왜 중요한가</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#3E4664"><li>제조 MES부터 의료 EHR/PHR까지 이종 데이터 연결</li><li>현장형 AX/DX 실행 기반</li><li>산업별 데이터 파이프라인 구축 역량</li></ul></article>
-<article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></span><div class="idx">실적 포인트</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#3E4664"><li>에코프로 · 현대제철 · 연세의료원 등과 협력</li><li>AI 데이터 인프라 파트너</li><li>스마트 제조·헬스케어 확장성</li></ul></article>
+<sc-if value="{{role}}" hint-placeholder-val="{{ true }}"><article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><div class="idx">역할</div><p>{{role}}</p></article></sc-if>
+<sc-if value="{{hasCaps}}" hint-placeholder-val="{{ true }}"><article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></span><div class="idx">핵심 역량</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#3E4664"><sc-for list="{{capabilities}}" as="x" hint-placeholder-count="4"><li>{{x}}</li></sc-for></ul></article></sc-if>
+<sc-if value="{{hasStrengths}}" hint-placeholder-val="{{ true }}"><article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><div class="idx">왜 중요한가</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#3E4664"><sc-for list="{{strengths}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for></ul></article></sc-if>
+<sc-if value="{{hasAchievements}}" hint-placeholder-val="{{ true }}"><article class="lift prog"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></span><div class="idx">실적 포인트</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#3E4664"><sc-for list="{{achievements}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for></ul></article></sc-if>
 </div>
+</sc-if>
 
+<sc-if value="{{hasChain}}" hint-placeholder-val="{{ true }}">
 <div style="margin-top:40px;background:#070B24;color:#FFFFFF;border-radius:26px;padding:34px">
 <div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#8FA2FF">VALUE CHAIN</div>
 <div style="margin-top:8px;font-size:24px;font-weight:900">데이터가 AI 서비스가 되기까지</div>
 <div style="margin-top:34px;position:relative">
 <div style="position:absolute;left:12%;right:12%;top:33px;height:2px;background:linear-gradient(90deg,#8B5CF6,#3B9EFF,#19C6B0,#FF8A1F)"><span class="vc"></span><span class="vc" style="animation-delay:-2.5s"></span></div>
 <div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center">
-<div><div class="pico" style="width:56px;height:56px;margin:0 auto;border-radius:16px;background:rgba(255,255,255,.08);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></div><div style="margin-top:12px;font-weight:800">수집</div><div style="margin-top:4px;font-size:13px;color:#B9C1EA">멀티모달 데이터 수집</div></div>
-<div><div class="pico" style="width:56px;height:56px;margin:0 auto;border-radius:16px;background:rgba(255,255,255,.08);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div><div style="margin-top:12px;font-weight:800">표준화</div><div style="margin-top:4px;font-size:13px;color:#B9C1EA">표준화 · 정제 · 정합</div></div>
-<div><div class="pico" style="width:56px;height:56px;margin:0 auto;border-radius:16px;background:rgba(255,255,255,.08);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/></svg></div><div style="margin-top:12px;font-weight:800">학습</div><div style="margin-top:4px;font-size:13px;color:#B9C1EA">AI 학습 최적화</div></div>
-<div><div class="pico" style="width:56px;height:56px;margin:0 auto;border-radius:16px;background:rgba(255,255,255,.08);color:#fff"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 6-3 7-7l4-4 3 3-4 4c-4 1-6 3-7 7z"/><path d="M14 6l4 4"/></svg></div><div style="margin-top:12px;font-weight:800">배포</div><div style="margin-top:4px;font-size:13px;color:#B9C1EA">산업별 AI 서비스 배포</div></div>
+<sc-for list="{{chain}}" as="v" hint-placeholder-count="4"><div><div class="pico" style="width:56px;height:56px;margin:0 auto;border-radius:16px;background:rgba(255,255,255,.08);color:#fff"><sc-if value="{{v.i0}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></sc-if><sc-if value="{{v.i1}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></sc-if><sc-if value="{{v.i2}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/></svg></sc-if><sc-if value="{{v.i3}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 6-3 7-7l4-4 3 3-4 4c-4 1-6 3-7 7z"/><path d="M14 6l4 4"/></svg></sc-if></div><div style="margin-top:12px;font-weight:800">{{v.step}}</div><div style="margin-top:4px;font-size:13px;color:#B9C1EA">{{v.text}}</div></div></sc-for>
 </div>
 </div>
 </div>
+</sc-if>
 
 <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<sc-if value="{{hasCases}}" hint-placeholder-val="{{ true }}">
 <div style="flex:1.4 1 480px;min-width:0">
 <div style="font-weight:900;font-size:20px">검증 사례</div>
 <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
-<article class="lift case"><div class="case-tag">해외 의료</div><h3>키르기스 공화국 심장내과 병원</h3><p>진료기록 디지털화 · AI 챗봇 PoC</p></article>
-<article class="lift case"><div class="case-tag">공공</div><h3>농림축산검역본부</h3><p>X-ray AI 판독 보조</p></article>
-<article class="lift case"><div class="case-tag">국방</div><h3>국방부 정보지능화 사업</h3><p>수주</p></article>
-<article class="lift case"><div class="case-tag">제조</div><h3>철강 교정조건 AI 추천</h3><p>실리콘 홀 Vision AI 품질검사</p></article>
+<sc-for list="{{cases}}" as="k" hint-placeholder-count="4"><article class="lift case"><div class="case-tag">{{k.area}}</div><h3>{{k.title}}</h3><p>{{k.detail}}</p></article></sc-for>
 </div>
 </div>
+</sc-if>
 <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<div style="padding:22px;border-radius:20px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900">참여 K-AI 패키지</div><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700"><a href="/FullStack.dc.html" style="padding:7px 12px;border-radius:999px;background:#F1F3FA">02 문서·에이전트 AI</a><a href="/FullStack.dc.html" style="padding:7px 12px;border-radius:999px;background:#F1F3FA">03 산업 지능화</a><a href="/FullStack.dc.html" style="padding:7px 12px;border-radius:999px;background:#F1F3FA">04 의료 AI</a><a href="/FullStack.dc.html" style="padding:7px 12px;border-radius:999px;background:#F1F3FA">05 수의 진단</a></div></div>
-<div style="padding:22px;border-radius:20px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900">리빙랩 참여</div><div style="margin-top:8px;font-size:14px;color:#6B7393">아직 참여 확정 과제가 없습니다</div><a href="/LivingLab.dc.html" style="display:inline-block;margin-top:12px;font-weight:700;color:#4F5BFF">모집 중인 과제 보기 →</a></div>
-<div style="padding:22px;border-radius:20px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900">협회 역할</div><div style="margin-top:8px;font-size:14px;line-height:1.7;color:#4A5275">회장사 · 기본재산 출연 · 주사무소 무상 제공(과천펜타원 G동 1402호)</div></div>
+<sc-if value="{{hasPackages}}" hint-placeholder-val="{{ true }}"><div style="padding:22px;border-radius:20px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900">참여 K-AI 패키지</div><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700"><sc-for list="{{packages}}" as="p" hint-placeholder-count="4"><a href="/FullStack.dc.html" style="padding:7px 12px;border-radius:999px;background:#F1F3FA">{{p}}</a></sc-for></div></div></sc-if>
+<div style="padding:22px;border-radius:20px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900">리빙랩 참여</div><sc-if value="{{noLab}}" hint-placeholder-val="{{ true }}"><div style="margin-top:8px;font-size:14px;color:#6B7393">아직 참여 확정 과제가 없습니다</div><a href="/LivingLab.dc.html" style="display:inline-block;margin-top:12px;font-weight:700;color:#4F5BFF">모집 중인 과제 보기 →</a></sc-if><sc-if value="{{hasLab}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px"><sc-for list="{{labProjects}}" as="p" hint-placeholder-count="2"><a href="{{p.href}}" style="font-weight:700;color:#4F5BFF">{{p.title}} →</a></sc-for></div></sc-if></div>
+<sc-if value="{{assocRole}}" hint-placeholder-val="{{ true }}"><div style="padding:22px;border-radius:20px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900">협회 역할</div><div style="margin-top:8px;font-size:14px;line-height:1.7;color:#4A5275">{{assocRole}}</div></div></sc-if>
 </div>
 </div>
-<div style="margin-top:26px;font-size:12px;color:#8A90AE">출처: K-AI FullStack 기업별 소개자료, GAIFA 소개서(2026.12.01) · 모든 회원사 상세는 같은 틀로 만듭니다</div>
+<sc-if value="{{showSource}}" hint-placeholder-val="{{ true }}"><div style="margin-top:26px;font-size:12px;color:#8A90AE">출처: K-AI FullStack 기업별 소개자료, GAIFA 소개서(2026.12.01) · 모든 회원사 상세는 같은 틀로 만듭니다</div></sc-if>
 </div>
 </section>
+</sc-if>
 
 <dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    const snap = (API && API.snapshot('members')) || [];
+    const qid = new URLSearchParams(location.search).get('id');
+    const seed = qid ? snap.find((m) => m.id === qid) : snap.find((m) => m.name === '미소정보기술');
+    this.state = { id: qid || (seed && seed.id) || '', member: seed || null, cases: [], missing: false, profileReady: false, projects: (API && API.snapshot('lab_projects')) || [] };
+    this.load();
+    this.loadProjects();
+  }
+  loadProjects() {
+    const API = window.GAIFA_API;
+    if (!API || !API.projects) return;
+    API.projects().then((rows) => this.setState({ projects: rows || [] })).catch(() => {});
+  }
+  load() {
+    const API = window.GAIFA_API;
+    if (!API) return;
+    const start = (id) => {
+      if (!id) { this.setState({ missing: !this.state.member, profileReady: true }); return; }
+      Promise.all([API.member(id), API.casesFor(id)]).then(([row, cases]) => {
+        if (!row) { this.setState({ member: null, cases: [], missing: true, profileReady: true }); return; }
+        const t = row.name + ' | 회원사 | (사)글로벌AI풀스택협회 GAIFA';
+        document.documentElement.dataset.koTitle = t;
+        document.title = t;
+        this.setState({ id: row.id, member: row, cases: cases || [], missing: false, profileReady: true });
+      }).catch(() => {
+        if (!this.state.member) this.setState({ missing: true, profileReady: true });
+      });
+    };
+    if (this.state.id) { start(this.state.id); return; }
+    if (!API.members) { this.setState({ missing: !this.state.member, profileReady: true }); return; }
+    API.members().then((rows) => {
+      const hit = (rows || []).find((m) => m.name === '미소정보기술');
+      if (!hit) { this.setState({ missing: true, profileReady: true }); return; }
+      this.setState({ id: hit.id, member: hit });
+      start(hit.id);
+    }).catch(() => {
+      if (!this.state.member) this.setState({ missing: true, profileReady: true });
+    });
+  }
+  renderVals() {
+    const API = window.GAIFA_API || {};
+    const m = this.state.member;
+    const missing = !!this.state.missing || !m;
+    if (!m) {
+      return { missing: true, found: false, name: '', headline1: '', headline2: '', headlinePlain: true, cases: [], packages: [], capabilities: [], strengths: [], achievements: [], chain: [], layerChips: [], stackLabels: [], labProjects: [], hasLab: false, noLab: true };
+    }
+    const layers = m.layers || [];
+    const tag = API.tagOf ? API.tagOf(m) : (m.grade || '');
+    const logo = m.logo_url || '';
+    const headline = m.headline || m.name;
+    const comma = headline.indexOf(',');
+    const headline1 = comma >= 0 ? headline.slice(0, comma + 1) : headline;
+    const headline2 = comma >= 0 ? headline.slice(comma + 1).trim() : '';
+    const caps = m.capabilities || [];
+    const strengths = m.strengths || [];
+    const achievements = m.achievements || [];
+    const chainSrc = m.value_chain || [];
+    const packages = m.packages || [];
+    const cases = (this.state.cases || []).map((c) => ({ area: c.area || '', title: c.title || '', detail: c.detail || c.metric || '' }));
+    const rich = !!(m.headline || m.role || caps.length || strengths.length || achievements.length || chainSrc.length || packages.length || m.assoc_role || cases.length);
+    const LAYER = {
+      L5: { label: 'L5 도메인 서비스', bg: '#E06F0A', ink: '#FFFFFF', y: 78 },
+      L4: { label: 'L4 데이터·보안', bg: '#19C6B0', ink: '#0B1030', y: 122 },
+      L3: { label: 'L3 파운데이션 모델', bg: '#3B9EFF', ink: '#FFFFFF', y: 166 },
+      L2: { label: 'L2 인프라', bg: '#4F5BFF', ink: '#FFFFFF', y: 210 },
+      L1: { label: 'L1 반도체', bg: '#8B5CF6', ink: '#FFFFFF', y: 254 },
+      SP: { label: '지원 파트너', bg: '#E0A82E', ink: '#1A0C00', y: 78 }
+    };
+    if (m.name) {
+      const t = m.name + ' | 회원사 | (사)글로벌AI풀스택협회 GAIFA';
+      document.documentElement.dataset.koTitle = t;
+      document.title = t;
+    }
+    const labProjects = (this.state.projects || []).filter((p) => {
+      const team = p.team || {};
+      return Object.keys(team).some((k) => String(team[k] || '').indexOf(m.name) >= 0);
+    }).map((p) => ({ title: p.title || '', href: '/LabProject.dc.html?p=' + encodeURIComponent(p.slug || p.id) }));
+    return {
+      missing: false,
+      found: true,
+      name: m.name,
+      tag,
+      logo,
+      hasLogo: !!logo,
+      noLogo: !logo,
+      mark: m.short_name || (m.name || '').slice(0, 1),
+      headline1,
+      headline2,
+      headlinePlain: !headline2,
+      industries: m.industries || '',
+      summary: m.summary || '',
+      summaryOnly: !rich && !!m.summary,
+      preparing: !!this.state.profileReady && !rich,
+      role: m.role || '',
+      capabilities: caps,
+      strengths,
+      achievements,
+      hasCaps: caps.length > 0,
+      hasStrengths: strengths.length > 0,
+      hasAchievements: achievements.length > 0,
+      hasCards: !!(m.role || caps.length || strengths.length || achievements.length),
+      chain: chainSrc.map((v, i) => ({ step: v.step || '', text: v.text || '', i0: i === 0, i1: i === 1, i2: i === 2, i3: i === 3 || i > 3 })),
+      hasChain: chainSrc.length > 0,
+      cases,
+      hasCases: cases.length > 0,
+      packages,
+      hasPackages: packages.length > 0,
+      labProjects,
+      hasLab: labProjects.length > 0,
+      noLab: labProjects.length === 0,
+      assocRole: m.assoc_role || '',
+      showSource: m.name === '미소정보기술',
+      layerChips: layers.map((id) => LAYER[id] || { label: id, bg: 'rgba(255,255,255,.1)', ink: '#FFFFFF' }),
+      stackLabels: layers.filter((id) => LAYER[id] && id !== 'SP').map((id) => ({ id, y: LAYER[id].y })),
+      stackLabel: m.name + '이 맡은 계층이 빛나는 스택',
+      l1op: layers.includes('L1') ? 1 : 0.22,
+      l2op: layers.includes('L2') ? 1 : 0.22,
+      l3op: layers.includes('L3') ? 1 : 0.22,
+      l4op: layers.includes('L4') ? 1 : 0.22,
+      l5op: layers.includes('L5') ? 1 : 0.22,
+      l4cls: layers.includes('L4') ? 'lit' : '',
+      l5cls: layers.includes('L5') ? 'lit' : ''
+    };
+  }
 }
 </script>
 </body>

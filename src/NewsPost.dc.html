@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>소식</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}
+.np-body{margin:0;font-size:16px;line-height:1.85;color:#3E4664;white-space:pre-line}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="news" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:24px 0 72px">
+<div style="font-size:13px;color:#8FA2FF"><a href="/News.dc.html">소식</a></div>
+<h1 style="margin:18px 0 0;font-size:clamp(32px,3.4vw,46px);font-weight:900">소식을 찾을 수 없습니다</h1>
+<a href="/News.dc.html" style="display:inline-block;margin-top:24px;background:#FF8A1F;color:#1A0C00;font-weight:700;padding:13px 20px;border-radius:12px">목록으로</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{found}}" hint-placeholder-val="{{ true }}">
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="news" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:24px 0 56px">
+<div style="font-size:13px;color:#8FA2FF"><a href="/News.dc.html">소식</a> › {{catLabel}}</div>
+<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:{{chipBg}};color:{{chipInk}}">{{cat}}</span>
+<sc-if value="{{pinned}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#FFF1E4;color:#B85A08">고정</span></sc-if>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#8FA2FF">{{date}}</span>
+</div>
+<h1 style="margin:14px 0 0;font-size:clamp(32px,3.6vw,48px);line-height:1.25;font-weight:900;letter-spacing:-.02em">{{title}}</h1>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding:40px 0 100px">
+<div style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:22px">
+<sc-if value="{{isEvent}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<div style="padding:16px 18px;border-radius:16px;background:#FFF1E4"><div style="font-size:12px;font-weight:700;color:#B85A08">일시</div><div style="margin-top:6px;font-weight:900">{{when}}</div></div>
+<div style="padding:16px 18px;border-radius:16px;background:#F6F7FB"><div style="font-size:12px;font-weight:700;color:#6B7393">장소</div><div style="margin-top:6px;font-weight:900">{{place}}</div></div>
+</div>
+</sc-if>
+<sc-if value="{{hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{cover}}" alt="{{title}}" style="display:block;width:100%;max-height:420px;object-fit:cover;border-radius:18px"></sc-if>
+<p class="np-body">{{bodyShow}}</p>
+<sc-if value="{{hasFile}}" hint-placeholder-val="{{ false }}"><a href="{{fileUrl}}" style="font-weight:700;color:#4F5BFF">첨부 파일: {{fileName}} 내려받기</a></sc-if>
+<sc-if value="{{hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{linkUrl}}" style="display:inline-block;align-self:flex-start;background:#070B24;color:#FFFFFF;font-weight:700;padding:12px 18px;border-radius:10px">관련 링크</a></sc-if>
+<a href="/News.dc.html" style="font-weight:700;color:#4F5BFF">목록으로</a>
+</div>
+</section>
+</sc-if>
+
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    let id = '';
+    try { id = new URLSearchParams(location.search).get('id') || ''; } catch (e) {}
+    const snap = ((API && API.snapshot('posts')) || []).find((r) => r.id === id) || null;
+    this.state = { id, p: snap, loading: !!id && !snap, missing: !id };
+    if (snap) this.setTitle(snap);
+    if (id && API && API.post) {
+      API.post(id).then((row) => {
+        this.setState({ p: row, loading: false, missing: !row });
+        if (row) this.setTitle(row);
+      }).catch(() => this.setState({ loading: false, missing: !this.state.p }));
+    }
+  }
+  setTitle(p) {
+    try {
+      const t = (p.title || '소식') + ' | 소식 | (사)글로벌AI풀스택협회 GAIFA';
+      document.documentElement.dataset.koTitle = t;
+      document.title = t;
+    } catch (e) {}
+  }
+  renderVals() {
+    const API = window.GAIFA_API || {};
+    const p = this.state.p;
+    const missing = !!this.state.missing || (!this.state.loading && !p);
+    if (!p) {
+      return { missing, found: false, cat: '', catLabel: '', title: '', date: '', bodyShow: '', chipBg: '#E8F2FF', chipInk: '#1F63B3', pinned: false, isEvent: false, when: '', place: '', hasCover: false, cover: '', hasFile: false, fileUrl: '', fileName: '', hasLink: false, linkUrl: '' };
+    }
+    const CS = { '공지': ['#EFEAFF', '#5530B8', '공지사항'], '소식': ['#E8F2FF', '#1F63B3', '협회 소식·보도자료'], '행사': ['#FFF1E4', '#B85A08', '행사 일정'] };
+    const chip = CS[p.category] || CS['소식'];
+    const start = p.event_start ? String(p.event_start).replace(/-/g, '.') : '';
+    const end = p.event_end && p.event_end !== p.event_start ? String(p.event_end).replace(/-/g, '.') : '';
+    return {
+      missing: false,
+      found: true,
+      cat: p.category || '',
+      catLabel: chip[2],
+      title: p.title || '',
+      date: API.dateOf ? API.dateOf(p) : (p.date_label || ''),
+      bodyShow: p.body || p.summary || '',
+      chipBg: chip[0],
+      chipInk: chip[1],
+      pinned: !!p.pinned,
+      isEvent: p.category === '행사',
+      when: end ? start + ' – ' + end : start,
+      place: p.location || '—',
+      hasCover: !!p.cover_url,
+      cover: p.cover_url || '',
+      hasFile: !!p.attachment_url,
+      fileUrl: p.attachment_url || '',
+      fileName: p.attachment_name || '첨부 파일',
+      hasLink: !!p.link_url,
+      linkUrl: p.link_url || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

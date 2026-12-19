@@ -103,15 +103,20 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="font-weight:900;font-size:17px">과제 요약</div>
 <div style="margin-top:14px;display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:14px"><span style="color:#6B7393">구분</span><b>리빙랩 트랙</b><span style="color:#6B7393">산업</span><b>제조</b><span style="color:#6B7393">단계</span><b>① 팀 모집</b><span style="color:#6B7393">실증 기간</span><b>8~12주 (예정)</b><span style="color:#6B7393">공개 범위</span><b>전체 공개</b></div>
 </div>
-<div style="background:#FFFFFF;border:2px solid {{selColor}};border-radius:22px;padding:24px">
+<div data-form="participation" style="background:#FFFFFF;border:2px solid {{selColor}};border-radius:22px;padding:24px;position:relative">
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:12px;font-weight:700;color:{{selColor}}">{{selId}} 슬롯 참여 신청</div>
 <div style="margin-top:4px;font-weight:900;font-size:18px">{{selRole}}</div>
 <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px">
-<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">회원사</span><input type="text" placeholder="회사명" style="padding:11px 12px;border-radius:10px;border:1px solid #D5D9EA"></label>
-<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">제안 솔루션</span><textarea rows="3" placeholder="이 계층에서 무엇을 맡을지" style="padding:11px 12px;border-radius:10px;border:1px solid #D5D9EA;resize:vertical"></textarea></label>
-<div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:700">투입 자원</span><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:13px"><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input type="checkbox">장비</label><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input type="checkbox">인력</label><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input type="checkbox">테스트베드</label></div></div>
-<button type="button" onClick="{{apply}}" style="margin-top:4px;padding:13px;border-radius:12px;border:none;background:#070B24;color:#FFFFFF;font-weight:700">참여 신청 보내기</button>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">회원사</span><input name="org" class="gf-in" type="text" autocomplete="organization" placeholder="회사명"></label>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">담당자 이름</span><input name="name" class="gf-in" type="text" autocomplete="name"></label>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">담당자 이메일</span><input name="email" class="gf-in" type="email" autocomplete="email" placeholder="name@company.com"></label>
+<label style="display:flex;flex-direction:column;gap:5px"><span style="font-weight:700">제안 솔루션</span><textarea name="solution" rows="3" placeholder="이 계층에서 무엇을 맡을지" style="padding:11px 12px;border-radius:10px;border:1px solid #D5D9EA;resize:vertical"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:700">투입 자원</span><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:13px"><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input name="resources" value="장비" type="checkbox">장비</label><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input name="resources" value="인력" type="checkbox">인력</label><label style="display:flex;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#F1F3FA"><input name="resources" value="테스트베드" type="checkbox">테스트베드</label></div></div>
+<label class="gf-consent"><input name="consent" data-bool="" type="checkbox"><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b><small>수집 항목: 회사명, 담당자 이름, 이메일 · 목적: 참여 신청 검토와 팀 구성 연락 · 보유 기간: 처리 완료 후 1년. 동의하지 않으실 수 있으나, 그 경우 온라인 접수가 되지 않습니다.</small></span></label>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="gf-hp">
+<sc-if value="{{aHasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert">{{aErr}}<br><a href="mailto:{{contact}}">{{contact}}</a></div></sc-if>
+<button type="button" class="gf-btn" onClick="{{apply}}" style="margin-top:4px;padding:13px;border-radius:12px;border:none;background:#070B24;color:#FFFFFF;font-weight:700;cursor:pointer">{{aBtn}}</button>
 </div>
 </sc-if>
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:10px 0"><div style="width:52px;height:52px;margin:0 auto;border-radius:50%;background:#19C6B0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">✓</div><div style="margin-top:12px;font-weight:900">{{selId}} 참여 신청을 보냈습니다</div><div style="margin-top:6px;font-size:13px;color:#6B7393">수요기관과 사무국이 함께 검토합니다</div><button type="button" onClick="{{reset}}" style="margin-top:14px;padding:9px 14px;border-radius:10px;border:1px solid #D5D9EA;background:#FFFFFF;font-weight:700">다른 계층 보기</button></div></sc-if>
@@ -134,7 +139,19 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sel: 'L3', sent: false }; }
+  constructor(props) { super(props); this.state = { sel: 'L3', sent: false, aBusy: false, aErr: '' }; }
+  sendApply(e) {
+    const API = window.GAIFA_API; const st = this.state; const cur = this._cur || {};
+    if (!API || st.aBusy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    const miss = API.missing(f, ['org', 'name', 'email', 'consent']);
+    if (miss.length) { this.setState({ aErr: miss.length === 1 && miss[0] === 'consent' ? '개인정보 수집·이용에 동의해 주세요.' : '회사명, 담당자 이름, 올바른 이메일을 입력하고 동의에 체크해 주세요.' }); return; }
+    this.setState({ aBusy: true, aErr: '' });
+    API.submit('participation', { org: f.org, name: f.name, email: f.email, consent: true, website: f.website, title: '트랙 02 · ' + st.sel + ' 슬롯 참여 신청',
+      data: { track: '트랙 02 · 제조 AI 풀스택', slot: st.sel, role: cur.role, solution: f.solution, resources: f.resources } })
+      .then(() => this.setState({ aBusy: false, sent: true }))
+      .catch((er) => this.setState({ aBusy: false, aErr: API.errorText(er) }));
+  }
   renderVals() {
     const S = [
       { id: 'L5', role: '산업 자동화', layer: 'L5 도메인 서비스', color: '#FF8A1F', need: true },
@@ -145,6 +162,7 @@ class Component extends DCLogic {
     ];
     const { sel, sent } = this.state;
     const cur = S.find((s) => s.id === sel) || S[2];
+    this._cur = cur;
     const slots = S.map((s) => ({ ...s, state: s.need ? (s.id === sel ? '선택됨' : '모집') : '선택', line: s.need ? 'dashed' : 'dotted', bg: s.id === sel ? s.color + '33' : 'transparent', op: s.need ? 1 : 0.55, pick: () => this.setState({ sel: s.id, sent: false }) }));
     const x = (id) => (sel === id ? 22 : 0);
     const o = (id) => (sel === id ? 1 : 0.55);
@@ -152,8 +170,10 @@ class Component extends DCLogic {
       slots, x1: x('L1'), x3: x('L3'), x4: x('L4'), x5: x('L5'), o1: o('L1'), o3: o('L3'), o4: o('L4'), o5: o('L5'),
       selId: cur.id, selRole: cur.role + ' · ' + cur.layer, selColor: cur.color,
       showForm: !sent, sent,
-      apply: () => this.setState({ sent: true }),
-      reset: () => this.setState({ sent: false })
+      aHasErr: !!this.state.aErr, aErr: this.state.aErr, contact: (window.GAIFA_API || {}).contact || 'kimin@misoinfo.co.kr',
+      aBtn: this.state.aBusy ? '보내는 중…' : '참여 신청 보내기',
+      apply: (e) => this.sendApply(e),
+      reset: () => this.setState({ sent: false, aErr: '' })
     };
   }
 }

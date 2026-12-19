@@ -28,14 +28,16 @@ button,input,textarea,select{font-family:inherit}
 #dc-root{min-height:100vh;background:#F6F7FB;overflow-x:clip}
 img{max-width:100%}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-.dc-import[data-name="SiteNav"]{display:block;height:72px}
-section[id]{scroll-margin-top:148px}
-.rv{opacity:0;transform:translateY(28px)}
-.rv.in{animation:gaifa-rise 1.55s cubic-bezier(.22,1,.36,1) both}
-.rv.shown{opacity:1;transform:none;animation:none}
+.dc-import[data-name="SiteNav"]{display:block;height:var(--nav-h,72px)}
+section[id]{scroll-margin-top:calc(var(--nav-h,72px) + 76px)}
+[data-rv]{opacity:0;transform:translateY(28px)}
+[data-rv="in"]{animation:gaifa-rise 1.55s cubic-bezier(.22,1,.36,1) both}
+[data-rv="shown"]{opacity:1;transform:none;animation:none}
 @keyframes gaifa-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.rv,.rv.in,.rv.shown{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
-.subnav{position:sticky;top:72px;z-index:40;background:rgba(246,247,251,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,23,70,.06);box-shadow:0 10px 28px rgba(15,23,70,.04)}
+@media (prefers-reduced-motion: reduce){[data-rv]{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
+html[lang=en] .gn-name{display:block;max-width:190px;font-size:14px!important;line-height:1.2}
+@media (max-width:1199px){html[lang=en] nav.gn{gap:10px!important}html[lang=en] .gn-menu{gap:12px!important}html[lang=en] .gn-name{max-width:150px}}
+.subnav{position:sticky;top:var(--nav-h,72px);z-index:40;background:rgba(246,247,251,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,23,70,.06);box-shadow:0 10px 28px rgba(15,23,70,.04)}
 .subnav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
 .subnav .tab{appearance:none;border:1px solid rgba(15,23,70,.08);background:#fff;color:#2A3158;font:inherit;font-weight:750;font-size:14px;letter-spacing:-.01em;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,70,.05);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .subnav .tab:hover{background:#fff;color:#070B24;transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,70,.1);opacity:1}
@@ -77,6 +79,16 @@ section[id]{scroll-margin-top:148px}
 .ly::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#0B1030)}
 .soft{background:#F7F8FB;border:1px solid rgba(11,16,48,.06);border-radius:16px}
 .kpi .val{margin-top:8px;font-family:var(--f-display);font-size:20px;font-weight:700;color:#C5CADB}
+.gf-in{padding:12px;border-radius:10px;border:1px solid #D5D9EA;font:inherit;font-size:14px;background:#fff;color:#0B1030;width:100%;box-sizing:border-box}
+.gf-in:focus,.fld:focus{outline:2px solid #4F5BFF;outline-offset:1px;border-color:#4F5BFF}
+.gf-hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+.gf-consent{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:#2B3256;cursor:pointer}
+.gf-consent input{margin-top:4px;flex:none;width:16px;height:16px}
+.gf-consent small{display:block;margin-top:2px;color:#6B7393;font-size:12px;line-height:1.55}
+.gf-err{margin-top:12px;padding:12px 14px;border-radius:10px;background:#FFF1EC;border:1px solid #FFC9B5;color:#9A2B0B;font-size:13px;line-height:1.6}
+.gf-err a{color:#9A2B0B;font-weight:700;text-decoration:underline}
+.gf-ok{margin-top:16px;padding:22px;border-radius:16px;background:#ECFBF7;border:1px solid #BDEFE3;color:#0D5C52;text-align:center;font-size:14px;line-height:1.7}
+.gf-ok b{display:block;margin-bottom:4px;font-size:18px;color:#0B3F38}
 </style>
 <style>body{margin:0}
 .gn{position:fixed !important;top:0;left:0;right:0;z-index:90;width:100%;box-sizing:border-box;padding:16px max(20px,calc((100% - 1280px) / 2 + 48px)) !important;background:rgba(7,11,36,.86) !important;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -95,12 +107,149 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </style>
 <script src="assets/i18n-dict.js"></script>
 <script src="assets/i18n-extra.js"></script>
+<script src="assets/i18n-forms.js"></script>
 <script src="assets/i18n-en.js"></script>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/snapshot.js"></script>
+<script src="assets/gaifa-api.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script src="assets/components.js"></script>
 </head>
 <body>
-<div id="dc-root"><!--PRERENDER--></div>
+<div id="dc-root">
+<div style="font-family:var(--f-body);background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<div class="dc-import" data-name="SiteNav"><nav class="gn" style="font-family:var(--f-body);color:#FFFFFF;background:transparent;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;box-sizing:border-box;word-break:keep-all">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;color:#FFFFFF;text-decoration:none">
+<img src="assets/img/gaifa-symbol.png" alt="" style="height:34px;width:auto">
+<span style="display:flex;flex-direction:column;line-height:1.15"><span class="gn-name" style="font-weight:900;font-size:17px">글로벌AI풀스택협회</span><span style="font-family:var(--f-display);font-size:11px;letter-spacing:.16em;color:#8FA2FF">GAIFA</span></span>
+</a>
+<div class="gn-m gn-menu" style="display:flex;flex-wrap:wrap;gap:26px;font-size:15px">
+<a href="about.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">협회 소개</a><a href="fullstack.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">K-AI 풀스택</a><a href="lab.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">리빙랩</a><a href="members.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">회원사</a><a href="global.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">글로벌</a><a href="insight.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">인사이트</a><a href="news.html" style="color:#FFFFFF;font-weight:700;text-decoration:none;padding-bottom:4px;border-bottom:2px solid #FF8A1F">소식</a>
+</div>
+<div class="gn-end" style="display:flex;align-items:center;gap:10px;margin-left:auto">
+<span class="lang" role="group" aria-label="언어"><button type="button" class="on">KO</button><button type="button" class="">EN</button></span>
+<button type="button" class="gn-burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+<a class="gn-m" href="lab-propose.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">과제 제안하기</a>
+</div>
+</nav></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:24px 0 56px">
+<div style="flex:1 1 400px;min-width:0">
+<div style="font-size:13px;color:#8FA2FF">홈 › 소식</div>
+<div style="margin-top:22px;font-family:var(--f-display);font-size:13px;letter-spacing:.2em;color:#8FA2FF">NEWS</div>
+<h1 style="margin:12px 0 0;font-size:clamp(36px,4vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.02em">협회 소식</h1>
+<p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA">공지, 보도자료, 행사 일정을 한곳에서 봅니다.</p>
+</div>
+<div class="sh" style="flex:1.3 1 520px;min-width:0">
+<svg viewBox="0 0 640 320" role="img" aria-label="협회 일정 카드가 타임라인 위로 흘러가는 애니메이션" style="display:block;width:100%;height:auto;overflow:hidden">
+<defs><linearGradient id="nF" x1="0" x2="1"><stop offset="0" stop-color="#070B24"></stop><stop offset=".1" stop-color="#070B24" stop-opacity="0"></stop><stop offset=".9" stop-color="#070B24" stop-opacity="0"></stop><stop offset="1" stop-color="#070B24"></stop></linearGradient></defs>
+<path d="M0 236H640" stroke="#2A3270" stroke-width="2"></path>
+<g class="tlm">
+<g><rect x="30" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#FF8A1F"></rect><text x="48" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#FF8A1F">2026.11.19</text><text x="48" y="162" font-size="15" font-weight="900" fill="#FFFFFF">AI풀스택 정책 간담회</text><text x="48" y="182" font-size="12" fill="#8F98C6">국회의원회관</text><path d="M130 198V236" stroke="#FF8A1F"></path><circle cx="130" cy="236" r="6" fill="#FF8A1F"></circle></g>
+<g><rect x="254" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#3B9EFF"></rect><text x="272" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#3B9EFF">2026.11.28</text><text x="272" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립 회원 모집 마감</text><text x="272" y="182" font-size="12" fill="#8F98C6">임원사 · 정회원사</text><path d="M354 198V236" stroke="#3B9EFF"></path><circle cx="354" cy="236" r="6" fill="#3B9EFF"></circle></g>
+<g><rect x="478" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#19C6B0"></rect><text x="496" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#19C6B0">예정</text><text x="496" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립총회</text><text x="496" y="182" font-size="12" fill="#8F98C6">일정 확정 후 공지</text><path d="M578 198V236" stroke="#19C6B0"></path><circle cx="578" cy="236" r="6" fill="#19C6B0"></circle></g>
+<g><rect x="702" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#8B5CF6"></rect><text x="720" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#B79CFF">예정</text><text x="720" y="162" font-size="15" font-weight="900" fill="#FFFFFF">설립허가 신청</text><text x="720" y="182" font-size="12" fill="#8F98C6">산업통상부</text><path d="M802 198V236" stroke="#8B5CF6"></path><circle cx="802" cy="236" r="6" fill="#8B5CF6"></circle></g>
+<g><rect x="926" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#FF8A1F"></rect><text x="944" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#FF8A1F">2026.11.19</text><text x="944" y="162" font-size="15" font-weight="900" fill="#FFFFFF">AI풀스택 정책 간담회</text><text x="944" y="182" font-size="12" fill="#8F98C6">국회의원회관</text><path d="M1026 198V236" stroke="#FF8A1F"></path><circle cx="1026" cy="236" r="6" fill="#FF8A1F"></circle></g>
+<g><rect x="1150" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#3B9EFF"></rect><text x="1168" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#3B9EFF">2026.11.28</text><text x="1168" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립 회원 모집 마감</text><text x="1168" y="182" font-size="12" fill="#8F98C6">임원사 · 정회원사</text><path d="M1250 198V236" stroke="#3B9EFF"></path><circle cx="1250" cy="236" r="6" fill="#3B9EFF"></circle></g>
+<g><rect x="1374" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#19C6B0"></rect><text x="1392" y="138" font-family="Paperlogy, Pretendard Variable, sans-serif" font-size="13" fill="#19C6B0">예정</text><text x="1392" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립총회</text><text x="1392" y="182" font-size="12" fill="#8F98C6">일정 확정 후 공지</text><path d="M1474 198V236" stroke="#19C6B0"></path><circle cx="1474" cy="236" r="6" fill="#19C6B0"></circle></g>
+</g>
+<rect x="0" y="0" width="640" height="320" fill="url(#nF)"></rect>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<nav class="subnav" aria-label="소식 분류"><div class="wrap">
+<button type="button" class="tab on">전체</button><button type="button" class="tab">공지사항</button><button type="button" class="tab">협회 소식·보도자료</button><button type="button" class="tab">행사 일정</button>
+</div></nav>
+
+<section style="padding:56px 0 110px">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;overflow:hidden">
+
+<a href="news-post.html?id=ec673067-a50c-4852-b7f3-dca25647c9ad" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:#E8F2FF;color:#1F63B3">소식</span>
+<span style="font-family:var(--f-display);font-size:14px;color:#6B7393">예정</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">공식 홈페이지 GAIFA.or.kr 오픈</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">리빙랩 실증 과제 보드 공개</span></span>
+<span style="color:#A0A6C3">›</span>
+</a>
+
+<a href="news-post.html?id=ac5808df-4961-4c88-a7a1-88770444a138" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:#E8F2FF;color:#1F63B3">소식</span>
+<span style="font-family:var(--f-display);font-size:14px;color:#6B7393">예정</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">산업통상부 설립허가 신청</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">사단법인 글로벌AI풀스택협회</span></span>
+<span style="color:#A0A6C3">›</span>
+</a>
+
+<a href="news-post.html?id=a43c22c9-b0ba-4181-83d5-737878200aa5" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:#E8F2FF;color:#1F63B3">소식</span>
+<span style="font-family:var(--f-display);font-size:14px;color:#6B7393">예정</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">창립총회</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">설립 의결 · 정관 승인 · 임원 선임</span></span>
+<span style="color:#A0A6C3">›</span>
+</a>
+
+<a href="news-post.html?id=67178e16-0c71-4bca-a97d-1e771712491c" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:#EFEAFF;color:#5530B8">공지</span>
+<span style="font-family:var(--f-display);font-size:14px;color:#6B7393">2026.11.28</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">창립 회원 모집 마감</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">임원사 · 정회원사 신청 마감</span></span>
+<span style="color:#A0A6C3">›</span>
+</a>
+
+<a href="news-post.html?id=5f866790-d41f-48ab-b2c2-3e6e80004083" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:#FFF1E4;color:#B85A08">행사</span>
+<span style="font-family:var(--f-display);font-size:14px;color:#6B7393">2026.11.19</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">AI풀스택 정책 간담회 개최</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">국회의원회관 · 김종민 의원실 주최 · 참여 기업 요구사항 정리</span></span>
+<span style="color:#A0A6C3">›</span>
+</a>
+
+<a href="news-post.html?id=016d93c9-1855-482f-aec1-32c725330e1f" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:#EFEAFF;color:#5530B8">공지</span>
+<span style="font-family:var(--f-display);font-size:14px;color:#6B7393">2026.11</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">임원사 및 회원사 모집 공고</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">신청기간 ~2026.11.28 18:00 · 이메일 접수</span></span>
+<span style="color:#A0A6C3">›</span>
+</a>
+
+
+
+</div>
+
+<aside style="flex:1 1 340px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:24px">
+<div style="display:flex;justify-content:space-between;align-items:center"><button type="button" aria-label="이전 달" style="width:34px;height:34px;border-radius:10px;border:1px solid #E3E6F2;background:#FFFFFF">‹</button><div style="font-weight:900;font-size:18px">2026년 11월</div><button type="button" aria-label="다음 달" style="width:34px;height:34px;border-radius:10px;border:1px solid #E3E6F2;background:#FFFFFF">›</button></div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;color:#8A90AE;font-weight:700"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+<div style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+<div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>1</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>2</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>3</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>4</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>5</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>6</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>7</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>8</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>9</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>10</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>11</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>12</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>13</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>14</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>15</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>16</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>17</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>18</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#FF8A1F22;color:#0B1030;font-weight:700"><span>19</span><span style="width:6px;height:6px;border-radius:50%;background:#FF8A1F"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>20</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>21</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>22</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>23</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>24</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>25</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>26</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>27</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#3B9EFF22;color:#0B1030;font-weight:700"><span>28</span><span style="width:6px;height:6px;border-radius:50%;background:#3B9EFF"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>29</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:#F6F7FB;color:#4A5275;font-weight:400"><span>30</span><span style="width:6px;height:6px;border-radius:50%;background:transparent"></span></div>
+</div>
+<div style="margin-top:18px;font-weight:900;font-size:15px">이 달의 일정</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<a href="news-post.html?id=5f866790-d41f-48ab-b2c2-3e6e80004083" style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:#FF8A1F"></span><b style="font-family:var(--f-display);width:42px">11.19</b><span>AI풀스택 정책 간담회 개최</span></a><a href="news-post.html?id=67178e16-0c71-4bca-a97d-1e771712491c" style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:#3B9EFF"></span><b style="font-family:var(--f-display);width:42px">11.28</b><span>창립 회원 모집 마감</span></a>
+
+</div>
+</aside>
+</div>
+</section>
+
+<div class="dc-import" data-name="SiteFooter"><footer style="font-family:var(--f-body);background:#050819;color:#9AA3CC;padding:56px 48px 40px;font-size:14px;box-sizing:border-box;word-break:keep-all">
+<div style="max-width:1184px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:520px">
+<div style="display:flex;align-items:center;gap:12px;color:#FFFFFF"><img src="assets/img/gaifa-symbol.png" alt="" style="height:30px;width:auto"><span style="font-weight:900;font-size:16px">사단법인 글로벌AI풀스택협회</span></div>
+<div>Global AI Fullstack Association · GAIFA</div>
+<div>경기도 과천시 과천대로12길 117 G동 1402호 (문원동, 과천펜타원)</div>
+<div>사무국 kimin@misoinfo.co.kr</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:10px 40px;align-content:flex-start">
+<a href="about.html" style="color:#C9D0F5;text-decoration:none">협회 소개</a><a href="lab.html" style="color:#C9D0F5;text-decoration:none">리빙랩</a><a href="insight.html" style="color:#C9D0F5;text-decoration:none">인사이트</a>
+<a href="fullstack.html" style="color:#C9D0F5;text-decoration:none">K-AI 풀스택</a><a href="members.html" style="color:#C9D0F5;text-decoration:none">회원사</a><a href="news.html" style="color:#C9D0F5;text-decoration:none">소식</a>
+<a href="about.html" style="color:#C9D0F5;text-decoration:none">공개 자료</a><a href="global.html" style="color:#C9D0F5;text-decoration:none">Global</a><a href="privacy.html" style="color:#C9D0F5;text-decoration:none">개인정보처리방침</a>
+</div>
+</div>
+<div style="max-width:1184px;margin:36px auto 0;font-size:12px;color:#6B7393">© 2026 Global AI Fullstack Association</div>
+</footer></div>
+</div>
+</div>
 <template id="dc-page">
 <div style="font-family:var(--f-body);background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
 
@@ -143,13 +292,14 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 <div style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;overflow:hidden">
 <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
-<a href="#" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
+<a href="{{n.href}}" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
 <span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:{{n.bg}};color:{{n.ink}}">{{n.cat}}</span>
 <span style="font-family:var(--f-display);font-size:14px;color:#6B7393">{{n.date}}</span>
-<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px">{{n.title}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">{{n.sub}}</span></span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px"><sc-if value="{{n.pinned}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-right:6px;padding:2px 7px;border-radius:999px;background:#FFF1E4;color:#B85A08;font-size:11px;font-weight:700;vertical-align:middle">고정</span></sc-if>{{n.title}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">{{n.sub}}</span></span>
 <span style="color:#A0A6C3">›</span>
 </a>
 </sc-for>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#8A90AE">등록된 소식이 없습니다</div></sc-if>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:#8A90AE">이 분류의 글이 아직 없습니다</div></sc-if>
 </div>
 
@@ -159,8 +309,9 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
 <sc-for list="{{cells}}" as="d" hint-placeholder-count="35"><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--f-display);font-size:14px;background:{{d.bg}};color:{{d.ink}};font-weight:{{d.fw}}"><span>{{d.n}}</span><span style="width:6px;height:6px;border-radius:50%;background:{{d.dot}}"></span></div></sc-for>
 </div>
-<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px">
-<sc-for list="{{evs}}" as="e" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{e.color}}"></span><b style="font-family:var(--f-display);width:42px">{{e.day}}</b><span>{{e.t}}</span></div></sc-for>
+<div style="margin-top:18px;font-weight:900;font-size:15px">이 달의 일정</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<sc-for list="{{evs}}" as="e" hint-placeholder-count="2"><a href="{{e.href}}" style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{e.color}}"></span><b style="font-family:var(--f-display);width:42px">{{e.day}}</b><span>{{e.t}}</span></a></sc-for>
 <sc-if value="{{noEv}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;align-items:center;color:#6B7393"><span class="ping" style="width:10px;height:10px;border-radius:50%;background:#FF8A1F"></span>창립총회 · 설립허가 신청은 일정 확정 후 표시됩니다</div></sc-if>
 </div>
 </aside>
@@ -174,29 +325,107 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <script>
 DC.register("News", document.getElementById('dc-page').content, (function () {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { cat: '전체', m: 11 }; }
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    const posts = (API && API.snapshot('posts')) || [];
+    const ym = this.pickMonth(posts);
+    this.state = { cat: '전체', y: ym.y, m: ym.m, moved: false, posts };
+    this.loadPosts();
+  }
+  todayYmd() {
+    const k = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const p = (n) => (n < 10 ? '0' : '') + n;
+    return k.getUTCFullYear() + '-' + p(k.getUTCMonth() + 1) + '-' + p(k.getUTCDate());
+  }
+  pickMonth(posts) {
+    const today = this.todayYmd();
+    const ev = (posts || []).filter((p) => p.event_start);
+    const upcoming = ev.filter((p) => (p.event_end || p.event_start) >= today)
+      .sort((a, b) => String(a.event_start).localeCompare(String(b.event_start)));
+    const recent = ev.slice().sort((a, b) => String(b.event_end || b.event_start).localeCompare(String(a.event_end || a.event_start)));
+    const src = upcoming[0] || recent[0];
+    if (src) {
+      const key = upcoming[0] ? src.event_start : (src.event_end || src.event_start);
+      return { y: Number(String(key).slice(0, 4)), m: Number(String(key).slice(5, 7)) };
+    }
+    const k = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1 };
+  }
+  loadPosts() {
+    const API = window.GAIFA_API;
+    if (!API || !API.posts) return;
+    API.posts().then((rows) => {
+      const posts = rows || [];
+      const next = { posts };
+      if (!this.state.moved) {
+        const ym = this.pickMonth(posts);
+        next.y = ym.y;
+        next.m = ym.m;
+      }
+      this.setState(next);
+    }).catch(() => {});
+  }
+  shiftMonth(delta) {
+    let y = this.state.y;
+    let m = this.state.m + delta;
+    if (m < 1) { m = 12; y -= 1; }
+    if (m > 12) { m = 1; y += 1; }
+    this.setState({ y, m, moved: true });
+  }
   renderVals() {
     const st = this.state;
+    const API = window.GAIFA_API || {};
     const CS = { '공지': ['#EFEAFF', '#5530B8'], '소식': ['#E8F2FF', '#1F63B3'], '행사': ['#FFF1E4', '#B85A08'] };
-    const ALL = [
-      { cat: '행사', date: '2026.11.19', title: 'AI풀스택 정책 간담회 개최', sub: '국회의원회관 · 김종민 의원실 주최 · 참여 기업 요구사항 정리' },
-      { cat: '공지', date: '2026.11', title: '임원사 및 회원사 모집 공고', sub: '신청기간 ~2026.11.28 18:00 · 이메일 접수' },
-      { cat: '공지', date: '2026.11.28', title: '창립 회원 모집 마감', sub: '임원사 · 정회원사 신청 마감' },
-      { cat: '소식', date: '예정', title: '창립총회', sub: '설립 의결 · 정관 승인 · 임원 선임' },
-      { cat: '소식', date: '예정', title: '산업통상부 설립허가 신청', sub: '사단법인 글로벌AI풀스택협회' },
-      { cat: '소식', date: '예정', title: '공식 홈페이지 GAIFA.or.kr 오픈', sub: '리빙랩 실증 과제 보드 공개' }
-    ];
-    const items = ALL.filter((n) => st.cat === '전체' || n.cat === st.cat).map((n) => ({ ...n, bg: CS[n.cat][0], ink: CS[n.cat][1] }));
+    const COL = { '행사': '#FF8A1F', '공지': '#3B9EFF', '소식': '#4F5BFF' };
+    const posts = st.posts || [];
+    const dateOf = (p) => (API.dateOf ? API.dateOf(p) : (p.date_label || ''));
+    const items = posts.filter((n) => st.cat === '전체' || n.category === st.cat).map((n) => ({
+      cat: n.category, date: dateOf(n), title: n.title || '', sub: n.summary || '',
+      pinned: !!n.pinned, href: 'news-post.html?id=' + encodeURIComponent(n.id),
+      bg: (CS[n.category] || CS['소식'])[0], ink: (CS[n.category] || CS['소식'])[1]
+    }));
     const cats = ['전체', '공지', '소식', '행사'].map((x) => ({ label: x === '전체' ? '전체' : x === '공지' ? '공지사항' : x === '소식' ? '협회 소식·보도자료' : '행사 일정', cls: st.cat === x ? 'tab on' : 'tab', pick: () => this.setState({ cat: x }) }));
-    const M = { 11: { label: '2026년 11월', start: 0, days: 30, ev: { 19: ['AI풀스택 정책 간담회', '#FF8A1F'], 28: ['창립 회원 모집 마감', '#3B9EFF'] } }, 12: { label: '2026년 12월', start: 2, days: 31, ev: {} } };
-    const cur = M[st.m];
+    const y = st.y;
+    const m = st.m;
+    const start = new Date(y, m - 1, 1).getDay();
+    const days = new Date(y, m, 0).getDate();
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const monthStart = y + '-' + pad(m) + '-01';
+    const monthEnd = y + '-' + pad(m) + '-' + pad(days);
+    const marks = {};
+    posts.forEach((p) => {
+      if (!p.event_start) return;
+      const from = p.event_start;
+      const to = p.event_end || p.event_start;
+      if (to < monthStart || from > monthEnd) return;
+      let d = from < monthStart ? monthStart : from;
+      const last = to > monthEnd ? monthEnd : to;
+      while (d <= last) {
+        const day = Number(d.slice(8, 10));
+        if (!marks[day]) marks[day] = COL[p.category] || '#4F5BFF';
+        const next = new Date(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)) + 1);
+        d = next.getFullYear() + '-' + pad(next.getMonth() + 1) + '-' + pad(next.getDate());
+      }
+    });
     const cells = [];
-    for (let i = 0; i < cur.start; i++) cells.push({ n: '', bg: 'transparent', ink: '#0B1030', fw: 400, dot: 'transparent' });
-    for (let d = 1; d <= cur.days; d++) { const e = cur.ev[d]; cells.push({ n: d, bg: e ? e[1] + '22' : '#F6F7FB', ink: e ? '#0B1030' : '#4A5275', fw: e ? 700 : 400, dot: e ? e[1] : 'transparent' }); }
-    const evs = Object.keys(cur.ev).map((d) => ({ day: (st.m) + '.' + d, t: cur.ev[d][0], color: cur.ev[d][1] }));
+    for (let i = 0; i < start; i++) cells.push({ n: '', bg: 'transparent', ink: '#0B1030', fw: 400, dot: 'transparent' });
+    for (let d = 1; d <= days; d++) {
+      const color = marks[d];
+      cells.push({ n: d, bg: color ? color + '22' : '#F6F7FB', ink: color ? '#0B1030' : '#4A5275', fw: color ? 700 : 400, dot: color || 'transparent' });
+    }
+    const evs = posts.filter((p) => p.event_start && (p.event_end || p.event_start) >= monthStart && p.event_start <= monthEnd)
+      .sort((a, b) => String(a.event_start).localeCompare(String(b.event_start)))
+      .map((p) => ({
+        day: m + '.' + Number(String(p.event_start < monthStart ? monthStart : p.event_start).slice(8, 10)),
+        t: p.title || '',
+        color: COL[p.category] || '#4F5BFF',
+        href: 'news-post.html?id=' + encodeURIComponent(p.id)
+      }));
     return {
-      cats, items, empty: items.length === 0, cells, evs, noEv: evs.length === 0, monthLabel: cur.label,
-      prevM: () => this.setState({ m: 11 }), nextM: () => this.setState({ m: 12 })
+      cats, items, none: posts.length === 0, empty: posts.length > 0 && items.length === 0,
+      cells, evs, noEv: evs.length === 0, monthLabel: y + '년 ' + m + '월',
+      prevM: () => this.shiftMonth(-1), nextM: () => this.shiftMonth(1)
     };
   }
 }

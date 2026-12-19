@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 | GAIFA</title>
+<link rel="icon" type="image/png" href="assets/img/gaifa-symbol.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/fonts/paperlogy/paperlogy.css">
+<style>
+:root{--ink:#0B1030;--sub:#5C657F;--line:#E3E6F2;--bg:#F6F7FB;--navy:#070B24;--or:#FF8A1F;--blue:#4F5BFF;--ok:#0D7D70;--bad:#C2410C;
+  --f:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--fd:'Paperlogy','Pretendard Variable',Pretendard,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);font-size:14px;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 24px;flex-wrap:wrap}
+.top img{height:28px}.top b{font-family:var(--fd);font-size:16px;font-weight:800}.top .sp{flex:1}
+.top .who{font-size:13px;color:#C9D0F5}
+.top button,.top a.tb{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;padding:7px 12px;font-size:13px;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 24px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.login{max-width:400px;margin:10vh auto}
+.login h1{font-family:var(--fd);font-size:24px;margin:8px 0 6px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-weight:700;font-size:13px}
+.field small{font-weight:400;color:var(--sub)}
+.in{padding:10px 12px;border:1px solid #D5D9EA;border-radius:10px;background:#fff;font-weight:400;font-size:14px;width:100%}
+textarea.in{resize:vertical;line-height:1.6}
+.in:focus{outline:2px solid var(--blue);outline-offset:1px}
+.btn{border:none;border-radius:10px;padding:10px 15px;font-weight:700;background:var(--navy);color:#fff;text-decoration:none;display:inline-block}
+.btn.or{background:var(--or);color:#1A0C00}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #D5D9EA}
+.btn.ok{background:var(--ok)}.btn.bad{background:#fff;color:var(--bad);border:1px solid #F3C3AE}
+.btn.sm{padding:6px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{margin-top:12px;font-size:13px;line-height:1.6}.msg.err{color:var(--bad)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.n{display:inline-block;margin-left:6px;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--or);color:#1A0C00;font-size:12px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--sub)}
+.chip.on{border-color:var(--ink);color:var(--ink);background:#EEF0F8}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+.list{padding:6px 6px 0;overflow:auto;max-height:calc(100vh - 210px);position:sticky;top:70px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--sub);text-align:left;font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:#fff}
+td{padding:10px;border-bottom:1px solid #EEF0F5;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{background:#EEF0FF}
+.k{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256;white-space:nowrap}
+.st{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.st.a{background:#FFF1E3;color:#B4580A}.st.b{background:#EAF0FF;color:#2F49C9}.st.c{background:#E6F8F3;color:#0D7D70}.st.d{background:#F4F4F6;color:#6B7393}
+.muted{color:var(--sub);font-size:12px}
+.dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;margin-top:14px}
+.dl dt{color:var(--sub);font-size:12px;font-weight:700;padding-top:2px}.dl dd{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.sec h3{margin:0 0 8px;font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--sub)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;font-weight:400}
+.checks label{display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:9px;background:#F1F3FA;font-weight:700;font-size:13px}
+.logo-box{display:flex;gap:12px;align-items:center;font-weight:400}
+.logo-box img{height:44px;max-width:180px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff}
+.thumb{height:22px;max-width:70px;object-fit:contain;vertical-align:middle}
+.log{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.log div{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#F6F7FB}.log span{flex:1;white-space:pre-wrap}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 4px}
+.steps span{font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:#F1F3FA;color:#8A90AE}
+.steps span.done{background:#E6F8F3;color:#0D7D70}.steps span.now{background:var(--navy);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50;max-width:90vw}
+.warn{padding:14px 16px;border-radius:12px;background:#FFF7E8;border:1px solid #F7D9A6;color:#7A4B05;line-height:1.6}
+.help{font-size:12px;color:var(--sub);font-weight:400;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><div class="empty">불러오는 중…</div></div></div>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/vendor/supabase-2.120.1.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.GAIFA_SUPABASE || {};
+  var app = document.getElementById('app');
+
+  /* ---------- 고정 목록 ---------- */
+  var KIND = { membership: '가입 문의', proposal: '과제 제안', participation: '참여 신청', inquiry: '글로벌 문의', newsletter: '뉴스레터' };
+  var SUB_ST = { received: ['새 접수', 'a'], reviewing: ['검토 중', 'b'], approved: ['승인', 'c'], rejected: ['반려', 'd'] };
+  var MS = [['consult', '② 상담·협의'], ['application', '③ 입회신청서 접수'], ['board_approved', '④ 이사회 승인'], ['fee_confirmed', '⑤ 회비 확인'], ['registered', '⑥ 회원 등록']];
+  var MS_END = { on_hold: '보류', rejected: '반려', withdrawn: '탈퇴', expelled: '제명', inquiry: '① 문의 접수' };
+  var GRADES = ['회장사', '부회장사', '이사사', '정회원', '특별회원', '준회원'];
+  var FEE = { '회장사': 10000000, '부회장사': 5000000, '이사사': 3000000, '정회원': 1000000, '특별회원': 0, '준회원': 600000 };
+  var FEE_ST = { none: '청구 전', billed: '청구', paid: '납부', exempt: '면제' };
+  var REL = { member: '회원', prospect: '참여 예정', partner: '협력기업' };
+  var MST = { pending: ['가입 절차 중', 'a'], active: ['활동', 'c'], withdrawn: ['탈퇴', 'd'], expelled: ['제명', 'd'] };
+  var LAYERS = [['L5', 'L5 도메인 서비스'], ['L4', 'L4 데이터·보안'], ['L3', 'L3 파운데이션 모델'], ['L2', 'L2 인프라'], ['L1', 'L1 반도체']];
+  var STAGE = ['', '① 팀 모집', '② 실증 설계', '③ 실증 진행', '④ 검증·인증', '⑤ 성과 공개', '⑥ 확산'];
+  var INDUSTRY = ['데이터센터', '제조', '산업안전', '공공', '의료', '물류', '에너지', '기타'];
+  var POST_CAT = ['공지', '소식', '행사'];
+  var FIELD = { grade: '희망 등급', message: '문의 내용', industry: '산업', problem: '풀고 싶은 문제', env: '현장·데이터 환경', outcome: '기대 성과', start: '희망 시작', fund: '재원',
+    layers: '필요 계층', scope: '공개 범위', publish_ok: '보드 공개 동의', track: '트랙', slot: '참여 계층', role: '역할', solution: '제안 솔루션', resources: '투입 자원',
+    country: '국가', areas: '관심 분야', newsletter_lang: '뉴스레터 언어' };
+  var SCOPE = { open: '전체 공개', anon: '기관명 비공개', private: '비공개(보드에 올리지 않음)' };
+
+  var S = { user: null, tab: 'inbox', kind: 'all', subSt: 'open', msSt: 'open', relF: 'all', pubF: 'all',
+    subs: [], ships: [], members: [], projects: [], cases: [], posts: [], sel: {}, draft: {}, pw: false };
+  var sb = null;
+
+  /* ---------- 도우미 ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function fmt(d) { if (!d) return ''; var x = new Date(d); return x.getFullYear() + '.' + pad(x.getMonth() + 1) + '.' + pad(x.getDate()) + ' ' + pad(x.getHours()) + ':' + pad(x.getMinutes()); }
+  function today() { var x = new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); }
+  function localDT(d) { var x = d ? new Date(d) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()) + 'T' + pad(x.getHours()) + ':' + pad(x.getMinutes()); }
+  function won(n) { return n == null || n === '' ? '' : Number(n).toLocaleString('ko-KR') + '원'; }
+  function val(v) { if (v === true) return '예'; if (v === false) return '아니요'; if (Array.isArray(v)) return v.length ? v.join(', ') : '—'; if (v && typeof v === 'object') return JSON.stringify(v); return v == null || v === '' ? '—' : String(v); }
+  function toast(t) { var el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2600); }
+  function fail(e) { console.error(e); toast('처리하지 못했습니다: ' + (e && (e.message || e.error_description || e.details) || e)); }
+  function lines(arr) { return (arr || []).join('\n'); }
+  function toLines(s) { return String(s || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function pairs(arr, a, b) { return (arr || []).map(function (o) { return (o[a] || '') + ' | ' + (o[b] || ''); }).join('\n'); }
+  function toPairs(s, a, b) { return toLines(s).map(function (l) { var i = l.indexOf('|'); var o = {}; o[a] = (i < 0 ? l : l.slice(0, i)).trim(); o[b] = i < 0 ? '' : l.slice(i + 1).trim(); return o; }); }
+  function str(f, k) { var v = f.get(k); v = v == null ? '' : String(v).trim(); return v === '' ? null : v; }
+  function num(f, k) { var v = str(f, k); return v == null ? null : Number(v); }
+  function byId(list, id) { return list.find(function (x) { return x.id === id; }); }
+  function put(list, row) { var i = list.findIndex(function (x) { return x.id === row.id; }); if (i >= 0) list[i] = row; else list.unshift(row); return row; }
+  function opts(list, cur) { return list.map(function (o) { var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (String(v) === String(cur == null ? '' : cur) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join(''); }
+  function q(res) { if (res.error) throw res.error; return res.data; }
+  function tagOf(m) { if (m.relation === 'prospect') return '참여 예정'; if (m.relation === 'partner') return '협력기업'; return (m.grade || '회원') + (m.member_type === 'individual' ? ' · 개인' : ''); }
+  function siteLink(path, label) { return '<a class="btn ghost sm" target="_blank" href="' + esc(path) + '">' + esc(label || '사이트에서 보기') + '</a>'; }
+
+  /* 파일 올리기: media 저장소의 폴더에 저장하고 공개 주소를 돌려줍니다 */
+  function upload(file, folder) {
+    var ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var path = folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    return file.arrayBuffer().then(function (buf) {
+      return sb.storage.from('media').upload(path, buf, { contentType: file.type || 'application/octet-stream', upsert: false });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    });
+  }
+
+  /* ---------- 연결·로그인 ---------- */
+  if (!C.url || !C.key) {
+    app.innerHTML = '<div class="wrap"><div class="card login"><h1>연결 전입니다</h1><p class="warn">assets/supabase-config.js 에 Supabase Project URL과 publishable 키를 넣으면 이 화면이 열립니다.</p></div></div>';
+    return;
+  }
+  sb = window.supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gaifa-admin-auth' } });
+
+  function renderLogin(note) {
+    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-symbol.png" alt="" style="height:36px"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 절차·회원사·실증 과제·성과 사례·소식 관리</div>' +
+      '<label class="field">이메일<input class="in" name="email" type="email" autocomplete="username" required></label>' +
+      '<label class="field">비밀번호<input class="in" name="pw" type="password" autocomplete="current-password" required></label>' +
+      '<button class="btn or" style="width:100%;margin-top:18px" type="submit">로그인</button>' +
+      '<div class="msg ' + (note && note.err ? 'err' : '') + '">' + esc(note ? note.text : '') + '</div>' +
+      '<button type="button" id="reset" class="btn ghost" style="width:100%;margin-top:10px">비밀번호를 잊었어요</button></form></div>';
+    document.getElementById('lf').onsubmit = function (e) {
+      e.preventDefault();
+      var f = new FormData(e.target);
+      e.target.querySelector('button[type=submit]').disabled = true;
+      sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('pw') }).then(function (r) {
+        if (r.error) renderLogin({ err: true, text: '로그인하지 못했습니다. 이메일과 비밀번호를 확인해 주세요.' });
+        else start(r.data.user);
+      });
+    };
+    document.getElementById('reset').onclick = function () {
+      var em = document.querySelector('#lf input[name=email]').value.trim();
+      if (!em) { renderLogin({ err: true, text: '위 칸에 이메일을 먼저 입력해 주세요.' }); return; }
+      sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }).then(function (r) {
+        renderLogin({ err: !!r.error, text: r.error ? '메일을 보내지 못했습니다.' : '비밀번호 재설정 메일을 보냈습니다. 메일의 링크로 들어와 새 비밀번호를 정하세요.' });
+      });
+    };
+  }
+
+  function start(user) {
+    S.user = user;
+    sb.rpc('is_admin').then(function (r) {
+      if (r.data !== true) {
+        app.innerHTML = topbar() + '<div class="wrap"><div class="card login"><h1>관리자 권한이 없습니다</h1><p class="warn">' + esc(user.email) + ' 계정이 관리자 명단(admins 표)에 없습니다. Supabase SQL Editor에서 이 이메일을 관리자 명단에 추가해 주세요.</p></div></div>';
+        bindTop();
+        return;
+      }
+      loadAll();
+    });
+  }
+
+  function loadAll() {
+    Promise.all([
+      sb.from('submissions').select('*').order('created_at', { ascending: false }).limit(2000),
+      sb.from('memberships').select('*').order('updated_at', { ascending: false }),
+      sb.from('members').select('*').order('sort_order', { ascending: true }),
+      sb.from('lab_projects').select('*').order('sort_order', { ascending: true }),
+      sb.from('cases').select('*').order('sort_order', { ascending: true }),
+      sb.from('posts').select('*').order('published_at', { ascending: false })
+    ]).then(function (r) {
+      try {
+        S.subs = q(r[0]) || []; S.ships = q(r[1]) || []; S.members = q(r[2]) || [];
+        S.projects = q(r[3]) || []; S.cases = q(r[4]) || []; S.posts = q(r[5]) || [];
+      } catch (e) {
+        app.innerHTML = topbar() + '<div class="wrap"><div class="card login"><h1>데이터를 불러오지 못했습니다</h1><p class="warn">' + esc(e.message || e) + '<br>Supabase에 SQL(표·보안 규칙)이 실행됐는지, 연결 설정이 맞는지 확인해 주세요.</p><button class="btn or" id="retry">다시 시도</button></div></div>';
+        bindTop(); on('retry', loadAll); return;
+      }
+      render();
+    });
+  }
+
+  /* ---------- 공통 틀 ---------- */
+  function topbar() {
+    return '<div class="top"><img src="assets/img/gaifa-symbol.png" alt=""><b>GAIFA 관리자</b><span class="sp"></span><span class="who">' + esc(S.user ? S.user.email : '') + '</span>' +
+      '<a class="tb" href="index.html" target="_blank">사이트 보기</a><button id="pwbtn">비밀번호 변경</button><button id="out">로그아웃</button></div>';
+  }
+  function bindTop() {
+    var o = document.getElementById('out'); if (o) o.onclick = function () { sb.auth.signOut().then(function () { S.user = null; renderLogin(); }); };
+    var p = document.getElementById('pwbtn'); if (p) p.onclick = function () { S.pw = !S.pw; render(); };
+  }
+  function pwCard() {
+    return '<form class="card" id="pwf" style="max-width:420px;margin-bottom:16px"><h3 style="margin:0">비밀번호 변경</h3><div class="help">메일 확인 없이 바로 바뀝니다. 8자 이상.</div>' +
+      '<label class="field">새 비밀번호<input class="in" name="pw" type="password" minlength="8" autocomplete="new-password" required></label>' +
+      '<label class="field">한 번 더<input class="in" name="pw2" type="password" minlength="8" autocomplete="new-password" required></label>' +
+      '<div class="actions"><button class="btn or">바꾸기</button><button type="button" class="btn ghost" id="pwcancel">닫기</button></div></form>';
+  }
+
+  var TABS = [['inbox', '접수함'], ['join', '가입 절차'], ['members', '회원사'], ['projects', '실증 과제'], ['cases', '성과 사례'], ['posts', '소식·일정']];
+  function render() {
+    var newSubs = S.subs.filter(function (r) { return r.status === 'received'; }).length;
+    var openShips = S.ships.filter(function (r) { return MS.some(function (m) { return m[0] === r.stage; }) && r.stage !== 'registered'; }).length;
+    var h = topbar() + '<div class="wrap">' + (S.pw ? pwCard() : '') + '<div class="tabs">' + TABS.map(function (t) {
+      var n = t[0] === 'inbox' ? newSubs : t[0] === 'join' ? openShips : 0;
+      return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }).join('') + '<button class="tab" id="reload">↻ 새로고침</button></div>';
+    h += ({ inbox: inbox, join: join, members: membersTab, projects: projectsTab, cases: casesTab, posts: postsTab })[S.tab]();
+    app.innerHTML = h + '</div>';
+    bind();
+  }
+  function layout(listHtml, editHtml, emptyText) {
+    return '<div class="grid"><div class="card list">' + listHtml + '</div><div class="card">' + (editHtml || '<div class="empty">' + emptyText + '</div>') + '</div></div>';
+  }
+  function chips(list, cur, attr) { return list.map(function (c) { return '<button class="chip ' + (cur === c[0] ? 'on' : '') + '" data-' + attr + '="' + c[0] + '">' + c[1] + '</button>'; }).join(''); }
+
+  /* ================= 1. 접수함 ================= */
+  function subsFiltered() {
+    return S.subs.filter(function (r) {
+      if (S.kind !== 'all' && r.kind !== S.kind) return false;
+      if (S.subSt === 'open') return r.status === 'received' || r.status === 'reviewing';
+      return S.subSt === 'all' || r.status === S.subSt;
+    });
+  }
+  function inbox() {
+    var kinds = [['all', '전체']].concat(Object.keys(KIND).map(function (k) { return [k, KIND[k]]; }));
+    var list = subsFiltered();
+    var h = '<div class="bar">' + kinds.map(function (k) {
+      var n = S.subs.filter(function (r) { return (k[0] === 'all' || r.kind === k[0]) && r.status === 'received'; }).length;
+      return '<button class="chip ' + (S.kind === k[0] ? 'on' : '') + '" data-kind="' + k[0] + '">' + k[1] + (n ? ' · 새 ' + n : '') + '</button>';
+    }).join('') + '</div><div class="bar">' + chips([['open', '처리 전'], ['received', '새 접수'], ['reviewing', '검토 중'], ['approved', '승인'], ['rejected', '반려'], ['all', '전체']], S.subSt, 'subst') +
+      '<span style="flex:1"></span><button class="btn ghost" id="csv">CSV 내려받기 (' + list.length + '건)</button></div>';
+    var t = !list.length ? '<div class="empty">해당하는 접수가 없습니다.</div>' : '<table><thead><tr><th>접수일</th><th>종류</th><th>내용</th><th>보낸 사람</th><th>상태</th></tr></thead><tbody>' + list.map(function (r) {
+      var st = SUB_ST[r.status];
+      return '<tr class="row ' + (S.sel.inbox === r.id ? 'sel' : '') + '" data-pick="inbox" data-id="' + r.id + '"><td class="muted">' + fmt(r.created_at) + '</td><td><span class="k">' + KIND[r.kind] + '</span></td>' +
+        '<td><b>' + esc(r.title || r.org || '(제목 없음)') + '</b><div class="muted">' + esc(r.org || '') + '</div></td><td>' + esc(r.name || '') + '<div class="muted">' + esc(r.email) + '</div></td><td><span class="st ' + st[1] + '">' + st[0] + '</span></td></tr>';
+    }).join('') + '</tbody></table>';
+    var r = byId(S.subs, S.sel.inbox);
+    return h + layout(t, r && subDetail(r), '왼쪽에서 접수를 고르면 내용과 처리 버튼이 나옵니다.');
+  }
+  function subDetail(r) {
+    var d = r.data || {};
+    var h = '<span class="k">' + KIND[r.kind] + '</span> <span class="st ' + SUB_ST[r.status][1] + '">' + SUB_ST[r.status][0] + '</span>' +
+      '<h2 style="margin:10px 0 0;font-size:20px">' + esc(r.title || r.org || '(제목 없음)') + '</h2><div class="muted" style="margin-top:4px">' + fmt(r.created_at) + ' 접수 · ' + esc(r.page || '') + (r.lang === 'en' ? ' · 영문 화면' : '') + '</div>';
+    h += '<dl class="dl"><dt>기관·회사</dt><dd>' + esc(val(r.org)) + '</dd><dt>담당자</dt><dd>' + esc(val(r.name)) + '</dd><dt>이메일</dt><dd><a href="mailto:' + esc(r.email) + '?subject=' + encodeURIComponent('[GAIFA] ' + (r.title || KIND[r.kind])) + '">' + esc(r.email) + '</a></dd><dt>연락처</dt><dd>' + esc(val(r.phone)) + '</dd>';
+    Object.keys(d).forEach(function (k) {
+      var v = d[k]; if (k === 'scope') v = SCOPE[v] || v; if (k === 'newsletter_lang') v = v === 'en' ? 'English' : '국문';
+      h += '<dt>' + esc(FIELD[k] || k) + '</dt><dd>' + esc(val(v)) + '</dd>';
+    });
+    if (r.project_id) { var p = byId(S.projects, r.project_id); h += '<dt>신청한 과제</dt><dd>' + esc(p ? p.title : r.project_id) + '</dd>'; }
+    h += '<dt>동의</dt><dd>개인정보 수집·이용 동의함</dd>' + (r.reviewed_at ? '<dt>처리</dt><dd>' + fmt(r.reviewed_at) + ' · ' + esc(r.reviewed_by || '') + '</dd>' : '') + '</dl>';
+    h += '<div class="actions">' + ['reviewing', 'approved', 'rejected', 'received'].filter(function (s) { return s !== r.status; }).map(function (s) {
+      var label = s === 'received' ? '새 접수로 되돌리기' : s === 'reviewing' ? '검토 중으로' : s === 'approved' ? '승인' : '반려';
+      return '<button class="btn ' + (s === 'approved' ? 'ok' : s === 'rejected' ? 'bad' : 'ghost') + '" data-set="' + s + '">' + label + '</button>';
+    }).join('') + '</div>';
+    if (r.kind === 'membership') {
+      var ship = S.ships.find(function (x) { return x.submission_id === r.id; });
+      h += '<div class="sec"><h3>가입 절차</h3>' + (ship ? '<div class="muted">이미 가입 절차를 시작했습니다.</div><div class="actions"><button class="btn ghost" data-go="join" data-goid="' + ship.id + '">가입 절차 열기</button></div>'
+        : '<div class="help">회원사 초안(비공개)을 만들고 ‘② 상담·협의’ 단계로 가입 절차를 엽니다. 같은 이름의 회원사가 있으면 그 회원사에 연결합니다.</div><div class="actions"><button class="btn or" id="startjoin">가입 절차 시작</button></div>') + '</div>';
+    }
+    if (r.kind === 'proposal') {
+      var pub = S.projects.find(function (x) { return x.source_submission === r.id; });
+      h += '<div class="sec"><h3>실증 과제 보드</h3>' + (pub ? '<div class="muted">보드 과제로 만들었습니다: <b>' + esc(pub.title) + '</b> (' + (pub.published ? '공개 중' : '숨김') + ')</div><div class="actions"><button class="btn ghost" data-go="projects" data-goid="' + pub.id + '">보드 과제 편집</button></div>'
+        : d.scope === 'private' ? '<div class="muted">제안자가 ‘비공개’를 골랐습니다. 보드에 올리지 않고 사무국이 직접 매칭하세요.</div>'
+          : '<div class="help">제안 내용이 채워진 편집 화면이 열립니다. 저장하면 보드의 ‘팀 모집’ 단계에 올라가고 이 접수는 승인 처리됩니다.</div><div class="actions"><button class="btn or" id="topub">보드 과제로 만들기</button></div>') + '</div>';
+    }
+    if (r.kind === 'participation' && r.project_id && /^L[1-5]$/.test(d.slot || '')) {
+      h += '<div class="sec"><h3>팀 확정</h3><div class="help">승인하면서 ' + esc(d.slot) + ' 계층에 ‘' + esc(r.org || '') + '’를 참여 확정으로 표시합니다.</div><div class="actions"><button class="btn ok" id="toteam">' + esc(d.slot) + ' 참여 확정</button></div></div>';
+    }
+    h += '<div class="sec"><h3>사무국 메모 (사이트에 보이지 않음)</h3><textarea class="in" id="note" rows="3">' + esc(r.admin_note || '') + '</textarea><div class="actions"><button class="btn ghost" id="savenote">메모 저장</button><button class="btn bad" id="delsub" style="margin-left:auto">삭제</button></div></div>';
+    return h;
+  }
+  function setSubStatus(r, status) {
+    return sb.from('submissions').update({ status: status, reviewed_at: new Date().toISOString(), reviewed_by: S.user.email }).eq('id', r.id).select().single().then(function (x) { return put(S.subs, q(x)); });
+  }
+  function startJoin(r) {
+    var d = r.data || {};
+    var grade = d.grade === '정회원사' ? '정회원' : (GRADES.indexOf(d.grade) >= 0 ? d.grade : null);
+    var name = (r.org || r.name || '').trim();
+    if (!name) return Promise.reject(new Error('회사명이 비어 있습니다'));
+    var existing = S.members.find(function (m) { return m.name === name; });
+    var mp = existing ? Promise.resolve(existing) : sb.from('members').insert({ name: name, relation: 'member', grade: grade, member_type: 'company', status: 'pending', is_public: false, sort_order: 500 }).select().single().then(function (x) { return put(S.members, q(x)); });
+    return mp.then(function (m) {
+      return sb.from('memberships').insert({ member_id: m.id, submission_id: r.id, stage: 'consult', grade_requested: grade, contact_name: r.name, contact_email: r.email, contact_phone: r.phone,
+        fee_year: new Date().getFullYear() + 1, fee_amount: grade != null ? FEE[grade] : null, fee_status: grade === '특별회원' ? 'exempt' : 'none', note: d.message ? '문의 내용: ' + d.message : null }).select().single();
+    }).then(function (x) { var s = put(S.ships, q(x)); return setSubStatus(r, 'reviewing').then(function () { return s; }); });
+  }
+
+  /* ================= 2. 가입 절차 ================= */
+  function join() {
+    var list = S.ships.filter(function (s) {
+      if (S.msSt === 'open') return s.stage !== 'registered' && !MS_END[s.stage];
+      return S.msSt === 'all' || s.stage === S.msSt;
+    });
+    var h = '<div class="bar">' + chips([['open', '진행 중'], ['consult', '상담·협의'], ['application', '입회신청서'], ['board_approved', '이사회 승인'], ['fee_confirmed', '회비 확인'], ['registered', '회원 등록'], ['on_hold', '보류'], ['rejected', '반려'], ['withdrawn', '탈퇴'], ['expelled', '제명'], ['all', '전체']], S.msSt, 'msst') +
+      '<span style="flex:1"></span><button class="btn or" id="newship">가입 절차 직접 만들기</button></div>';
+    var t = !list.length ? '<div class="empty">해당하는 가입 절차가 없습니다. 접수함의 가입 문의에서 ‘가입 절차 시작’을 누르면 여기에 생깁니다.</div>' : '<table><thead><tr><th>회원사</th><th>희망 등급</th><th>단계</th><th>회비</th><th>수정일</th></tr></thead><tbody>' + list.map(function (s) {
+      var m = byId(S.members, s.member_id) || {};
+      return '<tr class="row ' + (S.sel.join === s.id ? 'sel' : '') + '" data-pick="join" data-id="' + s.id + '"><td><b>' + esc(m.name || '(삭제된 회원사)') + '</b><div class="muted">' + esc(s.contact_name || '') + ' ' + esc(s.contact_email || '') + '</div></td><td>' + esc(s.grade_requested || '—') + '</td><td>' + esc(stageName(s.stage)) + '</td><td>' + esc(FEE_ST[s.fee_status]) + '</td><td class="muted">' + fmt(s.updated_at) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var s = S.sel.join === 'new' ? { id: null, stage: 'consult', fee_status: 'none', fee_year: new Date().getFullYear() + 1 } : byId(S.ships, S.sel.join);
+    return h + layout(t, s && shipEditor(s), '왼쪽에서 회원사를 고르면 단계와 회비를 처리할 수 있습니다.');
+  }
+  function stageName(st) { var f = MS.find(function (m) { return m[0] === st; }); return f ? f[1] : MS_END[st] || st; }
+  function shipEditor(s) {
+    var m = byId(S.members, s.member_id) || {};
+    var idx = MS.findIndex(function (x) { return x[0] === s.stage; });
+    var h = '<form id="shipf"><h2 style="margin:0;font-size:20px">' + (s.id ? esc(m.name || '') : '새 가입 절차') + '</h2>';
+    h += '<div class="steps">' + MS.map(function (x, i) { return '<span class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '">' + x[1] + '</span>'; }).join('') + (MS_END[s.stage] && s.stage !== 'inquiry' ? '<span class="now">' + MS_END[s.stage] + '</span>' : '') + '</div>';
+    if (!s.id) h += '<label class="field">회원사 이름<small>기존 회원사와 같은 이름이면 그 회원사에 연결됩니다</small><input class="in" name="new_name" required maxlength="80"></label>';
+    h += '<div class="two"><label class="field">희망 등급<select class="in" name="grade_requested"><option value="">미정</option>' + opts(GRADES, s.grade_requested) + '</select></label>' +
+      '<label class="field">단계<select class="in" name="stage">' + opts(MS.concat([['on_hold', '보류'], ['rejected', '반려'], ['withdrawn', '탈퇴'], ['expelled', '제명']]), s.stage) + '</select></label></div>';
+    h += '<div class="two"><label class="field">담당자<input class="in" name="contact_name" value="' + esc(s.contact_name || '') + '"></label><label class="field">이메일<input class="in" name="contact_email" type="email" value="' + esc(s.contact_email || '') + '"></label><label class="field">연락처<input class="in" name="contact_phone" value="' + esc(s.contact_phone || '') + '"></label></div>';
+    h += '<div class="two"><label class="field">입회신청서 접수일<input class="in" type="date" name="application_on" value="' + esc(s.application_on || '') + '"></label><label class="field">이사회 승인일<input class="in" type="date" name="board_approved_on" value="' + esc(s.board_approved_on || '') + '"></label></div>';
+    h += '<div class="two"><label class="field">회비 연도<input class="in" type="number" name="fee_year" value="' + esc(s.fee_year || '') + '"></label><label class="field">회비 금액(원)<small>' + esc(won(s.fee_amount)) + '</small><input class="in" type="number" min="0" step="10000" name="fee_amount" value="' + esc(s.fee_amount == null ? '' : s.fee_amount) + '"></label><label class="field">회비 상태<select class="in" name="fee_status">' + opts(Object.keys(FEE_ST).map(function (k) { return [k, FEE_ST[k]]; }), s.fee_status) + '</select></label></div>';
+    h += '<label class="field">회비 메모<small>예: 기본재산 납부로 1년 면제</small><input class="in" name="fee_note" value="' + esc(s.fee_note || '') + '"></label>';
+    h += '<label class="field">메모<textarea class="in" name="note" rows="3">' + esc(s.note || '') + '</textarea></label>';
+    h += '<div class="help" style="margin-top:8px">연회비 기준: 회장사 1,000만 · 부회장사 500만 · 이사사 300만 · 정회원 100만 · 준회원 60만 · 특별회원 면제. 등급을 바꾸고 금액을 비우면 기준 금액이 들어갑니다.</div>';
+    h += '<div class="actions"><button class="btn or" type="submit">저장</button>';
+    if (s.id && idx >= 0 && idx < MS.length - 1) h += '<button type="button" class="btn ok" id="nextstage">다음 단계로: ' + MS[idx + 1][1] + '</button>';
+    if (s.id && s.stage === 'registered') h += '<button type="button" class="btn ghost" data-go="members" data-goid="' + m.id + '">회원사 편집(로고·소개·공개)</button>';
+    h += '</div>' + (s.id && s.stage === 'fee_confirmed' ? '<div class="help" style="margin-top:8px">‘⑥ 회원 등록’으로 넘기면 회원사가 활동 상태가 됩니다. 이어서 회원사 메뉴에서 로고와 소개를 넣고 ‘공개’로 바꾸면 사이트에 나타납니다.</div>' : '') + '</form>';
+    return h;
+  }
+  /* 단계에 맞춰 회원사 상태를 함께 바꿉니다 */
+  function syncMember(ship) {
+    var m = byId(S.members, ship.member_id); if (!m) return Promise.resolve();
+    var patch = null;
+    if (ship.stage === 'registered' && m.status !== 'active') patch = { status: 'active', joined_on: ship.board_approved_on || today(), grade: ship.grade_requested || m.grade, relation: 'member' };
+    if (ship.stage === 'withdrawn' && m.status !== 'withdrawn') patch = { status: 'withdrawn', is_public: false };
+    if (ship.stage === 'expelled' && m.status !== 'expelled') patch = { status: 'expelled', is_public: false };
+    if (!patch) return Promise.resolve();
+    return sb.from('members').update(patch).eq('id', m.id).select().single().then(function (x) { put(S.members, q(x)); });
+  }
+  function saveShip(form, forceStage) {
+    var f = new FormData(form), s = S.sel.join === 'new' ? null : byId(S.ships, S.sel.join);
+    var grade = str(f, 'grade_requested');
+    var amount = num(f, 'fee_amount');
+    if (amount == null && grade != null) amount = FEE[grade];
+    var row = { grade_requested: grade, stage: forceStage || f.get('stage'), contact_name: str(f, 'contact_name'), contact_email: str(f, 'contact_email'), contact_phone: str(f, 'contact_phone'),
+      application_on: str(f, 'application_on'), board_approved_on: str(f, 'board_approved_on'), fee_year: num(f, 'fee_year'), fee_amount: amount,
+      fee_status: grade === '특별회원' && f.get('fee_status') === 'none' ? 'exempt' : f.get('fee_status'), fee_note: str(f, 'fee_note'), note: str(f, 'note') };
+    if (row.stage === 'board_approved' && !row.board_approved_on) row.board_approved_on = today();
+    var mp;
+    if (s) mp = Promise.resolve(s.member_id);
+    else {
+      var name = str(f, 'new_name'), ex = S.members.find(function (m) { return m.name === name; });
+      mp = ex ? Promise.resolve(ex.id) : sb.from('members').insert({ name: name, relation: 'member', grade: grade, status: 'pending', is_public: false, sort_order: 500 }).select().single().then(function (x) { return put(S.members, q(x)).id; });
+    }
+    return mp.then(function (mid) {
+      row.member_id = mid;
+      return (s ? sb.from('memberships').update(row).eq('id', s.id) : sb.from('memberships').insert(row)).select().single();
+    }).then(function (x) {
+      var ship = put(S.ships, q(x)); S.sel.join = ship.id;
+      /* 처음 들어온 가입 문의의 상태도 맞춰 둡니다: 회원 등록 → 승인, 반려 → 반려 */
+      var src = ship.submission_id && byId(S.subs, ship.submission_id);
+      var want = ship.stage === 'registered' ? 'approved' : ship.stage === 'rejected' ? 'rejected' : null;
+      return syncMember(ship).then(function () { if (src && want && src.status !== want) return setSubStatus(src, want); });
+    })
+      .then(function () { toast('저장했습니다'); render(); });
+  }
+
+  /* ================= 3. 회원사 ================= */
+  function membersTab() {
+    var list = S.members.filter(function (m) {
+      if (S.relF !== 'all' && m.relation !== S.relF) return false;
+      if (S.pubF === 'public') return m.status === 'active' && m.is_public;
+      if (S.pubF === 'hidden') return !(m.status === 'active' && m.is_public);
+      return true;
+    });
+    var h = '<div class="bar">' + chips([['all', '전체'], ['member', '회원'], ['prospect', '참여 예정'], ['partner', '협력기업']], S.relF, 'relf') + '<span style="width:8px"></span>' +
+      chips([['all', '공개·비공개'], ['public', '사이트에 보임'], ['hidden', '안 보임']], S.pubF, 'pubf') + '<span style="flex:1"></span><button class="btn or" id="newmember">회원사 직접 등록</button></div>';
+    var t = !list.length ? '<div class="empty">해당하는 회원사가 없습니다.</div>' : '<table><thead><tr><th>로고</th><th>이름</th><th>구분</th><th>계층</th><th>상태</th><th>사이트</th><th>순서</th></tr></thead><tbody>' + list.map(function (m) {
+      var ms = MST[m.status];
+      return '<tr class="row ' + (S.sel.members === m.id ? 'sel' : '') + '" data-pick="members" data-id="' + m.id + '"><td>' + (m.logo_url ? '<img class="thumb" src="' + esc(m.logo_url) + '" alt="">' : '<span class="k">' + esc(m.short_name || m.name.slice(0, 2)) + '</span>') + '</td><td><b>' + esc(m.name) + '</b><div class="muted">' + esc(m.summary || '') + '</div></td><td>' + esc(tagOf(m)) + '</td><td>' + esc((m.layers || []).join(' ')) + '</td><td><span class="st ' + ms[1] + '">' + ms[0] + '</span></td><td>' + (m.status === 'active' && m.is_public ? '<span class="st c">보임</span>' : '<span class="st d">안 보임</span>') + '</td><td class="muted">' + m.sort_order + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var m = S.sel.members === 'new' ? { id: null, relation: 'member', member_type: 'company', status: 'active', is_public: false, layers: [], sort_order: 500 } : byId(S.members, S.sel.members);
+    return h + layout(t, m && memberEditor(m), '왼쪽에서 회원사를 고르면 로고·소개·공개 여부를 고칠 수 있습니다.');
+  }
+  function memberEditor(m) {
+    var logo = S.draft.logo !== undefined ? S.draft.logo : (m.logo_url || '');
+    var vc = (m.value_chain || []);
+    var h = '<form id="memf"><h2 style="margin:0;font-size:20px">' + (m.id ? esc(m.name) : '새 회원사') + '</h2>' + (m.id ? '<div class="actions" style="margin-top:8px">' + siteLink('member-detail.html?id=' + m.id) + '</div>' : '');
+    h += '<div class="two"><label class="field">이름<input class="in" name="name" required maxlength="80" value="' + esc(m.name || '') + '"></label><label class="field">영문명<input class="in" name="name_en" value="' + esc(m.name_en || '') + '"></label><label class="field">약칭<small>로고가 없을 때 보임(2~4자)</small><input class="in" name="short_name" maxlength="6" value="' + esc(m.short_name || '') + '"></label></div>';
+    h += '<div class="two"><label class="field">구분<select class="in" name="member_type">' + opts([['company', '법인·단체'], ['individual', '개인']], m.member_type) + '</select></label><label class="field">관계<select class="in" name="relation">' + opts([['member', '회원'], ['prospect', '참여 예정'], ['partner', '협력기업']], m.relation) + '</select></label><label class="field">등급<small>관계가 ‘회원’일 때</small><select class="in" name="grade"><option value="">없음</option>' + opts(GRADES, m.grade) + '</select></label></div>';
+    h += '<div class="field">계층<div class="checks">' + LAYERS.concat([['SP', 'SP 지원 파트너']]).map(function (l) { return '<label><input type="checkbox" name="layer" value="' + l[0] + '"' + ((m.layers || []).indexOf(l[0]) >= 0 ? ' checked' : '') + '>' + l[1] + '</label>'; }).join('') + '</div></div>';
+    h += '<div class="field">로고<div class="logo-box">' + (logo ? '<img src="' + esc(logo) + '" alt="">' : '<span class="muted">로고 없음 — 약칭으로 보입니다</span>') + '<input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/svg+xml">' + (logo ? '<button type="button" class="btn ghost sm" id="logoclear">로고 지우기</button>' : '') + '</div><span class="help">가로로 긴 PNG(배경 투명)를 권장합니다. 10MB 이하. 고른 즉시 올라가고, 저장을 눌러야 반영됩니다.</span><input type="hidden" name="logo_url" value="' + esc(logo) + '"></div>';
+    h += '<label class="field">한 줄 소개<small>목록 카드에 보임(120자)</small><input class="in" name="summary" maxlength="120" value="' + esc(m.summary || '') + '"></label>';
+    h += '<div class="two"><label class="field">홈페이지<input class="in" name="website" type="url" placeholder="https://" value="' + esc(m.website || '') + '"></label><label class="field">주력 산업<input class="in" name="industries" value="' + esc(m.industries || '') + '"></label></div>';
+    h += '<div class="sec"><h3>상세 페이지 내용 <span class="help">(비워 두면 그 칸은 상세 페이지에서 숨겨집니다)</span></h3>';
+    h += '<label class="field">헤드라인<input class="in" name="headline" maxlength="120" value="' + esc(m.headline || '') + '"></label>';
+    h += '<label class="field">풀스택에서의 역할<textarea class="in" name="role" rows="2" maxlength="500">' + esc(m.role || '') + '</textarea></label>';
+    h += '<label class="field">소개<textarea class="in" name="description" rows="3" maxlength="4000">' + esc(m.description || '') + '</textarea></label>';
+    h += '<div class="two"><label class="field">핵심 역량<small>한 줄에 하나</small><textarea class="in" name="capabilities" rows="4">' + esc(lines(m.capabilities)) + '</textarea></label><label class="field">왜 중요한가<small>한 줄에 하나</small><textarea class="in" name="strengths" rows="4">' + esc(lines(m.strengths)) + '</textarea></label></div>';
+    h += '<div class="two"><label class="field">실적<small>한 줄에 하나</small><textarea class="in" name="achievements" rows="4">' + esc(lines(m.achievements)) + '</textarea></label><label class="field">참여 K-AI 패키지<small>한 줄에 하나</small><textarea class="in" name="packages" rows="4">' + esc(lines(m.packages)) + '</textarea></label></div>';
+    h += '<label class="field">가치사슬<small>한 줄에 ‘단계 | 설명’ (예: 수집 | 멀티모달 데이터 수집)</small><textarea class="in" name="value_chain" rows="4">' + esc(pairs(vc, 'step', 'text')) + '</textarea></label>';
+    h += '<label class="field">협회에서의 역할<input class="in" name="assoc_role" maxlength="300" value="' + esc(m.assoc_role || '') + '"></label></div>';
+    h += '<div class="sec"><h3>상태와 공개</h3><div class="two"><label class="field">상태<select class="in" name="status">' + opts(Object.keys(MST).map(function (k) { return [k, MST[k][0]]; }), m.status) + '</select></label>' +
+      '<label class="field">사이트 공개<select class="in" name="is_public">' + opts([['1', '공개 — 사이트에 보임'], ['0', '비공개']], m.is_public ? '1' : '0') + '</select></label>' +
+      '<label class="field">표시 순서<small>작을수록 앞</small><input class="in" type="number" name="sort_order" value="' + esc(m.sort_order) + '"></label><label class="field">가입일<input class="in" type="date" name="joined_on" value="' + esc(m.joined_on || '') + '"></label></div>' +
+      '<div class="help">사이트에는 상태가 ‘활동’이고 ‘공개’인 회원사만 보입니다. 개인 회원은 공개 여부를 신중히 정하세요.</div></div>';
+    h += '<div class="actions"><button class="btn or" type="submit">저장</button>' + (m.id ? '<button type="button" class="btn bad" id="delmember" style="margin-left:auto">회원사 삭제</button>' : '') + '</div></form>';
+    return h;
+  }
+  function saveMember(form) {
+    var f = new FormData(form), m = S.sel.members === 'new' ? null : byId(S.members, S.sel.members);
+    var row = { name: str(f, 'name'), name_en: str(f, 'name_en'), short_name: str(f, 'short_name'), member_type: f.get('member_type'), relation: f.get('relation'),
+      grade: f.get('relation') === 'member' ? str(f, 'grade') : null, layers: f.getAll('layer'), logo_url: str(f, 'logo_url'), summary: str(f, 'summary'), website: str(f, 'website'),
+      industries: str(f, 'industries'), headline: str(f, 'headline'), role: str(f, 'role'), description: str(f, 'description'),
+      capabilities: toLines(f.get('capabilities')), strengths: toLines(f.get('strengths')), achievements: toLines(f.get('achievements')), packages: toLines(f.get('packages')),
+      value_chain: toPairs(f.get('value_chain'), 'step', 'text'), assoc_role: str(f, 'assoc_role'), status: f.get('status'), is_public: f.get('is_public') === '1',
+      sort_order: num(f, 'sort_order') || 500, joined_on: str(f, 'joined_on') };
+    return (m ? sb.from('members').update(row).eq('id', m.id) : sb.from('members').insert(row)).select().single()
+      .then(function (x) { var r = put(S.members, q(x)); S.sel.members = r.id; S.draft = {}; toast('저장했습니다' + (r.status === 'active' && r.is_public ? ' — 사이트에 보입니다' : ' — 사이트에는 안 보입니다')); render(); });
+  }
+
+  /* ================= 4. 실증 과제 ================= */
+  function projectsTab() {
+    var t = !S.projects.length ? '<div class="empty">아직 과제가 없습니다.</div>' : '<table><thead><tr><th>과제</th><th>산업</th><th>단계</th><th>사이트</th><th>순서</th></tr></thead><tbody>' + S.projects.map(function (p) {
+      return '<tr class="row ' + (S.sel.projects === p.id ? 'sel' : '') + '" data-pick="projects" data-id="' + p.id + '"><td><b>' + esc(p.title) + '</b><div class="muted">' + (p.kind === 'track' ? '트랙 · ' : '') + esc(p.org_display || '[기관명 비공개]') + '</div></td><td>' + esc(p.industry) + '</td><td>' + STAGE[p.stage] + '</td><td>' + (p.published ? '<span class="st c">공개</span>' : '<span class="st d">숨김</span>') + '</td><td class="muted">' + p.sort_order + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var p = S.sel.projects === 'new' ? (S.draft.project || { kind: 'project', title: '', industry: '기타', stage: 1, published: false, layers_open: [], team: {}, updates: [], goals: [], related: [], sort_order: 100 }) : byId(S.projects, S.sel.projects);
+    return '<div class="bar"><span style="flex:1"></span><button class="btn or" id="newproj">과제 직접 만들기</button></div>' + layout(t, p && projectEditor(p), '왼쪽에서 과제를 고르면 단계·팀·진행 기록을 고칠 수 있습니다.');
+  }
+  function projectEditor(p) {
+    var team = p.team || {}, open = p.layers_open || [], ups = Array.isArray(p.updates) ? p.updates : [];
+    var h = '<form id="projf"><h2 style="margin:0;font-size:20px">' + (p.id ? '과제 편집' : '새 과제') + '</h2>' + (p.id && p.published ? '<div class="actions" style="margin-top:8px">' + siteLink('lab-project.html?p=' + (p.slug || p.id)) + '</div>' : '');
+    h += '<label class="field">과제명<input class="in" name="title" maxlength="120" required value="' + esc(p.title || '') + '"></label>';
+    h += '<div class="two"><label class="field">종류<select class="in" name="kind">' + opts([['project', '과제'], ['track', '트랙']], p.kind) + '</select></label><label class="field">주소용 이름<small>영문 소문자·숫자·- (예: track-04). 비우면 자동 id</small><input class="in" name="slug" pattern="[a-z0-9-]{2,60}" value="' + esc(p.slug || '') + '"></label></div>';
+    h += '<label class="field">부제<input class="in" name="subtitle" maxlength="200" value="' + esc(p.subtitle || '') + '"></label>';
+    h += '<div class="two"><label class="field">사이트에 보일 기관명<small>비우면 ‘기관명 비공개’</small><input class="in" name="org_display" maxlength="80" value="' + esc(p.org_display || '') + '"></label><label class="field">산업<select class="in" name="industry">' + opts(INDUSTRY.indexOf(p.industry) >= 0 ? INDUSTRY : INDUSTRY.concat([p.industry]), p.industry || '기타') + '</select></label></div>';
+    h += '<div class="two"><label class="field">진행 단계<select class="in" name="stage">' + opts([1, 2, 3, 4, 5, 6].map(function (n) { return [n, STAGE[n]]; }), p.stage || 1) + '</select></label><label class="field">사이트 공개<select class="in" name="published">' + opts([['1', '공개 — 보드에 보임'], ['0', '숨김']], p.published ? '1' : '0') + '</select></label><label class="field">표시 순서<input class="in" type="number" name="sort_order" value="' + esc(p.sort_order == null ? 100 : p.sort_order) + '"></label></div>';
+    h += '<div class="field">계층<small>모집 중이면 체크, 참여가 확정되면 회원사 이름을 적으세요</small><div style="display:flex;flex-direction:column;gap:6px;font-weight:400">' + LAYERS.map(function (l) {
+      return '<div style="display:flex;gap:8px;align-items:center"><label style="flex:0 0 190px;display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" name="open_' + l[0] + '"' + (open.indexOf(l[0]) >= 0 ? ' checked' : '') + '>' + l[1] + ' 모집</label><input class="in" name="team_' + l[0] + '" placeholder="참여 확정 회원사" value="' + esc(team[l[0]] || '') + '"></div>';
+    }).join('') + '</div></div>';
+    h += '<label class="field">문제 정의<textarea class="in" name="summary" rows="4" maxlength="2000">' + esc(p.summary || '') + '</textarea></label>';
+    h += '<label class="field">목표 카드<small>한 줄에 ‘제목 | 설명’</small><textarea class="in" name="goals" rows="3">' + esc(pairs(p.goals, 'title', 'text')) + '</textarea></label>';
+    h += '<label class="field">기대 성과<textarea class="in" name="outcome" rows="3" maxlength="2000">' + esc(p.outcome || '') + '</textarea></label>';
+    h += '<label class="field">관련 기업(참여 확정 아님)<small>한 줄에 ‘이름 | 설명’</small><textarea class="in" name="related" rows="3">' + esc(pairs(p.related, 'name', 'text')) + '</textarea></label>';
+    h += '<label class="field">공개 성과<small>⑤ 성과 공개 단계에서 작성</small><textarea class="in" name="result" rows="3" maxlength="4000">' + esc(p.result || '') + '</textarea></label>';
+    h += '<div class="field">진행 기록<div class="log">' + (ups.length ? ups.map(function (u, i) { return '<div><b class="muted" style="flex:0 0 86px">' + esc(u.date) + '</b><span>' + esc(u.text) + '</span><button type="button" class="btn ghost sm" data-delup="' + i + '">삭제</button></div>'; }).join('') : '<span class="muted">아직 기록이 없습니다.</span>') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:6px;font-weight:400"><input class="in" type="date" name="up_date" value="' + today() + '" style="flex:0 0 160px"><input class="in" name="up_text" placeholder="예: 킥오프 회의 — 데이터 범위 합의"></div><span class="help">저장할 때 위 칸의 기록이 추가됩니다.</span></div>';
+    h += '<div class="actions"><button class="btn or" type="submit">저장</button>' + (p.id && p.stage >= 5 ? '<button type="button" class="btn ok" id="tocase">성과 사례로 등록</button>' : '') + (p.id ? '<button type="button" class="btn bad" id="delproj" style="margin-left:auto">과제 삭제</button>' : '') + '</div></form>';
+    return h;
+  }
+  function saveProject(form) {
+    var f = new FormData(form), p = S.sel.projects === 'new' ? (S.draft.project || {}) : byId(S.projects, S.sel.projects);
+    var open = [], team = {};
+    LAYERS.forEach(function (l) { var t = str(f, 'team_' + l[0]); if (t) team[l[0]] = t; else if (f.get('open_' + l[0])) open.push(l[0]); });
+    var ups = (Array.isArray(p.updates) ? p.updates : []).slice(), ut = str(f, 'up_text');
+    if (ut) ups.push({ date: f.get('up_date') || today(), text: ut });
+    var row = { title: str(f, 'title'), kind: f.get('kind'), slug: str(f, 'slug'), subtitle: str(f, 'subtitle'), org_display: str(f, 'org_display'), industry: f.get('industry'),
+      stage: Number(f.get('stage')), published: f.get('published') === '1', sort_order: num(f, 'sort_order') || 100, layers_open: open, team: team,
+      summary: str(f, 'summary'), outcome: str(f, 'outcome'), result: str(f, 'result'), goals: toPairs(f.get('goals'), 'title', 'text'), related: toPairs(f.get('related'), 'name', 'text'), updates: ups };
+    if (!p.id && p.source_submission) row.source_submission = p.source_submission;
+    return (p.id ? sb.from('lab_projects').update(row).eq('id', p.id) : sb.from('lab_projects').insert(row)).select().single().then(function (x) {
+      var r = put(S.projects, q(x)); S.sel.projects = r.id; S.draft = {};
+      var src = row.source_submission && byId(S.subs, row.source_submission);
+      if (src && src.status !== 'approved') return setSubStatus(src, 'approved');
+    }).then(function () { toast('저장했습니다'); render(); });
+  }
+
+  /* ================= 5. 성과 사례 ================= */
+  function casesTab() {
+    var t = !S.cases.length ? '<div class="empty">아직 사례가 없습니다.</div>' : '<table><thead><tr><th>사례</th><th>분야</th><th>출처</th><th>메인</th><th>사이트</th><th>순서</th></tr></thead><tbody>' + S.cases.map(function (c) {
+      return '<tr class="row ' + (S.sel.cases === c.id ? 'sel' : '') + '" data-pick="cases" data-id="' + c.id + '"><td><b>' + esc(c.title) + '</b><div class="muted">' + esc(c.company || '') + '</div></td><td>' + esc(c.area || '') + '</td><td>' + (c.source === 'lab' ? '리빙랩 성과' : '회원사 실적') + '</td><td>' + (c.is_featured ? '★' : '') + '</td><td>' + (c.is_public ? '<span class="st c">공개</span>' : '<span class="st d">숨김</span>') + '</td><td class="muted">' + c.sort_order + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var c = S.sel.cases === 'new' ? (S.draft.caseRow || { source: 'member', is_public: true, is_featured: false, sort_order: 100 }) : byId(S.cases, S.sel.cases);
+    return '<div class="bar"><span class="help">메인 사례 칸에는 ‘메인 노출’이 켜진 사례가 순서대로 최대 9개 보입니다. 회원사 검증 사례의 큰 카드는 ‘강조 수치’가 있는 첫 사례입니다.</span><span style="flex:1"></span><button class="btn or" id="newcase">사례 추가</button></div>' + layout(t, c && caseEditor(c), '왼쪽에서 사례를 고르세요.');
+  }
+  function caseEditor(c) {
+    var img = S.draft.caseImg !== undefined ? S.draft.caseImg : (c.image_url || '');
+    var h = '<form id="casef"><h2 style="margin:0;font-size:20px">' + (c.id ? '사례 편집' : '새 사례') + '</h2>';
+    h += '<label class="field">제목<input class="in" name="title" maxlength="120" required value="' + esc(c.title || '') + '"></label>';
+    h += '<label class="field">설명<textarea class="in" name="detail" rows="2" maxlength="400">' + esc(c.detail || '') + '</textarea></label>';
+    h += '<div class="two"><label class="field">출처<select class="in" name="source">' + opts([['member', '회원사 실적'], ['lab', '리빙랩 성과']], c.source) + '</select></label><label class="field">분야<input class="in" name="area" maxlength="30" value="' + esc(c.area || '') + '"></label><label class="field">강조 수치<small>예: 30일 → 3~7일</small><input class="in" name="metric" maxlength="60" value="' + esc(c.metric || '') + '"></label></div>';
+    h += '<div class="two"><label class="field">회원사<select class="in" name="member_id"><option value="">선택 안 함</option>' + opts(S.members.map(function (m) { return [m.id, m.name]; }), c.member_id) + '</select></label><label class="field">표시할 회사명<small>비우면 고른 회원사 이름</small><input class="in" name="company" maxlength="80" value="' + esc(c.company || '') + '"></label><label class="field">연결된 과제<select class="in" name="project_id"><option value="">없음</option>' + opts(S.projects.map(function (p) { return [p.id, p.title]; }), c.project_id) + '</select></label></div>';
+    h += '<div class="field">이미지 (선택)<div class="logo-box">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<span class="muted">없음</span>') + '<input type="file" id="casefile" accept="image/png,image/jpeg,image/webp">' + (img ? '<button type="button" class="btn ghost sm" id="caseimgclear">지우기</button>' : '') + '</div><input type="hidden" name="image_url" value="' + esc(img) + '"></div>';
+    h += '<div class="two"><label class="field">메인 노출<select class="in" name="is_featured">' + opts([['1', '예'], ['0', '아니요']], c.is_featured ? '1' : '0') + '</select></label><label class="field">사이트 공개<select class="in" name="is_public">' + opts([['1', '공개'], ['0', '숨김']], c.is_public ? '1' : '0') + '</select></label><label class="field">표시 순서<input class="in" type="number" name="sort_order" value="' + esc(c.sort_order == null ? 100 : c.sort_order) + '"></label></div>';
+    h += '<div class="actions"><button class="btn or" type="submit">저장</button>' + (c.id ? '<button type="button" class="btn bad" id="delcase" style="margin-left:auto">사례 삭제</button>' : '') + '</div></form>';
+    return h;
+  }
+  function saveCase(form) {
+    var f = new FormData(form), c = S.sel.cases === 'new' ? null : byId(S.cases, S.sel.cases);
+    var mid = str(f, 'member_id'), mem = mid && byId(S.members, mid);
+    var row = { title: str(f, 'title'), detail: str(f, 'detail'), source: f.get('source'), area: str(f, 'area'), metric: str(f, 'metric'), member_id: mid, company: str(f, 'company') || (mem ? mem.name : null),
+      project_id: str(f, 'project_id'), image_url: str(f, 'image_url'), is_featured: f.get('is_featured') === '1', is_public: f.get('is_public') === '1', sort_order: num(f, 'sort_order') || 100 };
+    return (c ? sb.from('cases').update(row).eq('id', c.id) : sb.from('cases').insert(row)).select().single()
+      .then(function (x) { var r = put(S.cases, q(x)); S.sel.cases = r.id; S.draft = {}; toast('저장했습니다'); render(); });
+  }
+
+  /* ================= 6. 소식·일정 ================= */
+  function postsTab() {
+    var t = !S.posts.length ? '<div class="empty">아직 소식이 없습니다.</div>' : '<table><thead><tr><th>분류</th><th>제목</th><th>날짜</th><th>고정</th><th>사이트</th></tr></thead><tbody>' + S.posts.map(function (p) {
+      return '<tr class="row ' + (S.sel.posts === p.id ? 'sel' : '') + '" data-pick="posts" data-id="' + p.id + '"><td><span class="k">' + esc(p.category) + '</span></td><td><b>' + esc(p.title) + '</b><div class="muted">' + esc(p.summary || '') + '</div></td><td class="muted">' + esc(p.date_label || (p.event_start ? p.event_start : fmt(p.published_at).slice(0, 10))) + '</td><td>' + (p.pinned ? '📌' : '') + '</td><td>' + (p.is_public ? '<span class="st c">공개</span>' : '<span class="st d">숨김</span>') + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var p = S.sel.posts === 'new' ? { category: '소식', is_public: true, pinned: false, published_at: new Date().toISOString() } : byId(S.posts, S.sel.posts);
+    return '<div class="bar"><span class="help">행사 시작일을 넣으면 소식 페이지 달력에 표시됩니다.</span><span style="flex:1"></span><button class="btn or" id="newpost">글쓰기</button></div>' + layout(t, p && postEditor(p), '왼쪽에서 글을 고르거나 ‘글쓰기’를 누르세요.');
+  }
+  function postEditor(p) {
+    var cover = S.draft.cover !== undefined ? S.draft.cover : (p.cover_url || '');
+    var att = S.draft.att !== undefined ? S.draft.att : (p.attachment_url || '');
+    var attName = S.draft.attName !== undefined ? S.draft.attName : (p.attachment_name || '');
+    var h = '<form id="postf"><h2 style="margin:0;font-size:20px">' + (p.id ? '글 편집' : '새 글') + '</h2>' + (p.id && p.is_public ? '<div class="actions" style="margin-top:8px">' + siteLink('news-post.html?id=' + p.id) + '</div>' : '');
+    h += '<div class="two"><label class="field">분류<select class="in" name="category">' + opts(POST_CAT, p.category) + '</select></label><label class="field">게시일<input class="in" type="datetime-local" name="published_at" value="' + esc(localDT(p.published_at)) + '"></label><label class="field">날짜 대신 보일 문구<small>예: 예정</small><input class="in" name="date_label" maxlength="20" value="' + esc(p.date_label || '') + '"></label></div>';
+    h += '<label class="field">제목<input class="in" name="title" maxlength="160" required value="' + esc(p.title || '') + '"></label>';
+    h += '<label class="field">요약<small>목록에 보임(300자)</small><input class="in" name="summary" maxlength="300" value="' + esc(p.summary || '') + '"></label>';
+    h += '<label class="field">본문<small>줄바꿈이 그대로 보입니다</small><textarea class="in" name="body" rows="10" maxlength="20000">' + esc(p.body || '') + '</textarea></label>';
+    h += '<div class="two"><label class="field">행사 시작일<input class="in" type="date" name="event_start" value="' + esc(p.event_start || '') + '"></label><label class="field">행사 종료일<input class="in" type="date" name="event_end" value="' + esc(p.event_end || '') + '"></label><label class="field">장소<input class="in" name="location" maxlength="120" value="' + esc(p.location || '') + '"></label></div>';
+    h += '<div class="field">대표 이미지<div class="logo-box">' + (cover ? '<img src="' + esc(cover) + '" alt="">' : '<span class="muted">없음</span>') + '<input type="file" id="coverfile" accept="image/png,image/jpeg,image/webp">' + (cover ? '<button type="button" class="btn ghost sm" id="coverclear">지우기</button>' : '') + '</div><input type="hidden" name="cover_url" value="' + esc(cover) + '"></div>';
+    h += '<div class="field">첨부 파일 (PDF·이미지, 10MB 이하)<div class="logo-box">' + (att ? '<a href="' + esc(att) + '" target="_blank">' + esc(attName || '첨부 파일') + '</a>' : '<span class="muted">없음</span>') + '<input type="file" id="attfile" accept="application/pdf,image/png,image/jpeg,image/webp">' + (att ? '<button type="button" class="btn ghost sm" id="attclear">지우기</button>' : '') + '</div><input type="hidden" name="attachment_url" value="' + esc(att) + '"><label class="field" style="margin-top:6px">첨부 파일 이름<input class="in" name="attachment_name" value="' + esc(attName) + '"></label></div>';
+    h += '<label class="field">관련 링크<input class="in" name="link_url" type="url" placeholder="https://" value="' + esc(p.link_url || '') + '"></label>';
+    h += '<div class="two"><label class="field">상단 고정<select class="in" name="pinned">' + opts([['0', '아니요'], ['1', '예']], p.pinned ? '1' : '0') + '</select></label><label class="field">사이트 공개<select class="in" name="is_public">' + opts([['1', '공개'], ['0', '숨김(임시 저장)']], p.is_public ? '1' : '0') + '</select></label></div>';
+    h += '<div class="actions"><button class="btn or" type="submit">저장</button>' + (p.id ? '<button type="button" class="btn bad" id="delpost" style="margin-left:auto">글 삭제</button>' : '') + '</div></form>';
+    return h;
+  }
+  function savePost(form) {
+    var f = new FormData(form), p = S.sel.posts === 'new' ? null : byId(S.posts, S.sel.posts);
+    var pa = str(f, 'published_at');
+    var row = { category: f.get('category'), title: str(f, 'title'), summary: str(f, 'summary'), body: str(f, 'body'), date_label: str(f, 'date_label'),
+      event_start: str(f, 'event_start'), event_end: str(f, 'event_end'), location: str(f, 'location'), cover_url: str(f, 'cover_url'), attachment_url: str(f, 'attachment_url'),
+      attachment_name: str(f, 'attachment_name'), link_url: str(f, 'link_url'), pinned: f.get('pinned') === '1', is_public: f.get('is_public') === '1',
+      published_at: pa ? new Date(pa).toISOString() : new Date().toISOString() };
+    if (row.event_end && !row.event_start) row.event_start = row.event_end;
+    return (p ? sb.from('posts').update(row).eq('id', p.id) : sb.from('posts').insert(row)).select().single()
+      .then(function (x) { var r = put(S.posts, q(x)); S.sel.posts = r.id; S.draft = {}; toast('저장했습니다'); render(); });
+  }
+
+  /* ---------- CSV ---------- */
+  function csv() {
+    var list = subsFiltered(), keys = {};
+    list.forEach(function (r) { Object.keys(r.data || {}).forEach(function (k) { keys[k] = 1; }); });
+    var dk = Object.keys(keys);
+    var rows = [['접수일', '종류', '상태', '제목', '기관·회사', '담당자', '이메일', '연락처'].concat(dk.map(function (k) { return FIELD[k] || k; })).concat(['사무국 메모'])].concat(list.map(function (r) {
+      return [fmt(r.created_at), KIND[r.kind], SUB_ST[r.status][0], r.title, r.org, r.name, r.email, r.phone].concat(dk.map(function (k) { return val((r.data || {})[k]); })).concat([r.admin_note]);
+    }));
+    var text = '\ufeff' + rows.map(function (row) { return row.map(function (c) { c = c == null ? '' : String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'gaifa-접수-' + today() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ---------- 이벤트 연결 ---------- */
+  function on(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; }
+  function guard(btn, p) { if (btn) btn.disabled = true; return p.catch(function (e) { if (btn) btn.disabled = false; fail(e); }); }
+  function fileTo(id, folder, key, nameKey) {
+    var el = document.getElementById(id); if (!el) return;
+    el.onchange = function () {
+      var file = el.files && el.files[0]; if (!file) return;
+      if (file.size > 10485760) { toast('10MB 이하 파일만 올릴 수 있습니다'); return; }
+      toast('올리는 중…');
+      upload(file, folder).then(function (url) {
+        keepForm(nameKey === 'attName' ? 'attachment_name' : null); S.draft[key] = url; if (nameKey) S.draft[nameKey] = file.name; render(); toast('올렸습니다. 저장을 눌러야 반영됩니다');
+      }).catch(fail);
+    };
+  }
+  /* 파일을 올린 뒤 다시 그릴 때 입력 중이던 값이 사라지지 않게, 현재 폼 값을 잠시 보관합니다 */
+  var kept = null;
+  function keepForm(skip) { var f = app.querySelector('form'); kept = f ? { id: f.id, data: Array.from(new FormData(f).entries()).filter(function (kv) { return kv[0] !== skip && typeof kv[1] === 'string'; }) } : null; }
+  function restoreForm() {
+    if (!kept) return; var f = document.getElementById(kept.id); if (!f) { kept = null; return; }
+    var seen = {};
+    kept.data.forEach(function (kv) {
+      var els = f.querySelectorAll('[name="' + kv[0] + '"]'); if (!els.length) return;
+      if (els[0].type === 'checkbox') { if (!seen[kv[0]]) { els.forEach(function (e) { e.checked = false; }); seen[kv[0]] = 1; } els.forEach(function (e) { if (e.value === kv[1] || (e.value === 'on' && kv[1] === 'on')) e.checked = true; }); }
+      else if (els[0].type !== 'hidden' && els[0].type !== 'file') els[0].value = kv[1];
+    });
+    kept = null;
+  }
+
+  function bind() {
+    bindTop();
+    restoreForm();
+    var pf = document.getElementById('pwf');
+    if (pf) {
+      pf.onsubmit = function (e) {
+        e.preventDefault(); var f = new FormData(pf);
+        if (f.get('pw') !== f.get('pw2')) { toast('두 비밀번호가 다릅니다'); return; }
+        sb.auth.updateUser({ password: f.get('pw') }).then(function (r) { if (r.error) return fail(r.error); S.pw = false; toast('비밀번호를 바꿨습니다'); render(); });
+      };
+      on('pwcancel', function () { S.pw = false; render(); });
+    }
+    app.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { S.tab = b.dataset.tab; S.draft = {}; render(); }; });
+    on('reload', loadAll);
+    app.querySelectorAll('[data-kind]').forEach(function (b) { b.onclick = function () { S.kind = b.dataset.kind; render(); }; });
+    app.querySelectorAll('[data-subst]').forEach(function (b) { b.onclick = function () { S.subSt = b.dataset.subst; render(); }; });
+    app.querySelectorAll('[data-msst]').forEach(function (b) { b.onclick = function () { S.msSt = b.dataset.msst; render(); }; });
+    app.querySelectorAll('[data-relf]').forEach(function (b) { b.onclick = function () { S.relF = b.dataset.relf; render(); }; });
+    app.querySelectorAll('[data-pubf]').forEach(function (b) { b.onclick = function () { S.pubF = b.dataset.pubf; render(); }; });
+    app.querySelectorAll('tr[data-pick]').forEach(function (tr) { tr.onclick = function () { S.sel[tr.dataset.pick] = tr.dataset.id; S.draft = {}; render(); }; });
+    app.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { S.tab = b.dataset.go; S.sel[b.dataset.go] = b.dataset.goid; S.draft = {}; if (b.dataset.go === 'join') S.msSt = 'all'; if (b.dataset.go === 'members') { S.relF = 'all'; S.pubF = 'all'; } render(); }; });
+    on('csv', csv);
+
+    /* 접수함 */
+    var r = S.tab === 'inbox' && byId(S.subs, S.sel.inbox);
+    app.querySelectorAll('[data-set]').forEach(function (b) { b.onclick = function () { guard(b, setSubStatus(r, b.dataset.set).then(function () { toast('‘' + SUB_ST[b.dataset.set][0] + '’(으)로 바꿨습니다'); render(); })); }; });
+    on('savenote', function () { guard(null, sb.from('submissions').update({ admin_note: document.getElementById('note').value }).eq('id', r.id).select().single().then(function (x) { put(S.subs, q(x)); toast('메모를 저장했습니다'); })); });
+    on('delsub', function () { if (!window.confirm('이 접수를 삭제할까요? 되돌릴 수 없습니다.')) return; guard(null, sb.from('submissions').delete().eq('id', r.id).then(function (x) { if (x.error) throw x.error; S.subs = S.subs.filter(function (y) { return y.id !== r.id; }); S.sel.inbox = null; toast('삭제했습니다'); render(); })); });
+    on('startjoin', function (e) { guard(e.target, startJoin(r).then(function (ship) { S.tab = 'join'; S.msSt = 'all'; S.sel.join = ship.id; toast('가입 절차를 시작했습니다'); render(); })); });
+    on('topub', function () {
+      var d = r.data || {};
+      S.draft = { project: { kind: 'project', title: r.title || '', org_display: d.scope === 'anon' ? '' : (r.org || ''), industry: INDUSTRY.indexOf(d.industry) >= 0 ? d.industry : '기타', stage: 1, published: true,
+        layers_open: Array.isArray(d.layers) ? d.layers : [], team: {}, summary: d.problem || '', outcome: d.outcome || '', goals: [], related: [], updates: [], sort_order: 100, source_submission: r.id } };
+      S.tab = 'projects'; S.sel.projects = 'new'; render();
+    });
+    on('toteam', function (e) {
+      var slot = r.data.slot, p = byId(S.projects, r.project_id);
+      if (!p) { toast('과제를 찾지 못했습니다'); return; }
+      var team = Object.assign({}, p.team || {}); team[slot] = r.org || r.name || '참여사';
+      guard(e.target, sb.from('lab_projects').update({ team: team, layers_open: (p.layers_open || []).filter(function (x) { return x !== slot; }) }).eq('id', p.id).select().single()
+        .then(function (x) { put(S.projects, q(x)); return setSubStatus(r, 'approved'); }).then(function () { toast(slot + ' 참여 확정으로 표시했습니다'); render(); }));
+    });
+
+    /* 가입 절차 */
+    on('newship', function () { S.sel.join = 'new'; S.draft = {}; render(); });
+    var sf = document.getElementById('shipf');
+    if (sf) {
+      sf.onsubmit = function (e) { e.preventDefault(); guard(sf.querySelector('[type=submit]'), saveShip(sf)); };
+      on('nextstage', function (e) {
+        var s = byId(S.ships, S.sel.join), i = MS.findIndex(function (x) { return x[0] === s.stage; });
+        guard(e.target, saveShip(sf, MS[i + 1][0]).then(function () { if (MS[i + 1][0] === 'registered') toast('회원 등록 완료. 회원사 편집에서 로고·소개를 넣고 공개하세요'); }));
+      });
+    }
+
+    /* 회원사 */
+    on('newmember', function () { S.sel.members = 'new'; S.draft = {}; render(); });
+    var mf = document.getElementById('memf');
+    if (mf) {
+      mf.onsubmit = function (e) { e.preventDefault(); guard(mf.querySelector('[type=submit]'), saveMember(mf)); };
+      fileTo('logofile', 'logos', 'logo');
+      on('logoclear', function () { keepForm(); S.draft.logo = ''; render(); });
+      on('delmember', function () {
+        var m = byId(S.members, S.sel.members);
+        if (!window.confirm('‘' + m.name + '’ 회원사를 삭제할까요? 가입 절차 기록도 함께 지워집니다. 탈퇴·제명은 삭제 대신 상태를 바꾸는 것을 권합니다.')) return;
+        guard(null, sb.from('members').delete().eq('id', m.id).then(function (x) { if (x.error) throw x.error; S.members = S.members.filter(function (y) { return y.id !== m.id; }); S.ships = S.ships.filter(function (y) { return y.member_id !== m.id; }); S.sel.members = null; toast('삭제했습니다'); render(); }));
+
+      });
+    }
+
+    /* 실증 과제 */
+    on('newproj', function () { S.sel.projects = 'new'; S.draft = {}; render(); });
+    var jf = document.getElementById('projf');
+    if (jf) {
+      jf.onsubmit = function (e) { e.preventDefault(); guard(jf.querySelector('[type=submit]'), saveProject(jf)); };
+      jf.querySelectorAll('[data-delup]').forEach(function (b) { b.onclick = function () {
+        var p = byId(S.projects, S.sel.projects); if (!p || !window.confirm('이 진행 기록을 지울까요?')) return;
+        var ups = (p.updates || []).slice(); ups.splice(Number(b.dataset.delup), 1);
+        keepForm();
+        guard(b, sb.from('lab_projects').update({ updates: ups }).eq('id', p.id).select().single().then(function (x) { put(S.projects, q(x)); toast('진행 기록을 지웠습니다'); render(); }));
+      }; });
+      on('tocase', function () {
+        var p = byId(S.projects, S.sel.projects), team = p.team || {};
+        S.draft = { caseRow: { source: 'lab', project_id: p.id, title: p.title, detail: (p.result || '').slice(0, 400), area: p.industry, company: Object.keys(team).map(function (k) { return team[k]; }).join(' · ').slice(0, 80), is_public: true, is_featured: false, sort_order: 100 } };
+        S.tab = 'cases'; S.sel.cases = 'new'; render();
+      });
+      on('delproj', function () {
+        var p = byId(S.projects, S.sel.projects);
+        if (!window.confirm('이 과제를 삭제할까요? 사이트에서도 사라집니다.')) return;
+        guard(null, sb.from('lab_projects').delete().eq('id', p.id).then(function (x) { if (x.error) throw x.error; S.projects = S.projects.filter(function (y) { return y.id !== p.id; }); S.sel.projects = null; toast('삭제했습니다'); render(); }));
+      });
+    }
+
+    /* 성과 사례 */
+    on('newcase', function () { S.sel.cases = 'new'; S.draft = {}; render(); });
+    var cf = document.getElementById('casef');
+    if (cf) {
+      cf.onsubmit = function (e) { e.preventDefault(); guard(cf.querySelector('[type=submit]'), saveCase(cf)); };
+      fileTo('casefile', 'cases', 'caseImg');
+      on('caseimgclear', function () { keepForm(); S.draft.caseImg = ''; render(); });
+      on('delcase', function () {
+        var c = byId(S.cases, S.sel.cases);
+        if (!window.confirm('이 사례를 삭제할까요?')) return;
+        guard(null, sb.from('cases').delete().eq('id', c.id).then(function (x) { if (x.error) throw x.error; S.cases = S.cases.filter(function (y) { return y.id !== c.id; }); S.sel.cases = null; toast('삭제했습니다'); render(); }));
+      });
+    }
+
+    /* 소식 */
+    on('newpost', function () { S.sel.posts = 'new'; S.draft = {}; render(); });
+    var of = document.getElementById('postf');
+    if (of) {
+      of.onsubmit = function (e) { e.preventDefault(); guard(of.querySelector('[type=submit]'), savePost(of)); };
+      fileTo('coverfile', 'posts', 'cover');
+      fileTo('attfile', 'posts', 'att', 'attName');
+      on('coverclear', function () { keepForm(); S.draft.cover = ''; render(); });
+      on('attclear', function () { keepForm(); S.draft.att = ''; S.draft.attName = ''; render(); });
+      on('delpost', function () {
+        var p = byId(S.posts, S.sel.posts);
+        if (!window.confirm('이 글을 삭제할까요?')) return;
+        guard(null, sb.from('posts').delete().eq('id', p.id).then(function (x) { if (x.error) throw x.error; S.posts = S.posts.filter(function (y) { return y.id !== p.id; }); S.sel.posts = null; toast('삭제했습니다'); render(); }));
+      });
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+  function renderNewPassword() {
+    app.innerHTML = '<div class="wrap"><form class="card login" id="npf"><h1>새 비밀번호</h1><label class="field">새 비밀번호 (8자 이상)<input class="in" name="pw" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn or" style="width:100%;margin-top:18px">저장</button></form></div>';
+    document.getElementById('npf').onsubmit = function (e) {
+      e.preventDefault();
+      sb.auth.updateUser({ password: new FormData(e.target).get('pw') }).then(function (r) { if (r.error) return fail(r.error); toast('비밀번호를 바꿨습니다'); start(r.data.user); });
+    };
+  }
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') renderNewPassword(); });
+  sb.auth.getSession().then(function (r) {
+    if (/type=recovery/.test(location.hash)) return;
+    var s = r.data && r.data.session;
+    if (s) start(s.user); else renderLogin();
+  });
+})();
+</script>
+</body>
+</html>

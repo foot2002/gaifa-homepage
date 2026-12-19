@@ -109,9 +109,9 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 <div class="wrap" style="position:relative">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#FF8A1F">FIRST TRACKS</div><h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">첫 세 트랙, 수요기관을 찾습니다</h2></div><span style="display:flex;align-items:center;gap:10px;font-weight:700;color:#FFC48A"><span class="pulse" style="width:9px;height:9px;border-radius:50%;background:#FF8A1F"></span>모집 중</span></div>
 <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
-<a href="/LabDetail.dc.html" class="lift" style="padding:26px;border-radius:22px;background:#0E1440;border:1px solid rgba(143,162,255,.2)"><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#8FA2FF">TRACK 01</div><div style="margin-top:8px;font-size:22px;font-weight:900">국산 AI 데이터센터</div><div style="margin-top:10px;font-size:14px;line-height:1.6;color:#B9C1EA">AI 반도체 + 데이터센터 + 클라우드·플랫폼 + 사이버보안</div><div style="margin-top:16px;display:flex;gap:6px;font-size:11px;font-weight:700;font-family:'Space Grotesk',sans-serif"><span style="padding:5px 9px;border-radius:6px;background:#8B5CF6">L1</span><span style="padding:5px 9px;border-radius:6px;background:#4F5BFF">L2</span><span style="padding:5px 9px;border-radius:6px;background:#19C6B0">L4</span></div></a>
-<a href="/LabDetail.dc.html" class="lift" style="padding:26px;border-radius:22px;background:#0E1440;border:1px solid #FF8A1F"><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#8FA2FF">TRACK 02</div><div style="margin-top:8px;font-size:22px;font-weight:900">제조 AI 풀스택</div><div style="margin-top:10px;font-size:14px;line-height:1.6;color:#B9C1EA">제조 데이터 + AI 모델 + AI 가속기 + 산업 자동화</div><div style="margin-top:16px;display:flex;gap:6px;font-size:11px;font-weight:700;font-family:'Space Grotesk',sans-serif"><span style="padding:5px 9px;border-radius:6px;background:#8B5CF6">L1</span><span style="padding:5px 9px;border-radius:6px;background:#3B9EFF">L3</span><span style="padding:5px 9px;border-radius:6px;background:#19C6B0">L4</span><span style="padding:5px 9px;border-radius:6px;background:#FF8A1F">L5</span></div></a>
-<a href="/LabDetail.dc.html" class="lift" style="padding:26px;border-radius:22px;background:#0E1440;border:1px solid rgba(143,162,255,.2)"><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#8FA2FF">TRACK 03</div><div style="margin-top:8px;font-size:22px;font-weight:900">피지컬 AI · 산업안전</div><div style="margin-top:10px;font-size:14px;line-height:1.6;color:#B9C1EA">로봇·AMR + AI 분석 + 산업안전·시설관리</div><div style="margin-top:16px;display:flex;gap:6px;font-size:11px;font-weight:700;font-family:'Space Grotesk',sans-serif"><span style="padding:5px 9px;border-radius:6px;background:#3B9EFF">L3</span><span style="padding:5px 9px;border-radius:6px;background:#19C6B0">L4</span><span style="padding:5px 9px;border-radius:6px;background:#FF8A1F">L5</span></div></a>
+<sc-for list="{{tracks}}" as="t" hint-placeholder-count="3">
+<a href="{{t.href}}" class="lift" style="padding:26px;border-radius:22px;background:#0E1440;border:1px solid {{t.bd}}"><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;color:#8FA2FF">{{t.no}}</div><div style="margin-top:8px;font-size:22px;font-weight:900">{{t.title}}</div><div style="margin-top:10px;font-size:14px;line-height:1.6;color:#B9C1EA">{{t.sub}}</div><div style="margin-top:16px;display:flex;gap:6px;font-size:11px;font-weight:700;font-family:'Space Grotesk',sans-serif"><sc-for list="{{t.layers}}" as="l" hint-placeholder-count="4"><span style="padding:5px 9px;border-radius:6px;background:{{l.bg}}">{{l.id}}</span></sc-for></div></a>
+</sc-for>
 </div>
 </div>
 </section>
@@ -120,12 +120,21 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 <section id="archive" style="padding:100px 0 60px">
 <div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div><div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#4F5BFF">RESULTS ARCHIVE</div><h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">성과 아카이브</h2></div><a href="/Members.dc.html" style="font-weight:700;color:#4F5BFF">회원사 기존 검증 사례 보기 →</a></div>
-<p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">리빙랩을 마친 과제의 성과가 이곳에 쌓입니다. 첫 성과가 나오면 아래와 같은 카드로 공개됩니다.</p>
+<sc-if value="{{archiveEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">리빙랩을 마친 과제의 성과가 이곳에 쌓입니다. 첫 성과가 나오면 아래와 같은 카드로 공개됩니다.</p></sc-if>
 <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<sc-if value="{{archiveEmpty}}" hint-placeholder-val="{{ true }}">
 <div style="padding:24px;border-radius:22px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span style="padding:4px 8px;border-radius:999px;background:#F1F3FA">산업</span><span style="color:#8A90AE">예시 레이아웃</span></div><div class="shim" style="margin-top:14px;height:22px;border-radius:6px;width:80%"></div><div class="shim" style="margin-top:8px;height:14px;border-radius:6px;width:50%"></div>
 <div style="margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div style="padding:12px;border-radius:12px;background:#F6F7FB"><div style="font-size:11px;color:#6B7393">KPI 목표</div><div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#C9CEEA">[목표값]</div></div><div style="padding:12px;border-radius:12px;background:#EAF7F5"><div style="font-size:11px;color:#0D7D70">달성</div><div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#19C6B0">[달성값]</div></div></div>
 <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px"><span style="display:flex;align-items:center;gap:6px;font-weight:700;color:#0D7D70"><span style="width:18px;height:18px;border-radius:50%;background:#19C6B0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px">✓</span>연동 실적 인증</span><span style="color:#4F5BFF;font-weight:700">국문 · EN 리포트</span></div></div>
 <div style="padding:24px;border-radius:22px;border:2px dashed #C9CEEA;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;color:#8A90AE;min-height:240px"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#C9CEEA">0</div><div style="font-weight:700">공개된 리빙랩 성과</div><div style="font-size:13px">첫 실증이 끝나면 여기에 쌓입니다</div></div>
+</sc-if>
+<sc-if value="{{hasLabCases}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{labCases}}" as="k" hint-placeholder-count="2">
+<div style="padding:24px;border-radius:22px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span style="padding:4px 8px;border-radius:999px;background:#F1F3FA">{{k.area}}</span><span style="color:#8A90AE">{{k.company}}</span></div><div style="margin-top:14px;font-size:20px;font-weight:900">{{k.title}}</div><div style="margin-top:8px;font-size:14px;line-height:1.6;color:#4A5275">{{k.detail}}</div>
+<sc-if value="{{k.hasMetric}}" hint-placeholder-val="{{ false }}"><div style="margin-top:18px;padding:12px;border-radius:12px;background:#EAF7F5"><div style="font-size:11px;color:#0D7D70">달성</div><div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#19C6B0">{{k.metric}}</div></div></sc-if>
+</div>
+</sc-for>
+</sc-if>
 <div style="padding:24px;border-radius:22px;background:#070B24;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;gap:16px"><div><div style="font-size:13px;font-weight:700;color:#FFC48A">성과는 이렇게 쓰입니다</div><ul style="margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.9;color:#C9D0F5"><li>연동 실적 인증의 근거</li><li>영문 레퍼런스로 글로벌 쇼룸 게재</li><li>K-AI 패키지 구성과 해외 PoC 제안</li></ul></div><a href="/Global.dc.html" style="font-weight:700;color:#FF8A1F">글로벌 쇼룸 →</a></div>
 </div>
 </div>
@@ -156,9 +165,49 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
 class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    this.state = {
+      projects: (API && API.snapshot('lab_projects')) || [],
+      cases: (API && API.snapshot('cases')) || []
+    };
+    this.loadLab();
+  }
+  loadLab() {
+    const API = window.GAIFA_API;
+    if (!API) return;
+    if (API.projects) API.projects().then((rows) => this.setState({ projects: rows || [] })).catch(() => {});
+    if (API.cases) API.cases().then((rows) => this.setState({ cases: rows || [] })).catch(() => {});
+  }
   renderVals() {
     const N = [['기술 통합·공동개발', 7, '#8B5CF6'], ['국내 실증·검증', 6, '#FF8A1F'], ['정부 지원·예산', 5, '#4F5BFF'], ['글로벌 진출', 4, '#3B9EFF'], ['수요처·사업화', 4, '#3B9EFF'], ['산업별 특화', 4, '#19C6B0'], ['보안·법률·제도', 2, '#19C6B0']];
+    const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
+    const trackNo = (slug) => {
+      const m = String(slug || '').match(/(\d+)/);
+      return 'TRACK ' + (m ? m[1].padStart(2, '0') : '');
+    };
+    const trackTitle = (title) => {
+      const t = String(title || '');
+      const i = t.indexOf(' · ');
+      return i >= 0 ? t.slice(i + 3) : t;
+    };
+    const tracks = (this.state.projects || []).filter((p) => p.kind === 'track').map((p) => ({
+      no: trackNo(p.slug),
+      title: trackTitle(p.title),
+      sub: p.subtitle || '',
+      href: '/LabProject.dc.html?p=' + encodeURIComponent(p.slug || p.id),
+      bd: p.slug === 'track-02' ? '#FF8A1F' : 'rgba(143,162,255,.2)',
+      layers: (p.layers_open || []).map((id) => ({ id, bg: COL[id] || '#8FA2FF' }))
+    }));
+    const labCases = (this.state.cases || []).filter((c) => c.source === 'lab').map((c) => ({
+      area: c.area || '', company: c.company || '', title: c.title || '', detail: c.detail || '', metric: c.metric || '', hasMetric: !!c.metric
+    }));
     return {
+      tracks,
+      labCases,
+      hasLabCases: labCases.length > 0,
+      archiveEmpty: labCases.length === 0,
       needs: N.map((n, i) => ({ label: n[0], v: n[1], w: Math.round(n[1] / 7 * 100), color: n[2], delay: i * 0.08 })),
       beds: [
         { title: 'AI 데이터센터', desc: '국산 NPU·서버를 실제 운영 환경에서 장기 검증하는 인프라', color: '#4F5BFF', icon: 'M4 5h16v5H4zM4 14h16v5H4zM8 7.5h.01M8 16.5h.01', state: '등록 모집 중' },
