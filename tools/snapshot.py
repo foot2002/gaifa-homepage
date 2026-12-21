@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""공개 회원사·실증 과제·성과 사례·소식을 받아 assets/snapshot.js에 저장합니다.
+"""공개 회원사·실증 과제·성과 사례·소식·조직 임원을 받아 assets/snapshot.js에 저장합니다.
 
 사용법:  python3 tools/snapshot.py
 실패하면 기존 snapshot.js를 그대로 두고 경고만 출력합니다.
@@ -26,6 +26,9 @@ QUERIES = {
     'posts': (
         'posts?select=id,category,title,summary,cover_url,event_start,event_end,'
         'location,date_label,pinned,published_at&order=pinned.desc,published_at.desc'
+    ),
+    'officers': (
+        'officers?select=id,role,name,org,prev,sort_order&order=sort_order.asc,name.asc'
     ),
 }
 
@@ -59,7 +62,7 @@ def write_snapshot(payload):
 
 
 def write_empty():
-    write_snapshot({'generated_at': '', 'members': [], 'lab_projects': [], 'cases': [], 'posts': []})
+    write_snapshot({'generated_at': '', 'members': [], 'lab_projects': [], 'cases': [], 'posts': [], 'officers': []})
 
 
 def main():
@@ -73,7 +76,7 @@ def main():
         write_snapshot(payload)
         print(
             '생성: assets/snapshot.js',
-            f"(회원사 {len(payload['members'])}곳, 과제 {len(payload['lab_projects'])}건, 사례 {len(payload['cases'])}건, 소식 {len(payload['posts'])}건)",
+            f"(회원사 {len(payload['members'])}곳, 과제 {len(payload['lab_projects'])}건, 사례 {len(payload['cases'])}건, 소식 {len(payload['posts'])}건, 임원 {len(payload['officers'])}명)",
         )
     except (OSError, RuntimeError, ValueError, urllib.error.URLError, json.JSONDecodeError) as err:
         print('경고: 스냅숏을 갱신하지 못했습니다:', err, file=sys.stderr)

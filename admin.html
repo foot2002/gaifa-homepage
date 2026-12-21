@@ -104,7 +104,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
   var SCOPE = { open: '전체 공개', anon: '기관명 비공개', private: '비공개(보드에 올리지 않음)' };
 
   var S = { user: null, tab: 'inbox', kind: 'all', subSt: 'open', msSt: 'open', relF: 'all', pubF: 'all',
-    subs: [], ships: [], members: [], projects: [], cases: [], posts: [], sel: {}, draft: {}, pw: false };
+    subs: [], ships: [], members: [], officers: [], projects: [], cases: [], posts: [], sel: {}, draft: {}, pw: false };
   var sb = null;
 
   /* ---------- 도우미 ---------- */
@@ -150,7 +150,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
   sb = window.supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gaifa-admin-auth' } });
 
   function renderLogin(note) {
-    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-symbol.png" alt="" style="height:36px"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 절차·회원사·실증 과제·성과 사례·소식 관리</div>' +
+    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-symbol.png" alt="" style="height:36px"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 절차·회원사·조직 임원·실증 과제·성과 사례·소식 관리</div>' +
       '<label class="field">이메일<input class="in" name="email" type="email" autocomplete="username" required></label>' +
       '<label class="field">비밀번호<input class="in" name="pw" type="password" autocomplete="current-password" required></label>' +
       '<button class="btn or" style="width:100%;margin-top:18px" type="submit">로그인</button>' +
@@ -191,13 +191,14 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       sb.from('submissions').select('*').order('created_at', { ascending: false }).limit(2000),
       sb.from('memberships').select('*').order('updated_at', { ascending: false }),
       sb.from('members').select('*').order('sort_order', { ascending: true }),
+      sb.from('officers').select('*').order('sort_order', { ascending: true }),
       sb.from('lab_projects').select('*').order('sort_order', { ascending: true }),
       sb.from('cases').select('*').order('sort_order', { ascending: true }),
       sb.from('posts').select('*').order('published_at', { ascending: false })
     ]).then(function (r) {
       try {
         S.subs = q(r[0]) || []; S.ships = q(r[1]) || []; S.members = q(r[2]) || [];
-        S.projects = q(r[3]) || []; S.cases = q(r[4]) || []; S.posts = q(r[5]) || [];
+        S.officers = q(r[3]) || []; S.projects = q(r[4]) || []; S.cases = q(r[5]) || []; S.posts = q(r[6]) || [];
       } catch (e) {
         app.innerHTML = topbar() + '<div class="wrap"><div class="card login"><h1>데이터를 불러오지 못했습니다</h1><p class="warn">' + esc(e.message || e) + '<br>Supabase에 SQL(표·보안 규칙)이 실행됐는지, 연결 설정이 맞는지 확인해 주세요.</p><button class="btn or" id="retry">다시 시도</button></div></div>';
         bindTop(); on('retry', loadAll); return;
@@ -222,7 +223,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       '<div class="actions"><button class="btn or">바꾸기</button><button type="button" class="btn ghost" id="pwcancel">닫기</button></div></form>';
   }
 
-  var TABS = [['inbox', '접수함'], ['join', '가입 절차'], ['members', '회원사'], ['projects', '실증 과제'], ['cases', '성과 사례'], ['posts', '소식·일정']];
+  var TABS = [['inbox', '접수함'], ['join', '가입 절차'], ['members', '회원사'], ['officers', '조직·임원'], ['projects', '실증 과제'], ['cases', '성과 사례'], ['posts', '소식·일정']];
   function render() {
     var newSubs = S.subs.filter(function (r) { return r.status === 'received'; }).length;
     var openShips = S.ships.filter(function (r) { return MS.some(function (m) { return m[0] === r.stage; }) && r.stage !== 'registered'; }).length;
@@ -230,7 +231,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       var n = t[0] === 'inbox' ? newSubs : t[0] === 'join' ? openShips : 0;
       return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
     }).join('') + '<button class="tab" id="reload">↻ 새로고침</button></div>';
-    h += ({ inbox: inbox, join: join, members: membersTab, projects: projectsTab, cases: casesTab, posts: postsTab })[S.tab]();
+    h += ({ inbox: inbox, join: join, members: membersTab, officers: officersTab, projects: projectsTab, cases: casesTab, posts: postsTab })[S.tab]();
     app.innerHTML = h + '</div>';
     bind();
   }
@@ -437,6 +438,36 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       sort_order: num(f, 'sort_order') || 500, joined_on: str(f, 'joined_on') };
     return (m ? sb.from('members').update(row).eq('id', m.id) : sb.from('members').insert(row)).select().single()
       .then(function (x) { var r = put(S.members, q(x)); S.sel.members = r.id; S.draft = {}; toast('저장했습니다' + (r.status === 'active' && r.is_public ? ' — 사이트에 보입니다' : ' — 사이트에는 안 보입니다')); render(); });
+  }
+
+  /* ================= 3-1. 조직·임원 ================= */
+  function sortOfficers() {
+    S.officers.sort(function (a, b) {
+      return (a.sort_order - b.sort_order) || String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+    });
+  }
+  function officersTab() {
+    sortOfficers();
+    var t = !S.officers.length ? '<div class="empty">아직 임원이 없습니다.</div>' : '<table><thead><tr><th>직책</th><th>이름</th><th>소속</th><th>사이트</th><th>순서</th></tr></thead><tbody>' + S.officers.map(function (o) {
+      return '<tr class="row ' + (S.sel.officers === o.id ? 'sel' : '') + '" data-pick="officers" data-id="' + o.id + '"><td>' + esc(o.role) + '</td><td><b>' + esc(o.name) + '</b><div class="muted">' + esc(o.prev || '') + '</div></td><td>' + esc(o.org || '') + '</td><td>' + (o.is_public ? '<span class="st c">공개</span>' : '<span class="st d">숨김</span>') + '</td><td class="muted">' + o.sort_order + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var o = S.sel.officers === 'new' ? { id: null, role: '', name: '', org: '', prev: '', is_public: true, sort_order: 100 } : byId(S.officers, S.sel.officers);
+    return '<div class="bar"><span class="help">협회 소개 페이지의 조직·임원 카드에 보입니다. 순서가 작을수록 앞에 나옵니다.</span><span style="flex:1"></span><button class="btn or" id="newofficer">임원 등록</button></div>' + layout(t, o && officerEditor(o), '왼쪽에서 임원을 고르면 직책·소속을 고칠 수 있습니다.');
+  }
+  function officerEditor(o) {
+    var h = '<form id="officerf"><h2 style="margin:0;font-size:20px">' + (o.id ? esc(o.name) : '새 임원') + '</h2>' + (o.id && o.is_public ? '<div class="actions" style="margin-top:8px">' + siteLink('about.html#org') + '</div>' : '');
+    h += '<div class="two"><label class="field">직책<input class="in" name="role" required maxlength="40" value="' + esc(o.role || '') + '"></label><label class="field">이름<input class="in" name="name" required maxlength="40" value="' + esc(o.name || '') + '"></label></div>';
+    h += '<label class="field">소속·직함<input class="in" name="org" maxlength="120" value="' + esc(o.org || '') + '"></label>';
+    h += '<label class="field">이전 경력<small>비워 두면 카드에서 숨겨집니다</small><input class="in" name="prev" maxlength="160" value="' + esc(o.prev || '') + '"></label>';
+    h += '<div class="two"><label class="field">사이트 공개<select class="in" name="is_public">' + opts([['1', '공개 — 사이트에 보임'], ['0', '숨김']], o.is_public ? '1' : '0') + '</select></label><label class="field">표시 순서<small>작을수록 앞</small><input class="in" type="number" name="sort_order" value="' + esc(o.sort_order == null ? 100 : o.sort_order) + '"></label></div>';
+    h += '<div class="actions"><button class="btn or" type="submit">저장</button>' + (o.id ? '<button type="button" class="btn bad" id="delofficer" style="margin-left:auto">임원 삭제</button>' : '') + '</div></form>';
+    return h;
+  }
+  function saveOfficer(form) {
+    var f = new FormData(form), o = S.sel.officers === 'new' ? null : byId(S.officers, S.sel.officers);
+    var row = { role: str(f, 'role'), name: str(f, 'name'), org: str(f, 'org'), prev: str(f, 'prev'), is_public: f.get('is_public') === '1', sort_order: num(f, 'sort_order') || 100 };
+    return (o ? sb.from('officers').update(row).eq('id', o.id) : sb.from('officers').insert(row)).select().single()
+      .then(function (x) { var r = put(S.officers, q(x)); sortOfficers(); S.sel.officers = r.id; S.draft = {}; toast('저장했습니다' + (r.is_public ? ' — 사이트에 보입니다' : ' — 사이트에는 안 보입니다')); render(); });
   }
 
   /* ================= 4. 실증 과제 ================= */
@@ -660,6 +691,18 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
         if (!window.confirm('‘' + m.name + '’ 회원사를 삭제할까요? 가입 절차 기록도 함께 지워집니다. 탈퇴·제명은 삭제 대신 상태를 바꾸는 것을 권합니다.')) return;
         guard(null, sb.from('members').delete().eq('id', m.id).then(function (x) { if (x.error) throw x.error; S.members = S.members.filter(function (y) { return y.id !== m.id; }); S.ships = S.ships.filter(function (y) { return y.member_id !== m.id; }); S.sel.members = null; toast('삭제했습니다'); render(); }));
 
+      });
+    }
+
+    /* 조직·임원 */
+    on('newofficer', function () { S.sel.officers = 'new'; S.draft = {}; render(); });
+    var ofc = document.getElementById('officerf');
+    if (ofc) {
+      ofc.onsubmit = function (e) { e.preventDefault(); guard(ofc.querySelector('[type=submit]'), saveOfficer(ofc)); };
+      on('delofficer', function () {
+        var o = byId(S.officers, S.sel.officers);
+        if (!window.confirm('‘' + o.name + '’ 임원을 삭제할까요? 사이트에서도 사라집니다.')) return;
+        guard(null, sb.from('officers').delete().eq('id', o.id).then(function (x) { if (x.error) throw x.error; S.officers = S.officers.filter(function (y) { return y.id !== o.id; }); S.sel.officers = null; toast('삭제했습니다'); render(); }));
       });
     }
 

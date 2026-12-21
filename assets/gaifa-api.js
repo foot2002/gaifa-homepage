@@ -123,6 +123,10 @@
     return m.grade || '';
   }
 
+  function officers() {
+    return read('officers?select=id,role,name,org,prev,sort_order&order=sort_order.asc,name.asc');
+  }
+
   function posts() {
     return read('posts?select=id,category,title,summary,cover_url,event_start,event_end,location,date_label,pinned,published_at&order=pinned.desc,published_at.desc');
   }
@@ -181,7 +185,7 @@
   window.GAIFA_API = {
     ready: ready, submit: submit, projects: projects, project: project, projectByKey: projectByKey,
     read: read, members: members, member: member, cases: cases, casesFor: casesFor,
-    posts: posts, post: post, dateOf: dateOf,
+    officers: officers, posts: posts, post: post, dateOf: dateOf,
     tagOf: tagOf, snapshot: snapshot,
     collect: collect, missing: missing,
     contact: C.contact || 'kimin@misoinfo.co.kr',

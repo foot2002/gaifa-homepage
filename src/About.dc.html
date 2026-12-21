@@ -260,26 +260,27 @@ body{margin:0}a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6200}}'>
 class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const API = window.GAIFA_API;
+    this.state = { officers: (API && API.snapshot('officers')) || [] };
+    this.loadOfficers();
+  }
+  loadOfficers() {
+    const API = window.GAIFA_API;
+    if (!API || !API.officers) return;
+    API.officers().then((rows) => this.setState({ officers: rows || [] })).catch(() => {});
+  }
   renderVals() {
-    const P = (role, name, org, prev, color) => ({ role, name, org, prev, color, ini: name.slice(0, 1) });
+    const people = (this.state.officers || []).map((o) => ({
+      role: o.role || '',
+      name: o.name || '',
+      org: o.org || '',
+      prev: o.prev || '',
+      ini: (o.name || '').slice(0, 1)
+    }));
     return {
-      people: [
-        P('협회장 (이사장)', '안동욱', '㈜미소정보기술 의장', '전 ㈜미소정보기술 대표이사', '#FF8A1F'),
-        P('부회장', '이주완', '메가존클라우드 의장', '', '#4F5BFF'),
-        P('부회장', '김정하', '티라로보틱스 공동대표 · LS티라유텍 대표', '', '#4F5BFF'),
-        P('부회장', '남재삼', '비이랩 부사장', '전 삼성SDS 중국법인 전략기획 부장', '#4F5BFF'),
-        P('이사', '서영준', '핑거 CTO', '전 드림시큐리티 부서장', '#3B9EFF'),
-        P('이사', '최영호', '리스크제로 대표이사', '전 에이제이랩스 대표이사', '#3B9EFF'),
-        P('이사', '정동섭', '휴네시온 대표이사', '전 브레인즈컴퍼니 부사장', '#3B9EFF'),
-        P('이사', '정혜나', '빔스온탑엔지니어링 대표이사', '한국건설엔지니어링협회 위원', '#3B9EFF'),
-        P('이사', '유서봉', '이노그리드 전무', '전 KT AX개발본부장', '#3B9EFF'),
-        P('이사', '채환석', '비아이매트릭스 상무', '전 렉스켄 이사', '#3B9EFF'),
-        P('감사', '서완우', '법무법인 세종 고문', '전 KB생명 전무', '#19C6B0'),
-        P('사무국장', '민경일', '미소정보기술 전무', '', '#8B5CF6'),
-        P('준비위원', '김형훈', '서울미디어대학원대학교 특임교수', '', '#8B5CF6'),
-        P('정책 고문', '김종민', '국회의원', '2026.11.19 AI풀스택 정책 간담회 주최', '#E0A82E'),
-        P('상임고문', '김정관', '산업통상자원부 전 장관', '', '#E0A82E')
-      ],
+      people,
       gantt: [
         { name: '01 표준·통합 인증', span: '3 / 13', color: '#8B5CF6', note: '2월~11월 · 분기별 기술심의회', delay: 0 },
         { name: '02 K-AI 패키지·쇼룸', span: '2 / 14', color: '#3B9EFF', note: '1월~12월 · 상시 온라인 쇼룸', delay: 0.15 },
