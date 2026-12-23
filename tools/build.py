@@ -223,7 +223,7 @@ def build():
 <meta property="og:site_name" content="{html.escape(SITE_NAME)}">
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{SITE_URL}/assets/img/gaifa-symbol.png">
+<meta property="og:image" content="{SITE_URL}/assets/img/gaifa-og.png">
 {og_url}<meta name="theme-color" content="#070B24">
 <link rel="icon" type="image/png" href="assets/img/gaifa-symbol.png">
 {FONT_LINKS}

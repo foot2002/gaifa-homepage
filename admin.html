@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--blue)}
 .top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 24px;flex-wrap:wrap}
-.top img{height:28px}.top b{font-family:var(--fd);font-size:16px;font-weight:800}.top .sp{flex:1}
+.top img{height:32px}.top b{font-family:var(--fd);font-size:16px;font-weight:800}.top .sp{flex:1}
 .top .who{font-size:13px;color:#C9D0F5}
 .top button,.top a.tb{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;padding:7px 12px;font-size:13px;text-decoration:none}
 .wrap{max-width:1440px;margin:0 auto;padding:20px 24px 60px}
@@ -150,7 +150,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
   sb = window.supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gaifa-admin-auth' } });
 
   function renderLogin(note) {
-    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-symbol.png" alt="" style="height:36px"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 절차·회원사·조직 임원·실증 과제·성과 사례·소식 관리</div>' +
+    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-logo.png" alt="사단법인 글로벌AI풀스택협회" style="height:132px;width:auto"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 절차·회원사·조직 임원·실증 과제·성과 사례·소식 관리</div>' +
       '<label class="field">이메일<input class="in" name="email" type="email" autocomplete="username" required></label>' +
       '<label class="field">비밀번호<input class="in" name="pw" type="password" autocomplete="current-password" required></label>' +
       '<button class="btn or" style="width:100%;margin-top:18px" type="submit">로그인</button>' +
