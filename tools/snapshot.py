@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """공개 회원사·실증 랩·성과 사례·소식·조직 임원을 받아 assets/snapshot.js에 저장합니다.
+랩은 누구나 볼 수 있는 이름·단계·산업 분류만 받습니다(lab_list). 상세 내용은 회원사 로그인 뒤 사이트가 직접 받습니다.
 
 사용법:  python3 tools/snapshot.py
 실패하면 기존 snapshot.js를 그대로 두고 경고만 출력합니다.
@@ -21,7 +22,7 @@ QUERIES = {
         'members?select=id,name,name_en,short_name,member_type,relation,grade,'
         'layers,summary,logo_url,website,sort_order&order=sort_order.asc,name.asc'
     ),
-    'lab_projects': 'lab_projects?select=*&order=sort_order.asc,updated_at.desc',
+    'lab_projects': 'rpc/lab_list',
     'cases': 'cases?select=*&order=sort_order.asc',
     'posts': (
         'posts?select=id,category,title,summary,cover_url,event_start,event_end,'
@@ -44,9 +45,12 @@ def read_config():
 
 
 def fetch_rows(url, key, query, label):
+    is_rpc = query.startswith('rpc/')
     req = urllib.request.Request(
         url + '/rest/v1/' + query,
-        headers={'apikey': key, 'Accept': 'application/json'},
+        data=b'{}' if is_rpc else None,
+        method='POST' if is_rpc else 'GET',
+        headers={'apikey': key, 'Accept': 'application/json', 'Content-Type': 'application/json'},
     )
     with urllib.request.urlopen(req, timeout=30) as res:
         data = json.loads(res.read().decode('utf-8'))

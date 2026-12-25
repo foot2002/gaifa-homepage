@@ -15,7 +15,16 @@
 .lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .lang button{border:0;background:transparent;color:#C9D0F5;font-family:var(--f-display),sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;padding:6px 10px;border-radius:999px;cursor:pointer}
 .lang button.on{background:#fff;color:#070B24}
+.gn-login{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:36px;max-width:170px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#FFFFFF;font-weight:700;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.gn-login:hover{background:rgba(255,255,255,.08)}
+.gn-login svg{flex:none}
+.gn-lt{overflow:hidden;text-overflow:ellipsis}
+/* 메뉴가 한 줄에 들어가도록 좁은 데스크톱 폭과 영문 화면에서는 아이콘만 보입니다 */
+@media (min-width:901px) and (max-width:1199px){.gn-login{padding:0;width:36px}.gn-login .gn-lt{display:none}.gn .gn-menu{gap:18px!important}}
+@media (min-width:901px){html[lang=en] .gn-login{padding:0;width:36px}html[lang=en] .gn-login .gn-lt{display:none}}
+@media (min-width:1200px){html[lang=en] .gn .gn-menu{gap:20px!important}}
 .gn-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#FFFFFF;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:900px){.gn-login{font-size:14px;max-width:140px}}
 @media (max-width:900px){.gn{padding:12px 20px !important}.gn .gn-burger{display:flex}.gn .gn-m{display:none!important}.gn.open .gn-m{display:flex!important;width:100%}.gn.open .gn-menu{flex-direction:column;gap:0!important;font-size:17px!important}.gn.open .gn-menu a{padding:14px 2px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}.gn.open .gn-cta{justify-content:space-between;padding-top:6px}}
 </style>
 </helmet>
@@ -28,6 +37,7 @@
 <sc-for list="{{items}}" as="m" hint-placeholder-count="7"><a href="{{m.href}}" style="color:{{m.color}};font-weight:{{m.weight}};text-decoration:none;padding-bottom:4px;border-bottom:2px solid {{m.line}}">{{m.label}}</a></sc-for>
 </div>
 <div class="gn-end" style="display:flex;align-items:center;gap:10px;margin-left:auto">
+<a class="gn-login" href="{{authHref}}" title="{{authTitle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.6-4 4.5-6 8-6s6.4 2 8 6"></path></svg><span class="gn-lt">{{authLabel}}</span></a>
 <span class="lang" role="group" aria-label="언어"><button type="button" class="{{koCls}}" onClick="{{setKo}}">KO</button><button type="button" class="{{enCls}}" onClick="{{setEn}}">EN</button></span>
 <button type="button" class="gn-burger" onClick="{{toggle}}" aria-label="{{burgerLabel}}" aria-expanded="{{expanded}}">{{burgerIcon}}</button>
 <a class="gn-m" href="/LabPropose.dc.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">랩 제안하기</a>
@@ -36,9 +46,23 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","fullstack","lab","members","global","insight","news"],"default":"home"},"bg":{"editor":"color","default":"#070B24"},"padX":{"editor":"int","default":32},"$preview":{"width":1440,"height":84}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { open: false }; }
+  constructor(props) {
+    super(props);
+    this.state = { open: false };
+    /* 로그인 상태가 바뀌면 오른쪽 위 ‘로그인 / OO 님’을 다시 그립니다 */
+    const A = window.GAIFA_AUTH;
+    if (A) {
+      const sync = () => { this.setState({}); if (A.loggedIn()) A.profile().then(() => this.setState({})); };
+      A.onChange(sync);
+      if (A.loggedIn()) A.profile().then(() => this.setState({}));
+    }
+  }
   renderVals() {
     const open = this.state.open;
+    const A = window.GAIFA_AUTH;
+    const user = A && A.user();
+    const prof = A && A.cachedProfile();
+    const who = user ? ((prof && prof.name) || user.name || '') : '';
     const active = this.props.active ?? 'home';
     const M = [['about', '협회 소개', '/About.dc.html'], ['fullstack', 'K-AI 풀스택', '/FullStack.dc.html'], ['lab', '리빙랩', '/LabIntro.dc.html'], ['members', '회원사', '/Members.dc.html'], ['global', '글로벌', '/Global.dc.html'], ['insight', '인사이트', '/Insight.dc.html'], ['news', '소식', '/News.dc.html']];
     return {
@@ -53,7 +77,10 @@ class Component extends DCLogic {
       koCls: (window.GAIFA && GAIFA.lang === 'en') ? '' : 'on',
       enCls: (window.GAIFA && GAIFA.lang === 'en') ? 'on' : '',
       setKo: () => { if (window.GAIFA) GAIFA.setLang('ko'); },
-      setEn: () => { if (window.GAIFA) GAIFA.setLang('en'); }
+      setEn: () => { if (window.GAIFA) GAIFA.setLang('en'); },
+      authHref: user ? '/Account.dc.html' : '/Login.dc.html',
+      authLabel: user ? (who ? who + ' 님' : '내 계정') : '로그인',
+      authTitle: user ? '내 계정' : '로그인 · 회원가입'
     };
   }
 }

@@ -96,7 +96,16 @@ html[lang=en] .gn-name{display:block;max-width:190px;font-size:15px!important;li
 .lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .lang button{border:0;background:transparent;color:#C9D0F5;font-family:var(--f-display),sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;padding:6px 10px;border-radius:999px;cursor:pointer}
 .lang button.on{background:#fff;color:#070B24}
+.gn-login{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:36px;max-width:170px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#FFFFFF;font-weight:700;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.gn-login:hover{background:rgba(255,255,255,.08)}
+.gn-login svg{flex:none}
+.gn-lt{overflow:hidden;text-overflow:ellipsis}
+/* 메뉴가 한 줄에 들어가도록 좁은 데스크톱 폭과 영문 화면에서는 아이콘만 보입니다 */
+@media (min-width:901px) and (max-width:1199px){.gn-login{padding:0;width:36px}.gn-login .gn-lt{display:none}.gn .gn-menu{gap:18px!important}}
+@media (min-width:901px){html[lang=en] .gn-login{padding:0;width:36px}html[lang=en] .gn-login .gn-lt{display:none}}
+@media (min-width:1200px){html[lang=en] .gn .gn-menu{gap:20px!important}}
 .gn-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#FFFFFF;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:900px){.gn-login{font-size:14px;max-width:140px}}
 @media (max-width:900px){.gn{padding:12px 20px !important}.gn .gn-burger{display:flex}.gn .gn-m{display:none!important}.gn.open .gn-m{display:flex!important;width:100%}.gn.open .gn-menu{flex-direction:column;gap:0!important;font-size:17px!important}.gn.open .gn-menu a{padding:14px 2px!important;border-bottom:1px solid rgba(255,255,255,.1)!important}.gn.open .gn-cta{justify-content:space-between;padding-top:6px}}
 </style>
 <style>body{margin:0}</style>
@@ -118,6 +127,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <script src="assets/i18n-en.js"></script>
 <script src="assets/supabase-config.js"></script>
 <script src="assets/snapshot.js"></script>
+<script src="assets/gaifa-auth.js"></script>
 <script src="assets/gaifa-api.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script src="assets/components.js"></script>
@@ -139,6 +149,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="about.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">협회 소개</a><a href="fullstack.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">K-AI 풀스택</a><a href="lab.html" style="color:#FFFFFF;font-weight:700;text-decoration:none;padding-bottom:4px;border-bottom:2px solid #FF8A1F">리빙랩</a><a href="members.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">회원사</a><a href="global.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">글로벌</a><a href="insight.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">인사이트</a><a href="news.html" style="color:#C9D0F5;font-weight:500;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent">소식</a>
 </div>
 <div class="gn-end" style="display:flex;align-items:center;gap:10px;margin-left:auto">
+<a class="gn-login" href="login.html" title="로그인 · 회원가입"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.6-4 4.5-6 8-6s6.4 2 8 6"></path></svg><span class="gn-lt">로그인</span></a>
 <span class="lang" role="group" aria-label="언어"><button type="button" class="on">KO</button><button type="button" class="">EN</button></span>
 <button type="button" class="gn-burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
 <a class="gn-m" href="lab-propose.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none">랩 제안하기</a>
@@ -148,7 +159,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div>
 <div style="font-size:14px;color:#8FA2FF">홈 › 리빙랩 › 랩 보드</div>
 <h1 style="margin:8px 0 0;font-size:clamp(34px,3.6vw,50px);line-height:1.2;font-weight:900">랩 보드</h1>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 랩을 계층별 회원사가 팀을 꾸려 실증합니다. 단계와 성과는 모두 공개됩니다.</p>
+<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 랩을 계층별 회원사가 팀을 꾸려 실증합니다. 랩 이름과 진행 단계는 누구나, 상세 내용은 회원사가 볼 수 있습니다.</p>
 </div>
 <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(255,138,31,.12);border:1px solid rgba(255,138,31,.4);font-size:15px;font-weight:700;color:#FFC48A"><span class="pulse" style="width:9px;height:9px;border-radius:50%;background:#FF8A1F"></span>첫 실증 랩을 모집하고 있습니다</div>
 </div>
@@ -178,15 +189,16 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div></nav>
 
 <section class="wrap" style="padding-top:28px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding:16px 18px;border-radius:18px;background:#FFF7EC;border:1px solid #FFD9AE">
+<div style="display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 420px;color:#B4600B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><div style="min-width:0"><div style="font-weight:900;font-size:16px;color:#0B1030">상세 내용은 회원사 전용입니다</div><div style="margin-top:4px;font-size:15px;line-height:1.6;color:#6B4A1E">랩 이름과 진행 단계는 누구나 볼 수 있습니다. 문제 정의·팀 구성·진행 기록은 승인된 회원사 계정으로 로그인하면 보입니다.</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><a href="login.html?next=lab-board.html" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px">로그인</a><a href="signup.html" style="padding:10px 16px;border-radius:10px;background:#FFFFFF;border:1px solid #E3C9A6;color:#0B1030;font-weight:700;font-size:15px">회원가입</a></div>
+</div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:16px 18px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span style="font-size:14px;font-weight:700;color:#6B7393;margin-right:4px">산업</span>
 <button type="button" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid #070B24;background:#070B24;color:#FFFFFF">전체</button><button type="button" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid #E3E6F2;background:#FFFFFF;color:#2B3256">데이터센터</button><button type="button" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid #E3E6F2;background:#FFFFFF;color:#2B3256">제조</button><button type="button" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid #E3E6F2;background:#FFFFFF;color:#2B3256">산업안전</button><button type="button" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid #E3E6F2;background:#FFFFFF;color:#2B3256">공공</button><button type="button" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid #E3E6F2;background:#FFFFFF;color:#2B3256">의료</button>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-<span style="font-size:14px;font-weight:700;color:#6B7393;margin-right:4px">모집 중인 계층</span>
-<button type="button" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f-display);border:1.5px solid #8B5CF6;background:#FFFFFF;color:#8B5CF6">L1</button><button type="button" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f-display);border:1.5px solid #4F5BFF;background:#FFFFFF;color:#4F5BFF">L2</button><button type="button" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f-display);border:1.5px solid #3B9EFF;background:#FFFFFF;color:#3B9EFF">L3</button><button type="button" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f-display);border:1.5px solid #19C6B0;background:#FFFFFF;color:#19C6B0">L4</button><button type="button" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f-display);border:1.5px solid #FF8A1F;background:#FFFFFF;color:#FF8A1F">L5</button>
-</div>
+
 <button type="button" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid #E3E6F2;background:#F6F7FB;font-size:14px;font-weight:700;color:#2B3256"><span style="width:34px;height:20px;border-radius:999px;background:#4F5BFF;position:relative;display:inline-block"><span style="position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#FFFFFF"></span></span>예시 카드 보기</button>
 </div>
 
@@ -200,10 +212,8 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab-project.html?p=track-01" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">데이터센터</span><span style="font-size:13px;font-weight:700;color:#E06F0A">LIVE</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">트랙 01 · 국산 AI 데이터센터</div>
-<div style="font-size:14px;color:#6B7393">수요기관 모집 중 · 간담회 제안 트랙</div>
-<div style="display:flex;flex-direction:column;gap:3px">
-<div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L5 도메인 서비스</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B014;border:1.5px dashed #19C6B0;color:#19C6B0"><span>L4 데이터·보안</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L3 파운데이션 모델</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#4F5BFF14;border:1.5px dashed #4F5BFF;color:#4F5BFF"><span>L2 인프라</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#8B5CF614;border:1.5px dashed #8B5CF6;color:#8B5CF6"><span>L1 반도체</span><span>모집</span></div>
-</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6F7FB;border:1px dashed #D5D9EA;font-size:14px;font-weight:700;color:#6B7393"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>상세 내용은 회원사 전용</div>
+
 
 <div style="font-size:14px;font-weight:700;color:#E06F0A">이 트랙에 랩 제안 →</div>
 </a>
@@ -211,10 +221,8 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab-project.html?p=track-02" class="lift" style="display: flex; flex-direction: column; gap: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(227, 230, 242); border-radius: 16px; padding: 14px;">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">제조</span><span style="font-size:13px;font-weight:700;color:#E06F0A">LIVE</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">트랙 02 · 제조 AI 풀스택</div>
-<div style="font-size:14px;color:#6B7393">수요기관 모집 중 · 간담회 제안 트랙</div>
-<div style="display:flex;flex-direction:column;gap:3px">
-<div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#FF8A1F14;border:1.5px dashed #FF8A1F;color:#FF8A1F"><span>L5 도메인 서비스</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B014;border:1.5px dashed #19C6B0;color:#19C6B0"><span>L4 데이터·보안</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#3B9EFF14;border:1.5px dashed #3B9EFF;color:#3B9EFF"><span>L3 파운데이션 모델</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L2 인프라</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#8B5CF614;border:1.5px dashed #8B5CF6;color:#8B5CF6"><span>L1 반도체</span><span>모집</span></div>
-</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6F7FB;border:1px dashed #D5D9EA;font-size:14px;font-weight:700;color:#6B7393"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>상세 내용은 회원사 전용</div>
+
 
 <div style="font-size:14px;font-weight:700;color:#E06F0A">이 트랙에 랩 제안 →</div>
 </a>
@@ -222,10 +230,8 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab-project.html?p=track-03" class="lift" style="display: flex; flex-direction: column; gap: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(227, 230, 242); border-radius: 16px; padding: 14px;">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">산업안전</span><span style="font-size:13px;font-weight:700;color:#E06F0A">LIVE</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">트랙 03 · 피지컬 AI · 산업안전</div>
-<div style="font-size:14px;color:#6B7393">수요기관 모집 중 · 간담회 제안 트랙</div>
-<div style="display:flex;flex-direction:column;gap:3px">
-<div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#FF8A1F14;border:1.5px dashed #FF8A1F;color:#FF8A1F"><span>L5 도메인 서비스</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B014;border:1.5px dashed #19C6B0;color:#19C6B0"><span>L4 데이터·보안</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#3B9EFF14;border:1.5px dashed #3B9EFF;color:#3B9EFF"><span>L3 파운데이션 모델</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L2 인프라</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L1 반도체</span><span>—</span></div>
-</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6F7FB;border:1px dashed #D5D9EA;font-size:14px;font-weight:700;color:#6B7393"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>상세 내용은 회원사 전용</div>
+
 
 <div style="font-size:14px;font-weight:700;color:#E06F0A">이 트랙에 랩 제안 →</div>
 </a>
@@ -233,12 +239,10 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab-project.html?p=f592471e-b409-452d-9309-a62ea323b351" class="lift" style="display: flex; flex-direction: column; gap: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(227, 230, 242); border-radius: 16px; padding: 14px;">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">공공</span><span style="font-size:13px;font-weight:700;color:#E06F0A">LIVE</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">중앙아시아 국가에서 AI모델을 활용한 공격에 따른 국가보안 방어 시스템 구축</div>
-<div style="font-size:14px;color:#6B7393">중앙아시아</div>
-<div style="display:flex;flex-direction:column;gap:3px">
-<div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L5 도메인 서비스</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B014;border:1.5px dashed #19C6B0;color:#19C6B0"><span>L4 데이터·보안</span><span>모집</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L3 파운데이션 모델</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L2 인프라</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L1 반도체</span><span>—</span></div>
-</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6F7FB;border:1px dashed #D5D9EA;font-size:14px;font-weight:700;color:#6B7393"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>상세 내용은 회원사 전용</div>
 
-<div style="font-size:14px;font-weight:700;color:#E06F0A">계층 1개 모집 중 · 참여 신청 →</div>
+
+<div style="font-size:14px;font-weight:700;color:#E06F0A">팀 모집 중</div>
 </a>
 
 
@@ -251,6 +255,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab.html#how" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">공공</span><span style="font-size:13px;font-weight:700;color:#8A90AE">예시</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">[예시] 민원 문서 자동 분류</div>
+
 <div style="font-size:14px;color:#6B7393">[기관명 비공개]</div>
 <div style="display:flex;flex-direction:column;gap:3px">
 <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#FF8A1F;border:1.5px solid #FF8A1F;color:#FFFFFF"><span>L5 도메인 서비스</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B0;border:1.5px solid #19C6B0;color:#FFFFFF"><span>L4 데이터·보안</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#3B9EFF;border:1.5px solid #3B9EFF;color:#FFFFFF"><span>L3 파운데이션 모델</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L2 인프라</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L1 반도체</span><span>—</span></div>
@@ -269,6 +274,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab.html#how" class="lift" style="display: flex; flex-direction: column; gap: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(227, 230, 242); border-radius: 16px; padding: 14px;">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">제조</span><span style="font-size:13px;font-weight:700;color:#8A90AE">예시</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">[예시] 제조 라인 비전 품질검사</div>
+
 <div style="font-size:14px;color:#6B7393">[수요기관명]</div>
 <div style="display:flex;flex-direction:column;gap:3px">
 <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#FF8A1F;border:1.5px solid #FF8A1F;color:#FFFFFF"><span>L5 도메인 서비스</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B0;border:1.5px solid #19C6B0;color:#FFFFFF"><span>L4 데이터·보안</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#3B9EFF;border:1.5px solid #3B9EFF;color:#FFFFFF"><span>L3 파운데이션 모델</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L2 인프라</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#8B5CF6;border:1.5px solid #8B5CF6;color:#FFFFFF"><span>L1 반도체</span><span>참여 확정</span></div>
@@ -294,6 +300,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="lab.html#how" class="lift" style="display: flex; flex-direction: column; gap: 10px; background: rgb(255, 255, 255); border: 1px solid rgb(227, 230, 242); border-radius: 16px; padding: 14px;">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">의료</span><span style="font-size:13px;font-weight:700;color:#8A90AE">예시</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">[예시] 병원 진료기록 디지털화</div>
+
 <div style="font-size:14px;color:#6B7393">[수요기관명]</div>
 <div style="display:flex;flex-direction:column;gap:3px">
 <div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#FF8A1F;border:1.5px solid #FF8A1F;color:#FFFFFF"><span>L5 도메인 서비스</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#19C6B0;border:1.5px solid #19C6B0;color:#FFFFFF"><span>L4 데이터·보안</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:#3B9EFF;border:1.5px solid #3B9EFF;color:#FFFFFF"><span>L3 파운데이션 모델</span><span>참여 확정</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L2 인프라</span><span>—</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:transparent;border:1.5px dashed #E3E6F2;color:#B4B9D0"><span>L1 반도체</span><span>—</span></div>
@@ -336,7 +343,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <h2 style="margin:10px 0 18px;font-size:24px;font-weight:900">운영 기준</h2>
 <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6">
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">누가 올리나</b><span style="color:#4A5275">회원이 아니어도 공공기관·기업 누구나 무료</span></div>
-<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 공개. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 보드에 게시. 랩 이름·단계는 누구나, 상세 내용은 회원사만 봅니다. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">팀은 누가 정하나</b><span style="color:#4A5275">회원사가 계층별로 신청, 수요기관과 사무국이 함께 선정</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">결과 확인</b><span style="color:#4A5275">기술심의위원회. 구성 전에는 사무국 기술사업부와 외부 전문가</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">비용</b><span style="color:#4A5275">등록·매칭 무료. 실증 비용은 랩마다 분담 방식을 정함</span></div>
@@ -374,7 +381,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div>
 <div style="font-size:14px;color:#8FA2FF">홈 › 리빙랩 › 랩 보드</div>
 <h1 style="margin:8px 0 0;font-size:clamp(34px,3.6vw,50px);line-height:1.2;font-weight:900">랩 보드</h1>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 랩을 계층별 회원사가 팀을 꾸려 실증합니다. 단계와 성과는 모두 공개됩니다.</p>
+<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 랩을 계층별 회원사가 팀을 꾸려 실증합니다. 랩 이름과 진행 단계는 누구나, 상세 내용은 회원사가 볼 수 있습니다.</p>
 </div>
 <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(255,138,31,.12);border:1px solid rgba(255,138,31,.4);font-size:15px;font-weight:700;color:#FFC48A"><span class="pulse" style="width:9px;height:9px;border-radius:50%;background:#FF8A1F"></span>첫 실증 랩을 모집하고 있습니다</div>
 </div>
@@ -394,15 +401,19 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div></nav>
 
 <section class="wrap" style="padding-top:28px">
+<sc-if value="{{gate}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding:16px 18px;border-radius:18px;background:#FFF7EC;border:1px solid #FFD9AE">
+<div style="display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 420px;color:#B4600B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><div style="min-width:0"><div style="font-weight:900;font-size:16px;color:#0B1030">{{gateHead}}</div><div style="margin-top:4px;font-size:15px;line-height:1.6;color:#6B4A1E">{{gateText}}</div></div></div>
+<sc-if value="{{gateGuest}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="{{loginHref}}" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px">로그인</a><a href="signup.html" style="padding:10px 16px;border-radius:10px;background:#FFFFFF;border:1px solid #E3C9A6;color:#0B1030;font-weight:700;font-size:15px">회원가입</a></div></sc-if>
+</div></sc-if>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:16px 18px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span style="font-size:14px;font-weight:700;color:#6B7393;margin-right:4px">산업</span>
 <sc-for list="{{inds}}" as="i" hint-placeholder-count="6"><button type="button" onClick="{{i.pick}}" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid {{i.bd}};background:{{i.bg}};color:{{i.ink}}">{{i.label}}</button></sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<sc-if value="{{showLay}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span style="font-size:14px;font-weight:700;color:#6B7393;margin-right:4px">모집 중인 계층</span>
 <sc-for list="{{lays}}" as="l" hint-placeholder-count="5"><button type="button" onClick="{{l.pick}}" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:var(--f-display);border:1.5px solid {{l.color}};background:{{l.bg}};color:{{l.ink}}">{{l.id}}</button></sc-for>
-</div>
+</div></sc-if>
 <button type="button" onClick="{{toggleEx}}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid #E3E6F2;background:#F6F7FB;font-size:14px;font-weight:700;color:#2B3256"><span style="width:34px;height:20px;border-radius:999px;background:{{exTrack}};position:relative;display:inline-block"><span style="position:absolute;top:2px;left:{{exKnob}}px;width:16px;height:16px;border-radius:50%;background:#FFFFFF"></span></span>예시 카드 보기</button>
 </div>
 
@@ -416,10 +427,11 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="{{k.href}}" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">{{k.ind}}</span><span style="font-size:13px;font-weight:700;color:{{k.flagColor}}">{{k.flag}}</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">{{k.title}}</div>
-<div style="font-size:14px;color:#6B7393">{{k.org}}</div>
+<sc-if value="{{k.locked}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6F7FB;border:1px dashed #D5D9EA;font-size:14px;font-weight:700;color:#6B7393"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>상세 내용은 회원사 전용</div></sc-if>
+<sc-if value="{{k.full}}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:#6B7393">{{k.org}}</div>
 <div style="display:flex;flex-direction:column;gap:3px">
 <sc-for list="{{k.slots}}" as="s" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:{{s.bg}};border:1.5px {{s.line}} {{s.bd}};color:{{s.ink}}"><span>{{s.lbl}}</span><span>{{s.state}}</span></div></sc-for>
-</div>
+</div></sc-if>
 <sc-if value="{{k.hasProg}}" hint-placeholder-val="{{ false }}"><div><div style="display:flex;justify-content:space-between;font-size:13px;color:#6B7393;margin-bottom:5px"><span>진행</span><span>{{k.progLabel}}</span></div><div style="height:6px;border-radius:3px;background:#ECEEF6;overflow:hidden"><div class="grow" style="height:100%;width:{{k.prog}}%;background:#3B9EFF;border-radius:3px"></div></div></div></sc-if>
 <div style="font-size:14px;font-weight:700;color:{{k.footColor}}">{{k.foot}}</div>
 </a>
@@ -451,7 +463,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <h2 style="margin:10px 0 18px;font-size:24px;font-weight:900">운영 기준</h2>
 <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6">
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">누가 올리나</b><span style="color:#4A5275">회원이 아니어도 공공기관·기업 누구나 무료</span></div>
-<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 공개. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 보드에 게시. 랩 이름·단계는 누구나, 상세 내용은 회원사만 봅니다. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">팀은 누가 정하나</b><span style="color:#4A5275">회원사가 계층별로 신청, 수요기관과 사무국이 함께 선정</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">결과 확인</b><span style="color:#4A5275">기술심의위원회. 구성 전에는 사무국 기술사업부와 외부 전문가</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">비용</b><span style="color:#4A5275">등록·매칭 무료. 실증 비용은 랩마다 분담 방식을 정함</span></div>
@@ -470,8 +482,16 @@ class Component extends DCLogic {
     super(props);
     const API = window.GAIFA_API;
     /* 트랙·랩은 DB(lab_projects)에서: 처음엔 스냅숏으로 그리고, 최신 데이터를 받으면 바꿉니다. 실패하면 스냅숏 유지 */
-    this.state = { ind: '전체', lay: '', ex: true, db: (API && API.snapshot('lab_projects')) || [] };
-    if (API) API.projects().then((rows) => this.setState({ db: rows || [] })).catch(() => {});
+    /* 비회원은 이름·단계·산업만 받고(locked), 회원사로 로그인하면 상세까지 받습니다 */
+    const A = window.GAIFA_AUTH;
+    this.state = { ind: '전체', lay: '', ex: true, db: (API && API.snapshot('lab_projects')) || [], acc: A && A.loggedIn() ? 'loading' : 'guest' };
+    const load = () => {
+      if (API) API.projects().then((rows) => this.setState({ db: rows || [] })).catch(() => {});
+      if (A && A.loggedIn()) A.profile().then((p) => this.setState({ acc: A.access(p) }));
+      else this.setState({ acc: 'guest' });
+    };
+    load();
+    if (A) A.onChange(load);
   }
   renderVals() {
     const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
@@ -482,19 +502,21 @@ class Component extends DCLogic {
         ? { lbl: NM[id], state: '모집', bg: COL[id] + '14', bd: COL[id], line: 'dashed', ink: COL[id] }
         : { lbl: NM[id], state: '—', bg: 'transparent', bd: '#E3E6F2', line: 'dashed', ink: '#B4B9D0' });
     const all = [
-      { stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true, href: 'lab.html#how' },
-      { stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주', href: 'lab.html#how' },
-      { stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true, href: 'lab.html#how' }
+      { locked: false, full: true, stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true, href: 'lab.html#how' },
+      { locked: false, full: true, stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주', href: 'lab.html#how' },
+      { locked: false, full: true, stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true, href: 'lab.html#how' }
     ];
     const FOOT = ['', '실증 설계 중', '현장 실증 중', '검증·인증 중', '✓ 성과 공개', '확산 중'];
     const FOOTC = ['#E06F0A', '#4F5BFF', '#1F63B3', '#0D7D70', '#0D7D70', '#B07A0E'];
+    const API = window.GAIFA_API;
     const dbCards = (this.state.db || []).map((r) => {
       const st = Math.min(6, Math.max(1, r.stage || 1)) - 1;
-      const open = r.layers_open || [];
+      const lk = API ? API.locked(r) : true;
+      const open = lk ? [] : (r.layers_open || []);
       const track = r.kind === 'track';
-      return { stage: st, ind: r.industry || '기타', title: r.title, org: r.org_display || '[기관명 비공개]', open, filled: Object.keys(r.team || {}),
-        flag: st === 0 ? 'LIVE' : 'NEW', flagColor: st === 0 ? '#E06F0A' : '#4F5BFF',
-        foot: st === 0 ? (track ? '이 트랙에 랩 제안 →' : open.length ? '계층 ' + open.length + '개 모집 중 · 참여 신청 →' : '팀 구성 중') : FOOT[st], footColor: FOOTC[st], ex: false,
+      return { stage: st, ind: r.industry || '기타', title: r.title, org: r.org_display || '[기관명 비공개]', open, filled: lk ? [] : Object.keys(r.team || {}),
+        flag: st === 0 ? 'LIVE' : 'NEW', flagColor: st === 0 ? '#E06F0A' : '#4F5BFF', locked: lk, full: !lk,
+        foot: st === 0 ? (track ? '이 트랙에 랩 제안 →' : lk ? '팀 모집 중' : open.length ? '계층 ' + open.length + '개 모집 중 · 참여 신청 →' : '팀 구성 중') : FOOT[st], footColor: FOOTC[st], ex: false,
         href: 'lab-project.html?p=' + encodeURIComponent(r.slug || r.id) };
     });
     all.unshift(...dbCards);
@@ -509,7 +531,18 @@ class Component extends DCLogic {
     dbCards.forEach((k) => { if (!IND.includes(k.ind)) IND.push(k.ind); });
     const inds = IND.map((x) => ({ label: x, bg: x === ind ? '#070B24' : '#FFFFFF', bd: x === ind ? '#070B24' : '#E3E6F2', ink: x === ind ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ ind: x }) }));
     const lays = ['L1', 'L2', 'L3', 'L4', 'L5'].map((id) => ({ id, color: COL[id], bg: lay === id ? COL[id] : '#FFFFFF', ink: lay === id ? '#FFFFFF' : COL[id], pick: () => this.setState({ lay: lay === id ? '' : id }) }));
+    const acc = this.state.acc;
+    const anyLocked = dbCards.some((k) => k.locked);
+    const GATE = {
+      guest: ['상세 내용은 회원사 전용입니다', '랩 이름과 진행 단계는 누구나 볼 수 있습니다. 문제 정의·팀 구성·진행 기록은 승인된 회원사 계정으로 로그인하면 보입니다.'],
+      pending: ['가입 승인을 기다리고 있습니다', '사무국이 소속 회원사를 확인해 승인하면 상세 내용이 보입니다.'],
+      other: ['상세 내용은 회원사 전용입니다', '소속 회원사가 확인된 계정만 상세 내용을 볼 수 있습니다. 궁금한 점은 사무국에 문의해 주세요.']
+    };
+    const g = GATE[acc] || GATE.other;
     return {
+      gate: anyLocked && acc !== 'loading', gateGuest: acc === 'guest', gateHead: g[0], gateText: g[1],
+      loginHref: 'login.html?next=' + encodeURIComponent('lab-board.html'),
+      showLay: dbCards.some((k) => !k.locked),
       cols, inds, lays,
       toggleEx: () => this.setState({ ex: !ex }),
       exTrack: ex ? '#4F5BFF' : '#C9CEEA', exKnob: ex ? 16 : 2

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>회원가입</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}input{font:inherit}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}
+.au-card{max-width:560px;margin:-36px auto 0;position:relative;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(15,23,70,.08);box-sizing:border-box}
+@media(max-width:560px){.au-card{padding:24px 20px;border-radius:20px}}
+.au-f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B1030}
+.au-f small{font-weight:500;color:#6B7393;font-size:14px}
+.au-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.au-btn{width:100%;padding:14px;border:none;border-radius:12px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:16px;text-align:center;box-sizing:border-box;display:block}
+.au-btn.or{background:#FF8A1F;color:#1A0C00}
+.au-link{color:#4F5BFF;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.au-hint{font-size:14px;line-height:1.6;font-weight:500;padding:10px 12px;border-radius:10px}
+.au-hint.ok{background:#ECFBF7;color:#0D5C52}
+.au-hint.warn{background:#FFF7EC;color:#8A4B06}
+.au-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.au-steps div{padding:12px;border-radius:12px;background:#F6F7FB;font-size:14px;line-height:1.5;color:#4A5275}
+.au-steps b{display:block;font-family:var(--f-display),sans-serif;color:#4F5BFF;font-size:16px}
+@media(max-width:480px){.au-steps{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="login" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:22px 0 76px">
+<div style="font-size:14px;color:#8FA2FF">홈 › 회원가입</div>
+<div style="margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#8FA2FF">JOIN</div>
+<h1 style="margin:12px 0 0;font-size:clamp(32px,3.6vw,48px);line-height:1.2;font-weight:900;letter-spacing:-.02em">회원가입</h1>
+<p style="margin:14px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:660px">회원사 임직원을 위한 사이트 계정입니다. 가입하면 사무국이 소속 회원사를 확인해 승인하고, 승인 뒤에는 랩 상세 내용을 볼 수 있습니다.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom:100px">
+<div class="au-card">
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<div class="au-steps"><div><b>1</b>회원가입</div><div><b>2</b>사무국이 소속 확인·승인</div><div><b>3</b>랩 상세 열람·참여 신청</div></div>
+<div data-form="signup" style="display:flex;flex-direction:column;gap:14px">
+<div class="au-two">
+<label class="au-f">이름<input name="name" class="gf-in" type="text" autocomplete="name" maxlength="60"></label>
+<label class="au-f"><span>연락처 <small>선택 사항</small></span><input name="phone" class="gf-in" type="tel" autocomplete="tel" maxlength="40" placeholder="010-0000-0000"></label>
+</div>
+<label class="au-f"><span>이메일 <small>로그인할 때 씁니다. 회사 이메일을 권장합니다</small></span><input name="email" class="gf-in" type="email" autocomplete="email" placeholder="name@company.com"></label>
+<div class="au-two">
+<label class="au-f"><span>비밀번호 <small>8자 이상</small></span><input name="password" class="gf-in" type="password" autocomplete="new-password"></label>
+<label class="au-f">비밀번호 확인<input name="password2" class="gf-in" type="password" autocomplete="new-password"></label>
+</div>
+<label class="au-f"><span>소속 회원사 <small>회사 이름을 입력하면 회원사 목록에서 찾아 드립니다</small></span><input name="org" class="gf-in" type="text" list="gaifa-member-list" autocomplete="organization" maxlength="120" placeholder="회사명" onChange="{{typeOrg}}"></label>
+<datalist id="gaifa-member-list"><sc-for list="{{memberNames}}" as="m" hint-placeholder-count="3"><option value="{{m}}"></option></sc-for></datalist>
+<sc-if value="{{orgMatched}}" hint-placeholder-val="{{ false }}"><div class="au-hint ok">회원사 ‘{{matchedName}}’ 소속으로 승인을 요청합니다.</div></sc-if>
+<sc-if value="{{orgUnknown}}" hint-placeholder-val="{{ false }}"><div class="au-hint warn"><span>회원사 목록에 없는 이름입니다. 회원사가 아니면 랩 상세를 볼 수 없습니다. 랩을 제안한 기관이라면 그대로 가입하고 사무국에 알려 주세요.</span> <a class="au-link" href="/Members.dc.html#join">협회 입회 안내 →</a></div></sc-if>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="gf-hp">
+<label class="gf-consent"><input name="consent" data-bool="" type="checkbox"><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b><small>수집 항목: 이름, 이메일, 비밀번호(암호화해 저장), 연락처(선택), 소속 · 목적: 회원 확인과 랩 열람 권한 관리 · 보유 기간: 탈퇴(계정 삭제) 시까지. 동의하지 않으실 수 있으나, 그 경우 가입할 수 없습니다.</small></span></label>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert">{{err}}<br><a href="mailto:{{contact}}">{{contact}}</a></div></sc-if>
+<button type="button" class="au-btn" data-primary="" onClick="{{doSignup}}">{{btn}}</button>
+<div style="font-size:15px;color:#4A5275;text-align:center">이미 계정이 있으신가요? <a class="au-link" href="{{loginHref}}">로그인</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="gf-ok" style="margin-top:0"><b>{{doneHead}}</b>{{doneText}}</div>
+<a class="au-btn or" href="/LivingLab.dc.html">랩 보드 보기</a>
+<a class="au-btn" href="/Account.dc.html">내 계정</a>
+</div>
+</sc-if>
+
+<sc-if value="{{showSigned}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="gf-ok" style="margin-top:0;background:#F3F5FF;border-color:#DDE2FF;color:#2B3256"><b style="color:#0B1030">이미 로그인되어 있습니다</b>다른 계정을 만들려면 먼저 로그아웃해 주세요.</div>
+<a class="au-btn" href="/Account.dc.html">내 계정</a>
+</div>
+</sc-if>
+
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const A = window.GAIFA_AUTH, API = window.GAIFA_API;
+    let next = '';
+    try { next = new URLSearchParams(location.search).get('next') || ''; } catch (e) {}
+    if (!/^[a-z0-9-]+\.html([?#][^\s]*)?$/i.test(next)) next = '';
+    const pick = (rows) => (rows || []).filter((m) => m.relation === 'member');
+    this.state = { members: pick(API && API.snapshot('members')), org: '', err: '', busy: false, done: null, next, signed: !!(A && A.loggedIn()) };
+    if (API) API.members().then((rows) => this.setState({ members: pick(rows) })).catch(() => {});
+    if (A) A.onChange(() => this.setState({ signed: A.loggedIn() && !this.state.done }));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !e.target || e.target.localName !== 'input') return;
+      const f = e.target.closest('[data-form]');
+      const b = f && f.querySelector('[data-primary]');
+      if (b) { e.preventDefault(); b.click(); }
+    });
+  }
+  match(name) {
+    const k = String(name || '').trim().replace(/\s+/g, '').toLowerCase().replace(/^(\(주\)|㈜|주식회사)/, '');
+    if (!k) return null;
+    return this.state.members.find((m) => [m.name, m.short_name, m.name_en].some((x) => x && String(x).replace(/\s+/g, '').toLowerCase().replace(/^(\(주\)|㈜|주식회사)/, '') === k)) || null;
+  }
+  signup(e) {
+    const A = window.GAIFA_AUTH, API = window.GAIFA_API;
+    if (!A || this.state.busy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    if (f.website) { this.setState({ done: { session: false, confirm: false } }); return; } /* 스팸 봇 */
+    if (!f.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email || '') || !f.org) { this.setState({ err: '이름, 올바른 이메일, 소속 회사명을 입력해 주세요.' }); return; }
+    if ((f.password || '').length < 8) { this.setState({ err: '비밀번호는 8자 이상으로 정해 주세요.' }); return; }
+    if (f.password !== f.password2) { this.setState({ err: '두 비밀번호가 서로 다릅니다.' }); return; }
+    if (f.consent !== true) { this.setState({ err: '개인정보 수집·이용에 동의해 주세요.' }); return; }
+    const m = this.match(f.org);
+    this.setState({ busy: true, err: '' });
+    A.signUp({ email: f.email, password: f.password, name: f.name, phone: f.phone, org_name: m ? m.name : f.org, member_id: m ? m.id : '', consent: true })
+      .then((r) => this.setState({ busy: false, done: r }))
+      .catch((er) => this.setState({ busy: false, err: A.errorText(er) }));
+  }
+  renderVals() {
+    const st = this.state;
+    const m = this.match(st.org);
+    const typed = String(st.org || '').trim().length >= 2;
+    const names = [];
+    st.members.forEach((x) => { if (x.name && names.indexOf(x.name) < 0) names.push(x.name); });
+    names.sort((a, b) => a.localeCompare(b, 'ko'));
+    const d = st.done;
+    return {
+      showForm: !d && !st.signed, showDone: !!d, showSigned: !d && st.signed,
+      memberNames: names,
+      orgMatched: !!m, matchedName: m ? m.name : '', orgUnknown: typed && !m,
+      typeOrg: (e) => this.setState({ org: e.target.value }),
+      hasErr: !!st.err, err: st.err,
+      contact: (window.GAIFA_API || {}).contact || 'kimin@misoinfo.co.kr',
+      btn: st.busy ? '가입하는 중…' : '가입 신청',
+      loginHref: '/Login.dc.html' + (st.next ? '?next=' + encodeURIComponent(st.next) : ''),
+      doneHead: d && d.confirm ? '가입 확인 메일을 보냈습니다' : '가입 신청을 받았습니다',
+      doneText: d && d.confirm ? '메일의 링크를 누르면 가입이 확인됩니다. 이후 사무국이 소속을 확인해 승인하면 랩 상세를 볼 수 있습니다.' : '사무국이 소속 회원사를 확인해 승인하면 랩 상세를 볼 수 있습니다. 승인 전에도 랩 이름과 진행 단계는 볼 수 있습니다.',
+      doSignup: (e) => this.signup(e)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -173,6 +173,7 @@ class Component extends DCLogic {
       cases: (API && API.snapshot('cases')) || []
     };
     this.loadLab();
+    if (window.GAIFA_AUTH) window.GAIFA_AUTH.onChange(() => this.loadLab());
   }
   loadLab() {
     const API = window.GAIFA_API;
@@ -192,13 +193,14 @@ class Component extends DCLogic {
       const i = t.indexOf(' · ');
       return i >= 0 ? t.slice(i + 3) : t;
     };
+    const isLocked = (p) => (window.GAIFA_API ? window.GAIFA_API.locked(p) : true);
     const tracks = (this.state.projects || []).filter((p) => p.kind === 'track').map((p) => ({
       no: trackNo(p.slug),
       title: trackTitle(p.title),
-      sub: p.subtitle || '',
+      sub: isLocked(p) ? '회원사 로그인 후 상세 내용을 볼 수 있습니다.' : (p.subtitle || ''),
       href: '/LabProject.dc.html?p=' + encodeURIComponent(p.slug || p.id),
       bd: p.slug === 'track-02' ? '#FF8A1F' : 'rgba(143,162,255,.2)',
-      layers: (p.layers_open || []).map((id) => ({ id, bg: COL[id] || '#8FA2FF' }))
+      layers: isLocked(p) ? [] : (p.layers_open || []).map((id) => ({ id, bg: COL[id] || '#8FA2FF' }))
     }));
     const labCases = (this.state.cases || []).filter((c) => c.source === 'lab').map((c) => ({
       area: c.area || '', company: c.company || '', title: c.title || '', detail: c.detail || '', metric: c.metric || '', hasMetric: !!c.metric

@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import PAGES  # noqa: E402
+from build import PAGES, ACCOUNT_PAGES  # noqa: E402
 
 MARK = '<div id="dc-root"><!--PRERENDER--></div>'
 
@@ -43,6 +43,9 @@ def main():
             path = ROOT / out
             if out in ('lab-project.html', 'lab-detail.html', 'news-post.html'):
                 print('건너뜀(주소의 질의로 내용이 정해지거나 이동 페이지):', out)
+                continue
+            if out in ACCOUNT_PAGES:
+                print('건너뜀(로그인 상태에 따라 내용이 바뀌는 페이지):', out)
                 continue
             text = path.read_text(encoding='utf-8')
             if MARK not in text:

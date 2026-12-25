@@ -33,7 +33,12 @@ PAGES = {
     'News': ('news.html', '소식', '협회 공지, 행사, 보도자료와 일정.'),
     'NewsPost': ('news-post.html', '소식', '협회 공지, 소식, 행사 안내'),
     'Privacy': ('privacy.html', '개인정보처리방침', '(사)글로벌AI풀스택협회 개인정보처리방침'),
+    'Login': ('login.html', '로그인', '회원사 계정으로 로그인하면 랩 상세 내용을 보고 참여 신청을 할 수 있습니다.'),
+    'Signup': ('signup.html', '회원가입', '회원사 임직원을 위한 사이트 계정. 사무국이 소속을 확인해 승인합니다.'),
+    'Account': ('account.html', '내 계정', '계정 상태와 랩 열람 권한, 비밀번호 변경.'),
 }
+# 로그인 상태에 따라 내용이 바뀌는 페이지: 사이트맵·사전 렌더링에서 뺍니다
+ACCOUNT_PAGES = {'login.html', 'signup.html', 'account.html'}
 COMPONENTS = ['SiteNav', 'SiteFooter']
 
 BLOBS = {
@@ -237,6 +242,7 @@ def build():
 <script src="assets/i18n-en.js"></script>
 <script src="assets/supabase-config.js"></script>
 <script src="assets/snapshot.js"></script>
+<script src="assets/gaifa-auth.js"></script>
 <script src="assets/gaifa-api.js"></script>
 <script src="assets/dc-lite.js"></script>
 <script src="assets/components.js"></script>
@@ -274,7 +280,7 @@ if (location.hash) {{ var t = document.getElementById(decodeURIComponent(locatio
 """, encoding='utf-8')
     print('생성: lab-detail.html')
 
-    skip_sitemap = {'lab-detail.html', 'lab-project.html', 'news-post.html'}
+    skip_sitemap = {'lab-detail.html', 'lab-project.html', 'news-post.html'} | ACCOUNT_PAGES
     urls = ''.join(
         f'  <url><loc>{SITE_URL}/{"" if o == "index.html" else o}</loc></url>\n'
         for o, _, _ in PAGES.values() if o not in skip_sitemap
@@ -301,7 +307,7 @@ if (location.hash) {{ var t = document.getElementById(decodeURIComponent(locatio
                 if pid:
                     urls += f'  <url><loc>{SITE_URL}/news-post.html?id={html.escape(str(pid), quote=True)}</loc></url>\n'
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
-    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /account.html\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
     print('생성: sitemap.xml, robots.txt')
 
 

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /account.html
 Sitemap: https://gaifa.or.kr/sitemap.xml

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>로그인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}input{font:inherit}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}
+.au-card{max-width:520px;margin:-36px auto 0;position:relative;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(15,23,70,.08);box-sizing:border-box}
+@media(max-width:560px){.au-card{padding:24px 20px;border-radius:20px}}
+.au-f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B1030}
+.au-btn{width:100%;padding:14px;border:none;border-radius:12px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:16px}
+.au-btn.or{background:#FF8A1F;color:#1A0C00}
+.au-link{color:#4F5BFF;font-weight:700;background:none;border:none;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.au-note{padding:14px 16px;border-radius:14px;background:#F3F5FF;border:1px solid #DDE2FF;font-size:15px;line-height:1.65;color:#2B3256}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="login" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:22px 0 76px">
+<div style="font-size:14px;color:#8FA2FF">홈 › 로그인</div>
+<div style="margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#8FA2FF">MEMBERS ONLY</div>
+<h1 style="margin:12px 0 0;font-size:clamp(32px,3.6vw,48px);line-height:1.2;font-weight:900;letter-spacing:-.02em">{{heading}}</h1>
+<p style="margin:14px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">회원사 임직원은 로그인하면 랩의 문제 정의·팀 구성·진행 기록을 볼 수 있고, 랩 참여 신청을 할 수 있습니다.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom:100px">
+<div class="au-card">
+
+<sc-if value="{{showLogin}}" hint-placeholder-val="{{ true }}">
+<div data-form="login" style="display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{hasInfo}}" hint-placeholder-val="{{ false }}"><div class="au-note">{{info}}</div></sc-if>
+<label class="au-f">이메일<input name="email" class="gf-in" type="email" autocomplete="username" placeholder="name@company.com"></label>
+<label class="au-f">비밀번호<input name="password" class="gf-in" type="password" autocomplete="current-password"></label>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert">{{err}}</div></sc-if>
+<button type="button" class="au-btn" data-primary="" onClick="{{doLogin}}">{{loginBtn}}</button>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:15px;color:#4A5275">
+<button type="button" class="au-link" onClick="{{toForgot}}">비밀번호를 잊으셨나요?</button>
+<span>계정이 없으신가요? <a class="au-link" href="{{signupHref}}">회원가입</a></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}">
+<div data-form="forgot" style="display:flex;flex-direction:column;gap:14px">
+<div style="font-weight:900;font-size:20px">비밀번호 찾기</div>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#4A5275">가입한 이메일을 넣으면 비밀번호를 새로 정하는 링크를 보내 드립니다.</p>
+<label class="au-f">이메일<input name="email" class="gf-in" type="email" autocomplete="username" placeholder="name@company.com"></label>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert">{{err}}<br><a href="mailto:{{contact}}">{{contact}}</a></div></sc-if>
+<sc-if value="{{forgotSent}}" hint-placeholder-val="{{ false }}"><div class="gf-ok" style="margin-top:0"><b>메일을 보냈습니다</b>메일의 링크를 눌러 새 비밀번호를 정해 주세요. 메일이 오지 않으면 스팸함을 확인하거나 사무국에 문의해 주세요.</div></sc-if>
+<button type="button" class="au-btn" data-primary="" onClick="{{doForgot}}">{{forgotBtn}}</button>
+<button type="button" class="au-link" onClick="{{toLogin}}" style="align-self:flex-start">← 로그인으로</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showReset}}" hint-placeholder-val="{{ false }}">
+<div data-form="reset" style="display:flex;flex-direction:column;gap:14px">
+<div style="font-weight:900;font-size:20px">새 비밀번호 정하기</div>
+<label class="au-f"><span>새 비밀번호 <small style="font-weight:500;color:#6B7393">8자 이상</small></span><input name="password" class="gf-in" type="password" autocomplete="new-password"></label>
+<label class="au-f">새 비밀번호 확인<input name="password2" class="gf-in" type="password" autocomplete="new-password"></label>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert">{{err}}</div></sc-if>
+<button type="button" class="au-btn" data-primary="" onClick="{{doReset}}">{{resetBtn}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="gf-ok" style="margin-top:0"><b>{{doneHead}}</b>{{doneText}}</div>
+<a class="au-btn" href="/Account.dc.html" style="text-align:center;box-sizing:border-box">내 계정</a>
+<a class="au-btn or" href="/LivingLab.dc.html" style="text-align:center;box-sizing:border-box">랩 보드 보기</a>
+</div>
+</sc-if>
+
+<sc-if value="{{showSigned}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="au-note"><span>이미 로그인되어 있습니다</span> · <b>{{who}}</b></div>
+<a class="au-btn" href="/Account.dc.html" style="text-align:center;box-sizing:border-box">내 계정</a>
+<button type="button" class="au-link" onClick="{{doLogout}}" style="align-self:center">로그아웃</button>
+</div>
+</sc-if>
+
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const A = window.GAIFA_AUTH;
+    let next = '';
+    try { next = new URLSearchParams(location.search).get('next') || ''; } catch (e) {}
+    /* 같은 사이트 안의 페이지로만 돌려보냅니다 */
+    if (!/^[a-z0-9-]+\.html([?#][^\s]*)?$/i.test(next)) next = '';
+    let mode = 'login', err = '', info = '';
+    if (A) {
+      err = A.hashError();
+      const t = A.takeHash();
+      if (t === 'recovery') mode = 'reset';
+      else if (t) mode = 'done-confirm';
+      else if (A.loggedIn()) mode = 'signed';
+    }
+    try { if (new URLSearchParams(location.search).get('need') === '1') info = '이 페이지는 로그인한 회원사만 볼 수 있습니다.'; } catch (e) {}
+    this.state = { mode, err, info, next, busy: false, forgotSent: false };
+    if (A) A.onChange(() => { if (this.state.mode === 'signed' && !A.loggedIn()) this.setState({ mode: 'login' }); else this.setState({}); });
+    /* 폼이 아니라서 Enter 키를 직접 연결합니다 */
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !e.target || e.target.localName !== 'input') return;
+      const f = e.target.closest('[data-form]');
+      const b = f && f.querySelector('[data-primary]');
+      if (b) { e.preventDefault(); b.click(); }
+    });
+  }
+  go() { location.href = this.state.next || 'account.html'; }
+  login(e) {
+    const A = window.GAIFA_AUTH, API = window.GAIFA_API;
+    if (!A || this.state.busy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email || '') || !f.password) { this.setState({ err: '이메일과 비밀번호를 입력해 주세요.' }); return; }
+    this.setState({ busy: true, err: '' });
+    A.signIn(f.email, f.password).then(() => this.go()).catch((er) => this.setState({ busy: false, err: A.errorText(er) }));
+  }
+  forgot(e) {
+    const A = window.GAIFA_AUTH, API = window.GAIFA_API;
+    if (!A || this.state.busy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email || '')) { this.setState({ err: '올바른 이메일 주소를 입력해 주세요.' }); return; }
+    this.setState({ busy: true, err: '' });
+    A.recover(f.email).then(() => this.setState({ busy: false, forgotSent: true })).catch((er) => this.setState({ busy: false, err: A.errorText(er) }));
+  }
+  reset(e) {
+    const A = window.GAIFA_AUTH, API = window.GAIFA_API;
+    if (!A || this.state.busy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    if ((f.password || '').length < 8) { this.setState({ err: '비밀번호는 8자 이상으로 정해 주세요.' }); return; }
+    if (f.password !== f.password2) { this.setState({ err: '두 비밀번호가 서로 다릅니다.' }); return; }
+    this.setState({ busy: true, err: '' });
+    A.updatePassword(f.password).then(() => this.setState({ busy: false, mode: 'done-reset' })).catch((er) => this.setState({ busy: false, err: A.errorText(er) }));
+  }
+  renderVals() {
+    const st = this.state, A = window.GAIFA_AUTH;
+    const u = A && A.user();
+    const p = A && A.cachedProfile();
+    const nx = st.next ? '?next=' + encodeURIComponent(st.next) : '';
+    return {
+      heading: st.mode === 'reset' ? '새 비밀번호' : st.mode === 'forgot' ? '비밀번호 찾기' : '로그인',
+      showLogin: st.mode === 'login', showForgot: st.mode === 'forgot', showReset: st.mode === 'reset',
+      showDone: st.mode === 'done-reset' || st.mode === 'done-confirm', showSigned: st.mode === 'signed',
+      doneHead: st.mode === 'done-reset' ? '비밀번호를 바꿨습니다' : '가입 확인이 끝났습니다',
+      doneText: st.mode === 'done-reset' ? '새 비밀번호로 로그인되어 있습니다.' : '사무국이 소속을 확인해 승인하면 랩 상세를 볼 수 있습니다.',
+      hasErr: !!st.err, err: st.err, hasInfo: !!st.info, info: st.info,
+      forgotSent: st.forgotSent,
+      who: (p && p.name) || (u && (u.name || u.email)) || '',
+      contact: (window.GAIFA_API || {}).contact || 'kimin@misoinfo.co.kr',
+      signupHref: '/Signup.dc.html' + nx,
+      loginBtn: st.busy ? '확인하는 중…' : '로그인',
+      forgotBtn: st.busy ? '보내는 중…' : '재설정 메일 받기',
+      resetBtn: st.busy ? '바꾸는 중…' : '비밀번호 바꾸기',
+      doLogin: (e) => this.login(e),
+      doForgot: (e) => this.forgot(e),
+      doReset: (e) => this.reset(e),
+      toForgot: () => this.setState({ mode: 'forgot', err: '', forgotSent: false }),
+      toLogin: () => this.setState({ mode: 'login', err: '' }),
+      doLogout: () => { if (A) A.signOut(); this.setState({ mode: 'login' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

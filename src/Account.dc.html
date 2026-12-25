@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>내 계정</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}input{font:inherit}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
+.dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}
+.au-card{max-width:620px;margin:-36px auto 0;position:relative;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(15,23,70,.08);box-sizing:border-box;display:flex;flex-direction:column;gap:22px}
+@media(max-width:560px){.au-card{padding:24px 20px;border-radius:20px}}
+.au-f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B1030}
+.au-f small{font-weight:500;color:#6B7393;font-size:14px}
+.au-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.au-btn{padding:13px 18px;border:none;border-radius:12px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px;text-align:center;box-sizing:border-box;display:inline-block}
+.au-btn.or{background:#FF8A1F;color:#1A0C00}
+.au-btn.ghost{background:#FFFFFF;color:#0B1030;border:1px solid #D5D9EA}
+.au-dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0;font-size:15px;line-height:1.5}
+.au-dl dt{color:#6B7393;font-weight:700}.au-dl dd{margin:0;color:#0B1030;font-weight:600;word-break:break-all}
+.au-st{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:800}
+.au-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.au-sec{border-top:1px solid #EEF0F5;padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.au-sec h2{margin:0;font-size:18px;font-weight:900}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
+
+<section style="position:relative;background:#070B24;color:#FFFFFF;overflow:hidden">
+<div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
+<div class="wrap" style="position:relative">
+<dc-import name="SiteNav" active="login" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
+<div style="padding:22px 0 76px">
+<div style="font-size:14px;color:#8FA2FF">홈 › 내 계정</div>
+<div style="margin-top:20px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#8FA2FF">MY ACCOUNT</div>
+<h1 style="margin:12px 0 0;font-size:clamp(32px,3.6vw,48px);line-height:1.2;font-weight:900;letter-spacing:-.02em">내 계정</h1>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom:100px">
+<div class="au-card">
+
+<sc-if value="{{guest}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:17px;line-height:1.7;color:#2B3256">로그인하면 계정 상태와 랩 열람 권한을 확인할 수 있습니다.</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="au-btn" href="/Login.dc.html?next=account.html">로그인</a><a class="au-btn ghost" href="/Signup.dc.html">회원가입</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div style="color:#6B7393">계정 정보를 불러오는 중입니다…</div></sc-if>
+
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<div style="font-size:22px;font-weight:900">{{name}}</div>
+<span class="au-st" style="background:{{stBg}};color:{{stInk}}">{{stLabel}}</span>
+</div>
+<div style="padding:14px 16px;border-radius:14px;background:{{stBg}};font-size:15px;line-height:1.7;color:#2B3256">{{stText}}</div>
+<dl class="au-dl">
+<dt>이메일</dt><dd>{{email}}</dd>
+<dt>소속</dt><dd>{{org}}</dd>
+<dt>연락처</dt><dd>{{phone}}</dd>
+<dt>가입일</dt><dd>{{joined}}</dd>
+</dl>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-if value="{{canLabs}}" hint-placeholder-val="{{ true }}"><a class="au-btn or" href="/LivingLab.dc.html">랩 보드 보기</a></sc-if>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}"><a class="au-btn" href="admin.html">관리자 화면</a></sc-if>
+<button type="button" class="au-btn ghost" onClick="{{doLogout}}">로그아웃</button>
+</div>
+</div>
+
+<div class="au-sec" data-form="pw">
+<h2>비밀번호 변경</h2>
+<div class="au-two">
+<label class="au-f"><span>새 비밀번호 <small>8자 이상</small></span><input name="password" class="gf-in" type="password" autocomplete="new-password"></label>
+<label class="au-f">새 비밀번호 확인<input name="password2" class="gf-in" type="password" autocomplete="new-password"></label>
+</div>
+<sc-if value="{{pwHasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert" style="margin-top:0">{{pwErr}}</div></sc-if>
+<sc-if value="{{pwDone}}" hint-placeholder-val="{{ false }}"><div class="gf-ok" style="margin-top:0;padding:14px">비밀번호를 바꿨습니다.</div></sc-if>
+<button type="button" class="au-btn" data-primary="" onClick="{{doPw}}" style="align-self:flex-start">{{pwBtn}}</button>
+</div>
+
+<div class="au-sec">
+<h2>정보 변경 · 탈퇴</h2>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#4A5275">이름·연락처·소속을 바꾸거나 탈퇴(계정 삭제)하려면 사무국 이메일로 요청해 주세요.</p>
+<a href="mailto:{{contact}}" style="align-self:flex-start;color:#4F5BFF;font-weight:700">{{contact}}</a>
+</div>
+</sc-if>
+
+</div>
+</section>
+<dc-import name="SiteFooter" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const A = window.GAIFA_AUTH;
+    this.state = { p: null, loaded: false, pwErr: '', pwDone: false, busy: false };
+    const load = () => {
+      if (!A || !A.loggedIn()) { this.setState({ p: null, loaded: true }); return; }
+      A.profile(true).then((p) => this.setState({ p, loaded: true }));
+    };
+    load();
+    if (A) A.onChange(load);
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !e.target || e.target.localName !== 'input') return;
+      const f = e.target.closest('[data-form]');
+      const b = f && f.querySelector('[data-primary]');
+      if (b) { e.preventDefault(); b.click(); }
+    });
+  }
+  changePw(e) {
+    const A = window.GAIFA_AUTH, API = window.GAIFA_API;
+    if (!A || this.state.busy) return;
+    const box = e.target.closest('[data-form]');
+    const f = API.collect(box);
+    if ((f.password || '').length < 8) { this.setState({ pwErr: '비밀번호는 8자 이상으로 정해 주세요.', pwDone: false }); return; }
+    if (f.password !== f.password2) { this.setState({ pwErr: '두 비밀번호가 서로 다릅니다.', pwDone: false }); return; }
+    this.setState({ busy: true, pwErr: '' });
+    A.updatePassword(f.password).then(() => {
+      box.querySelectorAll('input').forEach((i) => { i.value = ''; });
+      this.setState({ busy: false, pwDone: true });
+    }).catch((er) => this.setState({ busy: false, pwErr: A.errorText(er) }));
+  }
+  renderVals() {
+    const A = window.GAIFA_AUTH, st = this.state;
+    const logged = !!(A && A.loggedIn());
+    const u = (A && A.user()) || {};
+    const p = st.p || {};
+    const acc = A ? A.access(st.p) : 'guest';
+    const labs = Array.isArray(p.lab_ids) ? p.lab_ids.length : 0;
+    const S = {
+      admin: ['관리자', '#EEF0FF', '#3A44C9', '사무국 관리자 계정입니다. 모든 랩의 상세를 볼 수 있습니다.'],
+      member: ['승인됨 · 회원사', '#ECFBF7', '#0D7D70', '랩 상세 내용을 보고, 랩 참여 신청을 할 수 있습니다.'],
+      approved: labs ? ['승인됨 · 일부 랩', '#ECFBF7', '#0D7D70', '사무국이 허용한 랩 ' + labs + '개의 상세 내용을 볼 수 있습니다.'] : ['승인됨', '#FFF7EC', '#8A4B06', '소속 회원사가 확인되지 않아 랩 상세를 볼 수 없습니다. 사무국에 문의해 주세요.'],
+      pending: ['승인 대기', '#FFF7EC', '#B4600B', '사무국이 소속 회원사를 확인하고 있습니다. 승인되면 랩 상세 내용을 볼 수 있습니다.'],
+      rejected: ['승인되지 않음', '#FFF1EC', '#9A2B0B', '가입이 승인되지 않았습니다. 궁금한 점은 사무국에 문의해 주세요.'],
+      suspended: ['이용 정지', '#FFF1EC', '#9A2B0B', '이용이 정지된 계정입니다. 사무국에 문의해 주세요.']
+    };
+    const s = S[acc] || S.pending;
+    const org = p.member_name || p.requested_member_name || p.org_name || '';
+    const d = p.created_at ? new Date(p.created_at) : null;
+    return {
+      guest: st.loaded && !logged, loading: logged && !st.loaded, ready: logged && st.loaded,
+      name: p.name || u.name || u.email || '',
+      email: p.email || u.email || '',
+      org: org ? org + (p.member_name ? '' : p.requested_member_name ? ' (확인 중)' : '') : '—',
+      phone: p.phone || '—',
+      joined: d && !isNaN(d) ? d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') : '—',
+      stLabel: s[0], stBg: s[1], stInk: s[2], stText: s[3],
+      canLabs: acc === 'member' || acc === 'admin' || (acc === 'approved' && labs > 0),
+      isAdmin: acc === 'admin',
+      contact: (window.GAIFA_API || {}).contact || 'kimin@misoinfo.co.kr',
+      pwHasErr: !!st.pwErr, pwErr: st.pwErr, pwDone: st.pwDone,
+      pwBtn: st.busy ? '바꾸는 중…' : '비밀번호 바꾸기',
+      doPw: (e) => this.changePw(e),
+      doLogout: () => { if (A) A.signOut(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

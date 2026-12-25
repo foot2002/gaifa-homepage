@@ -384,6 +384,8 @@ class Component extends DCLogic {
     };
     this.loadMembers();
     this.loadLab();
+    /* 회원사로 로그인하면 트랙의 모집 계층까지 다시 받아 그립니다 */
+    if (window.GAIFA_AUTH) window.GAIFA_AUTH.onChange(() => this.loadLab());
   }
   loadMembers() {
     const API = window.GAIFA_API;
@@ -436,11 +438,12 @@ class Component extends DCLogic {
       const i = t.indexOf(' · ');
       return i >= 0 ? t.slice(i + 3) : t;
     };
+    const isLocked = (p) => (window.GAIFA_API ? window.GAIFA_API.locked(p) : true);
     const tracks = (this.state.projects || []).filter((p) => p.kind === 'track').map((p) => ({
       no: trackNo(p.slug),
       title: trackTitle(p.title),
-      goal: p.subtitle || '',
-      rows: trackRows(p.layers_open || [], p.team || {}),
+      goal: isLocked(p) ? '회원사 로그인 후 상세 내용을 볼 수 있습니다.' : (p.subtitle || ''),
+      rows: isLocked(p) ? [] : trackRows(p.layers_open || [], p.team || {}),
       href: '/LabProject.dc.html?p=' + encodeURIComponent(p.slug || p.id)
     }));
     const ICO = { '의료 진단': 'M12 5v14M5 12h14', '해외 의료': 'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c2.4 2.6 3.6 5.8 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.8-3.6-9s1.2-6.4 3.6-9z', '공공 · 국방': 'M12 3l8 3v6c0 4.5-3.2 7.2-8 9-4.8-1.8-8-4.5-8-9V6z', '수의 진단': 'M12 5v14M5 12h14', '제조': 'M3 20V10l6 3V10l6 3V6l6 3v11z', 'AI 모델': 'M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z', '대화형 AI': 'M5 6h14v9H8l-3 3z', 'AI 인프라': 'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z', '피지컬 AI': 'M9 11h6v7H9zM12 11V8M8 8h8' };

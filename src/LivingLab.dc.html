@@ -33,7 +33,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div>
 <div style="font-size:14px;color:#8FA2FF">홈 › 리빙랩 › 랩 보드</div>
 <h1 style="margin:8px 0 0;font-size:clamp(34px,3.6vw,50px);line-height:1.2;font-weight:900">랩 보드</h1>
-<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 랩을 계층별 회원사가 팀을 꾸려 실증합니다. 단계와 성과는 모두 공개됩니다.</p>
+<p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:640px">수요기관이 올린 랩을 계층별 회원사가 팀을 꾸려 실증합니다. 랩 이름과 진행 단계는 누구나, 상세 내용은 회원사가 볼 수 있습니다.</p>
 </div>
 <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(255,138,31,.12);border:1px solid rgba(255,138,31,.4);font-size:15px;font-weight:700;color:#FFC48A"><span class="pulse" style="width:9px;height:9px;border-radius:50%;background:#FF8A1F"></span>첫 실증 랩을 모집하고 있습니다</div>
 </div>
@@ -53,15 +53,19 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div></nav>
 
 <section class="wrap" style="padding-top:28px">
+<sc-if value="{{gate}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding:16px 18px;border-radius:18px;background:#FFF7EC;border:1px solid #FFD9AE">
+<div style="display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 420px;color:#B4600B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><div style="min-width:0"><div style="font-weight:900;font-size:16px;color:#0B1030">{{gateHead}}</div><div style="margin-top:4px;font-size:15px;line-height:1.6;color:#6B4A1E">{{gateText}}</div></div></div>
+<sc-if value="{{gateGuest}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="{{loginHref}}" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px">로그인</a><a href="/Signup.dc.html" style="padding:10px 16px;border-radius:10px;background:#FFFFFF;border:1px solid #E3C9A6;color:#0B1030;font-weight:700;font-size:15px">회원가입</a></div></sc-if>
+</div></sc-if>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:16px 18px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span style="font-size:14px;font-weight:700;color:#6B7393;margin-right:4px">산업</span>
 <sc-for list="{{inds}}" as="i" hint-placeholder-count="6"><button type="button" onClick="{{i.pick}}" style="padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;border:1.5px solid {{i.bd}};background:{{i.bg}};color:{{i.ink}}">{{i.label}}</button></sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<sc-if value="{{showLay}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span style="font-size:14px;font-weight:700;color:#6B7393;margin-right:4px">모집 중인 계층</span>
 <sc-for list="{{lays}}" as="l" hint-placeholder-count="5"><button type="button" onClick="{{l.pick}}" style="padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700;font-family:'Space Grotesk',sans-serif;border:1.5px solid {{l.color}};background:{{l.bg}};color:{{l.ink}}">{{l.id}}</button></sc-for>
-</div>
+</div></sc-if>
 <button type="button" onClick="{{toggleEx}}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid #E3E6F2;background:#F6F7FB;font-size:14px;font-weight:700;color:#2B3256"><span style="width:34px;height:20px;border-radius:999px;background:{{exTrack}};position:relative;display:inline-block"><span style="position:absolute;top:2px;left:{{exKnob}}px;width:16px;height:16px;border-radius:50%;background:#FFFFFF"></span></span>예시 카드 보기</button>
 </div>
 
@@ -75,10 +79,11 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <a href="{{k.href}}" class="lift" style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:16px;padding:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">{{k.ind}}</span><span style="font-size:13px;font-weight:700;color:{{k.flagColor}}">{{k.flag}}</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">{{k.title}}</div>
-<div style="font-size:14px;color:#6B7393">{{k.org}}</div>
+<sc-if value="{{k.locked}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6F7FB;border:1px dashed #D5D9EA;font-size:14px;font-weight:700;color:#6B7393"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>상세 내용은 회원사 전용</div></sc-if>
+<sc-if value="{{k.full}}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:#6B7393">{{k.org}}</div>
 <div style="display:flex;flex-direction:column;gap:3px">
 <sc-for list="{{k.slots}}" as="s" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:{{s.bg}};border:1.5px {{s.line}} {{s.bd}};color:{{s.ink}}"><span>{{s.lbl}}</span><span>{{s.state}}</span></div></sc-for>
-</div>
+</div></sc-if>
 <sc-if value="{{k.hasProg}}" hint-placeholder-val="{{ false }}"><div><div style="display:flex;justify-content:space-between;font-size:13px;color:#6B7393;margin-bottom:5px"><span>진행</span><span>{{k.progLabel}}</span></div><div style="height:6px;border-radius:3px;background:#ECEEF6;overflow:hidden"><div class="grow" style="height:100%;width:{{k.prog}}%;background:#3B9EFF;border-radius:3px"></div></div></div></sc-if>
 <div style="font-size:14px;font-weight:700;color:{{k.footColor}}">{{k.foot}}</div>
 </a>
@@ -110,7 +115,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <h2 style="margin:10px 0 18px;font-size:24px;font-weight:900">운영 기준</h2>
 <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6">
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">누가 올리나</b><span style="color:#4A5275">회원이 아니어도 공공기관·기업 누구나 무료</span></div>
-<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 공개. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
+<div style="display:flex;gap:12px"><b style="flex:0 0 120px">언제 보이나</b><span style="color:#4A5275">사무국 확인 후 보드에 게시. 랩 이름·단계는 누구나, 상세 내용은 회원사만 봅니다. 기업 비밀은 기관명 비공개 또는 비공개</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">팀은 누가 정하나</b><span style="color:#4A5275">회원사가 계층별로 신청, 수요기관과 사무국이 함께 선정</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">결과 확인</b><span style="color:#4A5275">기술심의위원회. 구성 전에는 사무국 기술사업부와 외부 전문가</span></div>
 <div style="display:flex;gap:12px"><b style="flex:0 0 120px">비용</b><span style="color:#4A5275">등록·매칭 무료. 실증 비용은 랩마다 분담 방식을 정함</span></div>
@@ -127,8 +132,16 @@ class Component extends DCLogic {
     super(props);
     const API = window.GAIFA_API;
     /* 트랙·랩은 DB(lab_projects)에서: 처음엔 스냅숏으로 그리고, 최신 데이터를 받으면 바꿉니다. 실패하면 스냅숏 유지 */
-    this.state = { ind: '전체', lay: '', ex: true, db: (API && API.snapshot('lab_projects')) || [] };
-    if (API) API.projects().then((rows) => this.setState({ db: rows || [] })).catch(() => {});
+    /* 비회원은 이름·단계·산업만 받고(locked), 회원사로 로그인하면 상세까지 받습니다 */
+    const A = window.GAIFA_AUTH;
+    this.state = { ind: '전체', lay: '', ex: true, db: (API && API.snapshot('lab_projects')) || [], acc: A && A.loggedIn() ? 'loading' : 'guest' };
+    const load = () => {
+      if (API) API.projects().then((rows) => this.setState({ db: rows || [] })).catch(() => {});
+      if (A && A.loggedIn()) A.profile().then((p) => this.setState({ acc: A.access(p) }));
+      else this.setState({ acc: 'guest' });
+    };
+    load();
+    if (A) A.onChange(load);
   }
   renderVals() {
     const COL = { L1: '#8B5CF6', L2: '#4F5BFF', L3: '#3B9EFF', L4: '#19C6B0', L5: '#FF8A1F' };
@@ -139,19 +152,21 @@ class Component extends DCLogic {
         ? { lbl: NM[id], state: '모집', bg: COL[id] + '14', bd: COL[id], line: 'dashed', ink: COL[id] }
         : { lbl: NM[id], state: '—', bg: 'transparent', bd: '#E3E6F2', line: 'dashed', ink: '#B4B9D0' });
     const all = [
-      { stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true, href: '/LabIntro.dc.html#how' },
-      { stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주', href: '/LabIntro.dc.html#how' },
-      { stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true, href: '/LabIntro.dc.html#how' }
+      { locked: false, full: true, stage: 1, ind: '공공', title: '[예시] 민원 문서 자동 분류', org: '[기관명 비공개]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '성공 기준 합의 중', footColor: '#4F5BFF', ex: true, href: '/LabIntro.dc.html#how' },
+      { locked: false, full: true, stage: 2, ind: '제조', title: '[예시] 제조 라인 비전 품질검사', org: '[수요기관명]', open: [], filled: ['L1', 'L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '현장 실증 중', footColor: '#1F63B3', ex: true, prog: 60, progLabel: '6 / 10주', href: '/LabIntro.dc.html#how' },
+      { locked: false, full: true, stage: 4, ind: '의료', title: '[예시] 병원 진료기록 디지털화', org: '[수요기관명]', open: [], filled: ['L3', 'L4', 'L5'], flag: '예시', flagColor: '#8A90AE', foot: '✓ 연동 실적 인증 · 성과 리포트 공개', footColor: '#0D7D70', ex: true, href: '/LabIntro.dc.html#how' }
     ];
     const FOOT = ['', '실증 설계 중', '현장 실증 중', '검증·인증 중', '✓ 성과 공개', '확산 중'];
     const FOOTC = ['#E06F0A', '#4F5BFF', '#1F63B3', '#0D7D70', '#0D7D70', '#B07A0E'];
+    const API = window.GAIFA_API;
     const dbCards = (this.state.db || []).map((r) => {
       const st = Math.min(6, Math.max(1, r.stage || 1)) - 1;
-      const open = r.layers_open || [];
+      const lk = API ? API.locked(r) : true;
+      const open = lk ? [] : (r.layers_open || []);
       const track = r.kind === 'track';
-      return { stage: st, ind: r.industry || '기타', title: r.title, org: r.org_display || '[기관명 비공개]', open, filled: Object.keys(r.team || {}),
-        flag: st === 0 ? 'LIVE' : 'NEW', flagColor: st === 0 ? '#E06F0A' : '#4F5BFF',
-        foot: st === 0 ? (track ? '이 트랙에 랩 제안 →' : open.length ? '계층 ' + open.length + '개 모집 중 · 참여 신청 →' : '팀 구성 중') : FOOT[st], footColor: FOOTC[st], ex: false,
+      return { stage: st, ind: r.industry || '기타', title: r.title, org: r.org_display || '[기관명 비공개]', open, filled: lk ? [] : Object.keys(r.team || {}),
+        flag: st === 0 ? 'LIVE' : 'NEW', flagColor: st === 0 ? '#E06F0A' : '#4F5BFF', locked: lk, full: !lk,
+        foot: st === 0 ? (track ? '이 트랙에 랩 제안 →' : lk ? '팀 모집 중' : open.length ? '계층 ' + open.length + '개 모집 중 · 참여 신청 →' : '팀 구성 중') : FOOT[st], footColor: FOOTC[st], ex: false,
         href: '/LabProject.dc.html?p=' + encodeURIComponent(r.slug || r.id) };
     });
     all.unshift(...dbCards);
@@ -166,7 +181,18 @@ class Component extends DCLogic {
     dbCards.forEach((k) => { if (!IND.includes(k.ind)) IND.push(k.ind); });
     const inds = IND.map((x) => ({ label: x, bg: x === ind ? '#070B24' : '#FFFFFF', bd: x === ind ? '#070B24' : '#E3E6F2', ink: x === ind ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ ind: x }) }));
     const lays = ['L1', 'L2', 'L3', 'L4', 'L5'].map((id) => ({ id, color: COL[id], bg: lay === id ? COL[id] : '#FFFFFF', ink: lay === id ? '#FFFFFF' : COL[id], pick: () => this.setState({ lay: lay === id ? '' : id }) }));
+    const acc = this.state.acc;
+    const anyLocked = dbCards.some((k) => k.locked);
+    const GATE = {
+      guest: ['상세 내용은 회원사 전용입니다', '랩 이름과 진행 단계는 누구나 볼 수 있습니다. 문제 정의·팀 구성·진행 기록은 승인된 회원사 계정으로 로그인하면 보입니다.'],
+      pending: ['가입 승인을 기다리고 있습니다', '사무국이 소속 회원사를 확인해 승인하면 상세 내용이 보입니다.'],
+      other: ['상세 내용은 회원사 전용입니다', '소속 회원사가 확인된 계정만 상세 내용을 볼 수 있습니다. 궁금한 점은 사무국에 문의해 주세요.']
+    };
+    const g = GATE[acc] || GATE.other;
     return {
+      gate: anyLocked && acc !== 'loading', gateGuest: acc === 'guest', gateHead: g[0], gateText: g[1],
+      loginHref: '/Login.dc.html?next=' + encodeURIComponent('lab-board.html'),
+      showLay: dbCards.some((k) => !k.locked),
       cols, inds, lays,
       toggleEx: () => this.setState({ ex: !ex }),
       exTrack: ex ? '#4F5BFF' : '#C9CEEA', exKnob: ex ? 16 : 2
