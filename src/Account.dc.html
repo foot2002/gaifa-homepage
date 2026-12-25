@@ -26,6 +26,11 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 .au-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .au-sec{border-top:1px solid #EEF0F5;padding-top:20px;display:flex;flex-direction:column;gap:12px}
 .au-sec h2{margin:0;font-size:18px;font-weight:900}
+.au-chip{padding:9px 13px;border-radius:10px;font-size:14px;font-weight:700;border:1.5px solid #E3E6F2;background:#FFFFFF;color:#2B3256}
+.au-chip.on{border-color:#070B24;background:#070B24;color:#FFFFFF}
+.au-chk{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:10px;background:#F1F3FA;font-size:14px;font-weight:700;color:#2B3256;cursor:pointer}
+.au-hint{font-size:14px;line-height:1.6;font-weight:500;padding:10px 12px;border-radius:10px}
+.au-hint.ok{background:#ECFBF7;color:#0D5C52}.au-hint.warn{background:#FFF7EC;color:#8A4B06}
 </style>
 </helmet>
 <div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
@@ -74,6 +79,42 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div>
 </div>
 
+<sc-if value="{{canApply}}" hint-placeholder-val="{{ false }}">
+<div class="au-sec" id="apply">
+<h2>회원사 가입 신청</h2>
+<sc-if value="{{appOpen}}" hint-placeholder-val="{{ false }}"><div class="au-hint ok"><b>{{appOrg}}</b> 가입 신청을 사무국이 검토하고 있습니다 · 신청일 {{appDate}}<br>승인되면 이 계정이 바로 회원사 계정이 됩니다.</div></sc-if>
+<sc-if value="{{appRejected}}" hint-placeholder-val="{{ false }}"><div class="au-hint warn">지난 가입 신청({{appOrg}})은 승인되지 않았습니다. 궁금한 점은 사무국에 문의하거나 다시 신청해 주세요.</div></sc-if>
+<sc-if value="{{appForm}}" hint-placeholder-val="{{ false }}">
+<div data-form="apply" style="display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:15px;line-height:1.7;color:#4A5275">회사(또는 개인)가 협회에 가입하려면 신청해 주세요. 이름·이메일은 계정 정보를 그대로 씁니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="{{kCompany}}" onClick="{{pickCompany}}">기업으로 가입</button><button type="button" class="{{kPerson}}" onClick="{{pickPerson}}">개인으로 가입</button></div>
+<label class="au-f"><span>{{orgLabel}} <small>{{orgHelp}}</small></span><input name="org" class="gf-in" type="text" maxlength="120" value="{{orgValue}}" placeholder="{{orgPh}}"></label>
+<div class="au-f">희망 등급</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px"><sc-for list="{{grades}}" as="g" hint-placeholder-count="6"><button type="button" class="{{g.cls}}" onClick="{{g.pick}}">{{g.label}}</button></sc-for></div>
+<div style="padding:12px 14px;border-radius:12px;background:#F6F7FB;font-size:15px;display:flex;justify-content:space-between;gap:10px"><span>예상 연회비</span><b>{{fee}}</b></div>
+<div class="au-f">관심 계층 <small style="margin-top:-4px">여러 개 고를 수 있습니다</small></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px"><sc-for list="{{layerOpts}}" as="l" hint-placeholder-count="5"><label class="au-chk"><input type="checkbox" name="layers" value="{{l.id}}">{{l.label}}</label></sc-for></div>
+<label class="au-f"><span>문의 내용 <small>선택 사항</small></span><textarea name="message" class="gf-in" rows="3" maxlength="1500" placeholder="참여하고 싶은 트랙, 궁금한 점" style="resize:vertical"></textarea></label>
+<label class="gf-consent" style="margin-top:0"><input name="consent" data-bool="" type="checkbox"><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b><small>수집 항목: 회사명, 이름, 이메일, 연락처, 신청 내용 · 목적: 회원사 가입 심사와 안내 · 보유 기간: 처리 완료 후 1년</small></span></label>
+<sc-if value="{{apHasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert" style="margin-top:0">{{apErr}}</div></sc-if>
+<button type="button" class="au-btn or" data-primary="" onClick="{{doApply}}" style="align-self:flex-start">{{apBtn}}</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{canLink}}" hint-placeholder-val="{{ false }}">
+<div class="au-sec" data-form="link">
+<h2>회원사 임직원이신가요?</h2>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#4A5275">회사가 이미 회원사라면 소속 확인을 요청하세요. 사무국이 확인하면 랩 상세를 볼 수 있습니다.</p>
+<label class="au-f"><span>소속 회원사 <small>입력하면 회원사 목록에서 찾아 드립니다</small></span><input name="org" class="gf-in" type="text" list="gaifa-member-list2" maxlength="120" placeholder="회사명" onChange="{{typeLink}}"></label>
+<datalist id="gaifa-member-list2"><sc-for list="{{memberNames}}" as="m" hint-placeholder-count="3"><option value="{{m}}"></option></sc-for></datalist>
+<sc-if value="{{linkUnknown}}" hint-placeholder-val="{{ false }}"><div class="au-hint warn">회원사 목록에 없는 이름입니다. 회사가 협회에 가입하려면 위에서 회원사 가입을 신청해 주세요.</div></sc-if>
+<sc-if value="{{lkHasErr}}" hint-placeholder-val="{{ false }}"><div class="gf-err" role="alert" style="margin-top:0">{{lkErr}}</div></sc-if>
+<button type="button" class="au-btn" onClick="{{doLink}}" style="align-self:flex-start">{{lkBtn}}</button>
+</div>
+</sc-if>
+</sc-if>
+
 <div class="au-sec" data-form="pw">
 <h2>비밀번호 변경</h2>
 <div class="au-two">
@@ -102,11 +143,20 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const A = window.GAIFA_AUTH;
-    this.state = { p: null, loaded: false, pwErr: '', pwDone: false, busy: false };
+    const API = window.GAIFA_API;
+    const pick = (rows) => (rows || []).filter((m) => m.relation === 'member');
+    this.state = { p: null, loaded: false, pwErr: '', pwDone: false, busy: false, apps: [], kind: 'company', grade: '정회원사', apErr: '', lkErr: '', link: '', members: pick(API && API.snapshot('members')), scrolled: false };
+    if (API) API.members().then((rows) => this.setState({ members: pick(rows) })).catch(() => {});
     const load = () => {
-      if (!A || !A.loggedIn()) { this.setState({ p: null, loaded: true }); return; }
-      A.profile(true).then((p) => this.setState({ p, loaded: true }));
+      if (!A || !A.loggedIn()) { this.setState({ p: null, loaded: true, apps: [] }); return; }
+      A.profile(true).then((p) => {
+        this.setState({ p, loaded: true });
+        if (API && p && !p.is_member && !p.is_admin) API.rpc('my_applications').then((apps) => this.setState({ apps: apps || [] })).catch(() => {});
+        /* 회원사 페이지에서 ‘내 계정에서 신청하기’로 오면 신청 칸으로 */
+        if (location.hash === '#apply' && !this.state.scrolled) setTimeout(() => { const el = document.getElementById('apply'); if (el) { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); this.setState({ scrolled: true }); } }, 120);
+      });
     };
+    this.reload = load;
     load();
     if (A) A.onChange(load);
     document.addEventListener('keydown', (e) => {
@@ -129,6 +179,33 @@ class Component extends DCLogic {
       this.setState({ busy: false, pwDone: true });
     }).catch((er) => this.setState({ busy: false, pwErr: A.errorText(er) }));
   }
+  match(name) {
+    const n = (x) => String(x || '').replace(/\s+/g, '').toLowerCase().replace(/^(\(주\)|㈜|주식회사)/, '');
+    const k = n(name);
+    if (!k) return null;
+    return this.state.members.find((m) => [m.name, m.short_name, m.name_en].some((x) => x && n(x) === k)) || null;
+  }
+  apply(e) {
+    const API = window.GAIFA_API, st = this.state, p = st.p || {};
+    if (!API || st.busy) return;
+    const f = API.collect(e.target.closest('[data-form]'));
+    if (st.kind === 'company' && !f.org) { this.setState({ apErr: '가입할 회사명을 입력해 주세요.' }); return; }
+    if (f.consent !== true) { this.setState({ apErr: '개인정보 수집·이용에 동의해 주세요.' }); return; }
+    this.setState({ busy: true, apErr: '' });
+    API.submit('membership', { org: f.org || p.name, name: p.name, email: p.email, phone: p.phone, consent: true, title: st.grade + ' 가입 신청',
+      data: { type: st.kind === 'person' ? 'individual' : 'company', grade: st.grade, layers: f.layers || [], message: f.message || '' } })
+      .then(() => { this.setState({ busy: false }); this.reload(); })
+      .catch((er) => this.setState({ busy: false, apErr: API.errorText(er) }));
+  }
+  requestLink() {
+    const API = window.GAIFA_API, A = window.GAIFA_AUTH, st = this.state;
+    if (!API || st.busy) return;
+    const m = this.match(st.link);
+    if (!m) { this.setState({ lkErr: '회원사 목록에서 회사를 찾지 못했습니다. 회사명을 확인해 주세요.' }); return; }
+    this.setState({ busy: true, lkErr: '' });
+    API.rpc('request_member_link', { mid: m.id }).then(() => { this.setState({ busy: false }); this.reload(); if (A) A.profile(true); })
+      .catch(() => this.setState({ busy: false, lkErr: '요청하지 못했습니다. 잠시 뒤 다시 시도하거나 사무국에 문의해 주세요.' }));
+  }
   renderVals() {
     const A = window.GAIFA_AUTH, st = this.state;
     const logged = !!(A && A.loggedIn());
@@ -139,12 +216,26 @@ class Component extends DCLogic {
     const S = {
       admin: ['관리자', '#EEF0FF', '#3A44C9', '사무국 관리자 계정입니다. 모든 랩의 상세를 볼 수 있습니다.'],
       member: ['승인됨 · 회원사', '#ECFBF7', '#0D7D70', '랩 상세 내용을 보고, 랩 참여 신청을 할 수 있습니다.'],
-      approved: labs ? ['승인됨 · 일부 랩', '#ECFBF7', '#0D7D70', '사무국이 허용한 랩 ' + labs + '개의 상세 내용을 볼 수 있습니다.'] : ['승인됨', '#FFF7EC', '#8A4B06', '소속 회원사가 확인되지 않아 랩 상세를 볼 수 없습니다. 사무국에 문의해 주세요.'],
-      pending: ['승인 대기', '#FFF7EC', '#B4600B', '사무국이 소속 회원사를 확인하고 있습니다. 승인되면 랩 상세 내용을 볼 수 있습니다.'],
+      approved: labs ? ['승인됨 · 일부 랩', '#ECFBF7', '#0D7D70', '사무국이 허용한 랩 ' + labs + '개의 상세 내용을 볼 수 있습니다.']
+        : p.requested_member_name ? ['일반 회원 · 소속 확인 중', '#FFF7EC', '#B4600B', '‘' + p.requested_member_name + '’ 소속 확인을 요청했습니다. 사무국이 확인하면 랩 상세 내용을 볼 수 있습니다.']
+        : ['일반 회원', '#F3F5FF', '#3A44C9', '공개된 소식과 랩 이름·단계를 볼 수 있습니다. 랩 상세는 회원사 계정만 볼 수 있습니다.'],
+      pending: ['확인 대기', '#FFF7EC', '#B4600B', '사무국이 소속 회원사를 확인하고 있습니다. 확인되면 랩 상세 내용을 볼 수 있습니다.'],
       rejected: ['승인되지 않음', '#FFF1EC', '#9A2B0B', '가입이 승인되지 않았습니다. 궁금한 점은 사무국에 문의해 주세요.'],
       suspended: ['이용 정지', '#FFF1EC', '#9A2B0B', '이용이 정지된 계정입니다. 사무국에 문의해 주세요.']
     };
     const s = S[acc] || S.pending;
+    const apps = st.apps || [];
+    const open = apps.find((x) => x.status === 'received' || x.status === 'reviewing');
+    const last = apps[0];
+    const FEE = { '회장사': '1,000만 원', '부회장사': '500만 원', '이사사': '300만 원', '정회원사': '100만 원', '특별회원': '면제', '준회원': '60만 원' };
+    const LAY = [['L1', 'L1 반도체'], ['L2', 'L2 인프라'], ['L3', 'L3 파운데이션 모델'], ['L4', 'L4 데이터·보안'], ['L5', 'L5 도메인 서비스']];
+    const person = st.kind === 'person';
+    const set = (k, v) => () => this.setState({ [k]: v, apErr: '' });
+    const names = [];
+    st.members.forEach((x) => { if (x.name && names.indexOf(x.name) < 0) names.push(x.name); });
+    names.sort((a, b) => a.localeCompare(b, 'ko'));
+    const ad = open || last;
+    const nonMember = acc !== 'member' && acc !== 'admin' && acc !== 'suspended';
     const org = p.member_name || p.requested_member_name || p.org_name || '';
     const d = p.created_at ? new Date(p.created_at) : null;
     return {
@@ -157,6 +248,22 @@ class Component extends DCLogic {
       stLabel: s[0], stBg: s[1], stInk: s[2], stText: s[3],
       canLabs: acc === 'member' || acc === 'admin' || (acc === 'approved' && labs > 0),
       isAdmin: acc === 'admin',
+      canApply: nonMember,
+      appOpen: !!open, appRejected: !open && !!last && last.status === 'rejected', appForm: !open,
+      appOrg: ad ? (ad.org || '') : '', appDate: ad && ad.created_at ? String(ad.created_at).slice(0, 10).replace(/-/g, '.') : '',
+      kCompany: person ? 'au-chip' : 'au-chip on', kPerson: person ? 'au-chip on' : 'au-chip',
+      pickCompany: set('kind', 'company'), pickPerson: set('kind', 'person'),
+      orgLabel: person ? '소속' : '회사명', orgHelp: person ? '선택 사항' : '회원사 목록에 이 이름으로 올라갑니다', orgPh: person ? '소속 기관(있으면)' : '회사명',
+      orgValue: p.org_name || '',
+      grades: Object.keys(FEE).map((g) => ({ label: g, cls: st.grade === g ? 'au-chip on' : 'au-chip', pick: set('grade', g) })),
+      fee: FEE[st.grade], layerOpts: LAY.map((l) => ({ id: l[0], label: l[1] })),
+      apHasErr: !!st.apErr, apErr: st.apErr, apBtn: st.busy ? '보내는 중…' : '회원사 가입 신청',
+      doApply: (e) => this.apply(e),
+      canLink: nonMember && acc !== 'pending' && !p.requested_member_name,
+      memberNames: names, typeLink: (e) => this.setState({ link: e.target.value, lkErr: '' }),
+      linkUnknown: String(st.link || '').trim().length >= 2 && !this.match(st.link),
+      lkHasErr: !!st.lkErr, lkErr: st.lkErr, lkBtn: st.busy ? '보내는 중…' : '소속 확인 요청',
+      doLink: () => this.requestLink(),
       contact: (window.GAIFA_API || {}).contact || 'kimin@misoinfo.co.kr',
       pwHasErr: !!st.pwErr, pwErr: st.pwErr, pwDone: st.pwDone,
       pwBtn: st.busy ? '바꾸는 중…' : '비밀번호 바꾸기',

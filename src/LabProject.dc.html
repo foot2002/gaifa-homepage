@@ -51,7 +51,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <h2 style="margin:0;font-size:24px;font-weight:900">{{gateHead}}</h2>
 <p style="margin:0;font-size:16px;line-height:1.7;color:#4A5275;max-width:560px">{{gateText}}</p>
 <sc-if value="{{gateGuest}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px"><a href="{{loginHref}}" style="padding:13px 22px;border-radius:12px;background:#070B24;color:#FFFFFF;font-weight:700">로그인</a><a href="{{signupHref}}" style="padding:13px 22px;border-radius:12px;background:#FF8A1F;color:#1A0C00;font-weight:700">회원가입</a><a href="/Members.dc.html#join" style="padding:13px 22px;border-radius:12px;border:1px solid #D5D9EA;color:#0B1030;font-weight:700">협회 입회 안내</a></div></sc-if>
-<sc-if value="{{gateAcct}}" hint-placeholder-val="{{ false }}"><a href="/Account.dc.html" style="margin-top:6px;padding:13px 22px;border-radius:12px;background:#070B24;color:#FFFFFF;font-weight:700">내 계정 상태 보기</a></sc-if>
+<sc-if value="{{gateAcct}}" hint-placeholder-val="{{ false }}"><a href="/Account.dc.html#apply" style="margin-top:6px;padding:13px 22px;border-radius:12px;background:#070B24;color:#FFFFFF;font-weight:700">내 계정 상태 보기</a></sc-if>
 <div style="margin-top:10px;padding-top:16px;border-top:1px solid #EEF0F5;width:100%;font-size:15px;line-height:1.7;color:#6B7393">수요기관이라면 회원이 아니어도 무료로 랩을 제안할 수 있습니다. <a href="/LabPropose.dc.html" style="color:#E06F0A;font-weight:700">랩 제안하기 →</a></div>
 </div>
 </section>
@@ -193,8 +193,8 @@ class Component extends DCLogic {
     const here = 'lab-project.html?p=' + encodeURIComponent(st.key || '');
     const GATE = {
       guest: ['회원사 전용 랩입니다', '랩 이름과 진행 단계는 누구나 볼 수 있습니다. 문제 정의·팀 구성·진행 기록과 참여 신청은 승인된 회원사 계정으로 로그인하면 이용할 수 있습니다.'],
-      pending: ['가입 승인을 기다리고 있습니다', '사무국이 소속 회원사를 확인해 승인하면 이 랩의 상세 내용을 볼 수 있습니다.'],
-      other: ['회원사 전용 랩입니다', '소속 회원사가 확인된 계정만 상세 내용을 볼 수 있습니다. 궁금한 점은 사무국에 문의해 주세요.']
+      pending: ['소속 확인을 기다리고 있습니다', '사무국이 소속 회원사를 확인하면 이 랩의 상세 내용을 볼 수 있습니다.'],
+      other: ['회원사 전용 랩입니다', '회원사 계정만 상세 내용을 볼 수 있습니다. 내 계정에서 회원사 가입을 신청하거나, 회원사 임직원이라면 소속 확인을 요청해 주세요.']
     };
     const g = GATE[acc] || GATE.other;
     return {

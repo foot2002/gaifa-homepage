@@ -192,6 +192,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding:16px 18px;border-radius:18px;background:#FFF7EC;border:1px solid #FFD9AE">
 <div style="display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 420px;color:#B4600B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><div style="min-width:0"><div style="font-weight:900;font-size:16px;color:#0B1030">상세 내용은 회원사 전용입니다</div><div style="margin-top:4px;font-size:15px;line-height:1.6;color:#6B4A1E">랩 이름과 진행 단계는 누구나 볼 수 있습니다. 문제 정의·팀 구성·진행 기록은 승인된 회원사 계정으로 로그인하면 보입니다.</div></div></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="login.html?next=lab-board.html" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px">로그인</a><a href="signup.html" style="padding:10px 16px;border-radius:10px;background:#FFFFFF;border:1px solid #E3C9A6;color:#0B1030;font-weight:700;font-size:15px">회원가입</a></div>
+
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:16px 18px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
@@ -404,6 +405,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <sc-if value="{{gate}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;padding:16px 18px;border-radius:18px;background:#FFF7EC;border:1px solid #FFD9AE">
 <div style="display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 420px;color:#B4600B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><div style="min-width:0"><div style="font-weight:900;font-size:16px;color:#0B1030">{{gateHead}}</div><div style="margin-top:4px;font-size:15px;line-height:1.6;color:#6B4A1E">{{gateText}}</div></div></div>
 <sc-if value="{{gateGuest}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="{{loginHref}}" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px">로그인</a><a href="signup.html" style="padding:10px 16px;border-radius:10px;background:#FFFFFF;border:1px solid #E3C9A6;color:#0B1030;font-weight:700;font-size:15px">회원가입</a></div></sc-if>
+<sc-if value="{{gateAcct}}" hint-placeholder-val="{{ false }}"><a href="account.html#apply" style="padding:10px 16px;border-radius:10px;background:#070B24;color:#FFFFFF;font-weight:700;font-size:15px">내 계정</a></sc-if>
 </div></sc-if>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:16px 18px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
@@ -535,12 +537,12 @@ class Component extends DCLogic {
     const anyLocked = dbCards.some((k) => k.locked);
     const GATE = {
       guest: ['상세 내용은 회원사 전용입니다', '랩 이름과 진행 단계는 누구나 볼 수 있습니다. 문제 정의·팀 구성·진행 기록은 승인된 회원사 계정으로 로그인하면 보입니다.'],
-      pending: ['가입 승인을 기다리고 있습니다', '사무국이 소속 회원사를 확인해 승인하면 상세 내용이 보입니다.'],
-      other: ['상세 내용은 회원사 전용입니다', '소속 회원사가 확인된 계정만 상세 내용을 볼 수 있습니다. 궁금한 점은 사무국에 문의해 주세요.']
+      pending: ['소속 확인을 기다리고 있습니다', '사무국이 소속 회원사를 확인하면 상세 내용이 보입니다.'],
+      other: ['상세 내용은 회원사 전용입니다', '회원사 계정만 상세 내용을 볼 수 있습니다. 내 계정에서 회원사 가입을 신청하거나, 회원사 임직원이라면 소속 확인을 요청해 주세요.']
     };
     const g = GATE[acc] || GATE.other;
     return {
-      gate: anyLocked && acc !== 'loading', gateGuest: acc === 'guest', gateHead: g[0], gateText: g[1],
+      gate: anyLocked && acc !== 'loading', gateGuest: acc === 'guest', gateAcct: acc !== 'guest' && acc !== 'loading', gateHead: g[0], gateText: g[1],
       loginHref: 'login.html?next=' + encodeURIComponent('lab-board.html'),
       showLay: dbCards.some((k) => !k.locked),
       cols, inds, lays,

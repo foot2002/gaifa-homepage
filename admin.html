@@ -95,7 +95,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
   var FEE = { '회장사': 10000000, '부회장사': 5000000, '이사사': 3000000, '정회원': 1000000, '특별회원': 0, '준회원': 600000 };
   var FEE_ST = { none: '청구 전', billed: '청구', paid: '납부', exempt: '면제' };
   var REL = { member: '회원', prospect: '참여 예정', partner: '협력기업' };
-  var MST = { pending: ['가입 절차 중', 'a'], active: ['활동', 'c'], withdrawn: ['탈퇴', 'd'], expelled: ['제명', 'd'] };
+  var MST = { pending: ['승인 전', 'a'], active: ['활동', 'c'], withdrawn: ['탈퇴', 'd'], expelled: ['제명', 'd'] };
   var LAYERS = [['L5', 'L5 도메인 서비스'], ['L4', 'L4 데이터·보안'], ['L3', 'L3 파운데이션 모델'], ['L2', 'L2 인프라'], ['L1', 'L1 반도체']];
   var STAGE = ['', '① 팀 모집', '② 실증 설계', '③ 실증 진행', '④ 검증·인증', '⑤ 성과 공개', '⑥ 확산'];
   var INDUSTRY = ['데이터센터', '제조', '산업안전', '공공', '의료', '물류', '에너지', '기타'];
@@ -105,7 +105,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
     country: '국가', areas: '관심 분야', newsletter_lang: '뉴스레터 언어' };
   var SCOPE = { open: '전체 공개', anon: '기관명 비공개', private: '비공개(보드에 올리지 않음)' };
 
-  var S = { user: null, tab: 'inbox', kind: 'all', subSt: 'open', msSt: 'open', relF: 'all', pubF: 'all', accF: 'pending', accounts: [], accountsMissing: false,
+  var S = { user: null, tab: 'inbox', kind: 'all', subSt: 'open', msSt: 'open', relF: 'all', pubF: 'all', accF: 'wait', accounts: [], accountsMissing: false,
     subs: [], ships: [], members: [], officers: [], projects: [], cases: [], posts: [], sel: {}, draft: {}, pw: false };
   var sb = null;
 
@@ -196,7 +196,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
   sb = window.supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'gaifa-admin-auth' } });
 
   function renderLogin(note) {
-    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-logo.png" alt="사단법인 글로벌AI풀스택협회" style="height:132px;width:auto"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 절차·회원사·조직 임원·랩·성과 사례·소식 관리</div>' +
+    app.innerHTML = '<div class="wrap"><form class="card login" id="lf"><img src="assets/img/gaifa-logo.png" alt="사단법인 글로벌AI풀스택협회" style="height:132px;width:auto"><h1>GAIFA 관리자</h1><div class="muted">접수·가입 승인·회원사·조직 임원·랩·성과 사례·소식 관리</div>' +
       '<label class="field">이메일<input class="in" name="email" type="email" autocomplete="username" required></label>' +
       '<label class="field">비밀번호<input class="in" name="pw" type="password" autocomplete="current-password" required></label>' +
       '<button class="btn or" style="width:100%;margin-top:18px" type="submit">로그인</button>' +
@@ -272,12 +272,12 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       '<div class="actions"><button class="btn or">바꾸기</button><button type="button" class="btn ghost" id="pwcancel">닫기</button></div></form>';
   }
 
-  var TABS = [['inbox', '접수함'], ['join', '가입 절차'], ['accounts', '회원 계정'], ['members', '회원사'], ['officers', '조직·임원'], ['projects', '랩(LAB)'], ['cases', '성과 사례'], ['posts', '소식·일정']];
+  var TABS = [['inbox', '접수함'], ['accounts', '가입 승인'], ['members', '회원사'], ['officers', '조직·임원'], ['projects', '랩(LAB)'], ['cases', '성과 사례'], ['posts', '소식·일정']];
   function render() {
     var newSubs = S.subs.filter(function (r) { return r.status === 'received'; }).length;
     var openShips = S.ships.filter(function (r) { return MS.some(function (m) { return m[0] === r.stage; }) && r.stage !== 'registered'; }).length;
     var h = topbar() + '<div class="wrap">' + (S.pw ? pwCard() : '') + '<div class="tabs">' + TABS.map(function (t) {
-      var n = t[0] === 'inbox' ? newSubs : t[0] === 'join' ? openShips : t[0] === 'accounts' ? S.accounts.filter(function (a) { return a.status === 'pending'; }).length : 0;
+      var n = t[0] === 'inbox' ? newSubs : t[0] === 'join' ? openShips : t[0] === 'accounts' ? waitCount() : 0;
       return '<button class="tab ' + (S.tab === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
     }).join('') + '<button class="tab" id="reload">↻ 새로고침</button></div>';
     h += ({ inbox: inbox, join: join, accounts: accountsTab, members: membersTab, officers: officersTab, projects: projectsTab, cases: casesTab, posts: postsTab })[S.tab]();
@@ -303,7 +303,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
     var h = '<div class="bar">' + kinds.map(function (k) {
       var n = S.subs.filter(function (r) { return (k[0] === 'all' || r.kind === k[0]) && r.status === 'received'; }).length;
       return '<button class="chip ' + (S.kind === k[0] ? 'on' : '') + '" data-kind="' + k[0] + '">' + k[1] + (n ? ' · 새 ' + n : '') + '</button>';
-    }).join('') + '</div><div class="bar">' + chips([['open', '처리 전'], ['received', '새 접수'], ['reviewing', '검토 중'], ['approved', '승인'], ['rejected', '반려'], ['all', '전체']], S.subSt, 'subst') +
+    }).join('') + '</div><div class="bar">' + chips([['open', '처리 전'], ['approved', '처리 완료·승인'], ['rejected', '반려'], ['all', '전체']], S.subSt, 'subst') +
       '<span style="flex:1"></span><button class="btn ghost" id="csv">CSV 내려받기 (' + list.length + '건)</button></div>';
     var t = !list.length ? '<div class="empty">해당하는 접수가 없습니다.</div>' : '<table><thead><tr><th>접수일</th><th>종류</th><th>내용</th><th>보낸 사람</th><th>상태</th></tr></thead><tbody>' + list.map(function (r) {
       var st = SUB_ST[r.status];
@@ -325,15 +325,11 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
     if (r.user_id) { var acct = byId(S.accounts, r.user_id); h += '<dt>보낸 계정</dt><dd>' + (acct ? '<a href="#" data-go="accounts" data-goid="' + acct.id + '">' + esc(acct.name) + ' · ' + esc(acct.email) + '</a> <span class="st ' + ACC_ST[acct.status][1] + '">' + ACC_ST[acct.status][0] + '</span>' : '로그인한 회원 (계정 정보 없음)') + '</dd>'; }
     if (r.project_id) { var p = byId(S.projects, r.project_id); h += '<dt>신청한 랩</dt><dd>' + esc(p ? p.title : r.project_id) + '</dd>'; }
     h += '<dt>동의</dt><dd>개인정보 수집·이용 동의함</dd>' + (r.reviewed_at ? '<dt>처리</dt><dd>' + fmt(r.reviewed_at) + ' · ' + esc(r.reviewed_by || '') + '</dd>' : '') + '</dl>';
-    h += '<div class="actions">' + ['reviewing', 'approved', 'rejected', 'received'].filter(function (s) { return s !== r.status; }).map(function (s) {
-      var label = s === 'received' ? '새 접수로 되돌리기' : s === 'reviewing' ? '검토 중으로' : s === 'approved' ? '승인' : '반려';
+    if (r.kind !== 'membership') h += '<div class="actions">' + ['approved', 'rejected', 'received'].filter(function (s) { return s !== r.status; }).map(function (s) {
+      var label = s === 'received' ? '새 접수로 되돌리기' : s === 'approved' ? '처리 완료' : '반려';
       return '<button class="btn ' + (s === 'approved' ? 'ok' : s === 'rejected' ? 'bad' : 'ghost') + '" data-set="' + s + '">' + label + '</button>';
     }).join('') + '</div>';
-    if (r.kind === 'membership') {
-      var ship = S.ships.find(function (x) { return x.submission_id === r.id; });
-      h += '<div class="sec"><h3>가입 절차</h3>' + (ship ? '<div class="muted">이미 가입 절차를 시작했습니다.</div><div class="actions"><button class="btn ghost" data-go="join" data-goid="' + ship.id + '">가입 절차 열기</button></div>'
-        : '<div class="help">회원사 초안(비공개)을 만들고 ‘② 상담·협의’ 단계로 가입 절차를 엽니다. 같은 이름의 회원사가 있으면 그 회원사에 연결합니다.</div><div class="actions"><button class="btn or" id="startjoin">가입 절차 시작</button></div>') + '</div>';
-    }
+    if (r.kind === 'membership') h += appBlock(r);
     if (r.kind === 'proposal') {
       var pub = S.projects.find(function (x) { return x.source_submission === r.id; });
       h += '<div class="sec"><h3>랩 보드</h3>' + (pub ? '<div class="muted">보드에 랩으로 만들었습니다: <b>' + esc(pub.title) + '</b> (' + (pub.published ? '공개 중' : '숨김') + ')</div><div class="actions"><button class="btn ghost" data-go="projects" data-goid="' + pub.id + '">보드의 랩 편집</button></div>'
@@ -490,55 +486,142 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       .then(function (x) { var r = put(S.members, q(x)); if (m) removeFiles(gone([m.logo_url], [r.logo_url])); fresh = []; S.sel.members = r.id; S.draft = {}; toast('저장했습니다' + (r.status === 'active' && r.is_public ? ' — 사이트에 보입니다' : ' — 사이트에는 안 보입니다')); render(); });
   }
 
-  /* ================= 2-1. 회원 계정 (사이트 회원가입) ================= */
-  var ACC_ST = { pending: ['승인 대기', 'a'], approved: ['승인', 'c'], rejected: ['반려', 'd'], suspended: ['이용 정지', 'd'] };
+  /* ================= 2-1. 가입 승인 =================
+     회원사 가입 신청 · 회원사 임직원 확인을 ‘승인 / 반려’ 한 번으로 처리합니다.
+     승인하면 회원사로 등록(또는 같은 이름의 회원사를 회원으로 전환)하고 신청자 계정을 연결합니다. */
+  var ACC_ST = { pending: ['확인 대기', 'a'], approved: ['승인', 'c'], rejected: ['반려', 'd'], suspended: ['이용 정지', 'd'] };
+  var KINDS_ACC = { apply: ['회원사 가입 신청', 'a'], claim: ['임직원 확인 요청', 'a'], orphan: ['가입 신청 (계정 없음)', 'a'], member: ['회원사 계정', 'c'], general: ['일반 회원', 'b'], suspended: ['이용 정지', 'd'] };
   function memberName(id) { var m = id && byId(S.members, id); return m ? m.name : ''; }
+  function norm(x) { return String(x || '').replace(/\s+/g, '').replace(/^(\(주\)|㈜|주식회사)/, '').toLowerCase(); }
+  function isOpen(sub) { return sub.kind === 'membership' && (sub.status === 'received' || sub.status === 'reviewing'); }
+  function appOf(a) { return S.subs.find(function (x) { return isOpen(x) && (x.user_id === a.id || (!x.user_id && String(x.email || '').toLowerCase() === a.email)); }) || null; }
+  function accountOf(sub) { return (sub.user_id && byId(S.accounts, sub.user_id)) || S.accounts.find(function (a) { return a.email === String(sub.email || '').toLowerCase(); }) || null; }
+  function kindOf(a) {
+    if (a.status === 'suspended') return 'suspended';
+    if (appOf(a)) return 'apply';
+    if (a.status === 'pending' || (a.requested_member_id && !a.member_id)) return 'claim';
+    return a.member_id ? 'member' : 'general';
+  }
+  function orphans() { return S.subs.filter(function (x) { return isOpen(x) && !accountOf(x); }); }
+  function waitCount() { return S.accounts.filter(function (a) { var k = kindOf(a); return k === 'apply' || k === 'claim'; }).length + orphans().length; }
+  function gradeOf(g) { return g === '정회원사' ? '정회원' : (GRADES.indexOf(g) >= 0 ? g : '정회원'); }
+
   function accountsTab() {
     if (S.accountsMissing) return '<div class="card"><div class="empty">회원 계정 표가 아직 없습니다. Supabase에서 I단계 SQL(2026-12-I-accounts.sql)을 실행한 뒤 새로고침해 주세요.</div></div>';
-    var cnt = function (st) { return S.accounts.filter(function (a) { return st === 'closed' ? (a.status === 'rejected' || a.status === 'suspended') : a.status === st; }).length; };
-    var list = S.accounts.filter(function (a) {
-      if (S.accF === 'all') return true;
-      if (S.accF === 'closed') return a.status === 'rejected' || a.status === 'suspended';
-      return a.status === S.accF;
-    });
-    var h = '<div class="bar">' + chips([['pending', '승인 대기 ' + cnt('pending')], ['approved', '승인 ' + cnt('approved')], ['closed', '반려·정지 ' + cnt('closed')], ['all', '전체 ' + S.accounts.length]], S.accF, 'accf') +
-      '<span style="flex:1"></span><span class="help">사이트에서 회원가입한 계정입니다. 소속 회원사를 확인해 연결하고 승인하면 랩 상세를 볼 수 있습니다.</span></div>';
-    var t = !list.length ? '<div class="empty">해당하는 계정이 없습니다.</div>' : '<table><thead><tr><th>가입일</th><th>이름</th><th>가입 때 적은 소속</th><th>연결된 회원사</th><th>상태</th></tr></thead><tbody>' + list.map(function (a) {
-      var st = ACC_ST[a.status] || ACC_ST.pending;
-      return '<tr class="row ' + (S.sel.accounts === a.id ? 'sel' : '') + '" data-pick="accounts" data-id="' + a.id + '"><td class="muted">' + fmt(a.created_at) + '</td><td><b>' + esc(a.name) + '</b><div class="muted">' + esc(a.email) + '</div></td><td>' + esc(a.org_name || '') + (a.requested_member_id ? '<div class="muted">회원사 목록에서 고름</div>' : '') + '</td><td>' + esc(memberName(a.member_id) || '—') + ((a.lab_ids || []).length ? '<div class="muted">허용 랩 ' + a.lab_ids.length + '개</div>' : '') + '</td><td><span class="st ' + st[1] + '">' + st[0] + '</span></td></tr>';
+    var rows = S.accounts.map(function (a) { return { id: a.id, k: kindOf(a), a: a, sub: appOf(a), at: a.created_at }; })
+      .concat(orphans().map(function (x) { return { id: 'sub:' + x.id, k: 'orphan', a: null, sub: x, at: x.created_at }; }));
+    var inF = function (r) { return S.accF === 'all' || (S.accF === 'wait' ? (r.k === 'apply' || r.k === 'claim' || r.k === 'orphan') : r.k === S.accF); };
+    var cnt = function (f) { var keep = S.accF; S.accF = f; var n = rows.filter(inF).length; S.accF = keep; return n; };
+    var h = '<div class="bar">' + chips([['wait', '승인 대기 ' + cnt('wait')], ['member', '회원사 계정 ' + cnt('member')], ['general', '일반 회원 ' + cnt('general')], ['suspended', '이용 정지 ' + cnt('suspended')], ['all', '전체 ' + rows.length]], S.accF, 'accf') +
+      '<span style="flex:1"></span><span class="help">회원사 가입 신청과 임직원 확인 요청을 여기서 승인합니다. 일반 회원은 승인 없이 바로 가입됩니다.</span></div>';
+    var list = rows.filter(inF);
+    var t = !list.length ? '<div class="empty">해당하는 항목이 없습니다.</div>' : '<table><thead><tr><th>날짜</th><th>이름</th><th>회사</th><th>구분</th></tr></thead><tbody>' + list.map(function (r) {
+      var kk = KINDS_ACC[r.k], who = r.a || { name: r.sub.name, email: r.sub.email };
+      var co = r.sub ? (r.sub.org || '') + ((r.sub.data || {}).grade ? ' · ' + (r.sub.data || {}).grade : '') : r.k === 'claim' ? memberName(r.a.requested_member_id) : (memberName(r.a.member_id) || r.a.org_name || '');
+      return '<tr class="row ' + (S.sel.accounts === r.id ? 'sel' : '') + '" data-pick="accounts" data-id="' + r.id + '"><td class="muted">' + fmt(r.at) + '</td><td><b>' + esc(who.name || '') + '</b><div class="muted">' + esc(who.email || '') + '</div></td><td>' + esc(co || '—') + '</td><td><span class="st ' + kk[1] + '">' + kk[0] + '</span></td></tr>';
     }).join('') + '</tbody></table>';
-    var a = byId(S.accounts, S.sel.accounts);
-    return h + layout(t, a && accountEditor(a), '왼쪽에서 계정을 고르면 소속 회원사를 연결하고 승인할 수 있습니다.');
+    var sel = S.sel.accounts || '', cur = null;
+    if (sel.indexOf('sub:') === 0) { var sx = byId(S.subs, sel.slice(4)); if (sx) cur = { k: 'orphan', a: null, sub: sx }; }
+    else { var ax = byId(S.accounts, sel); if (ax) cur = { k: kindOf(ax), a: ax, sub: appOf(ax) }; }
+    return h + layout(t, cur && accEditor(cur), '왼쪽에서 항목을 고르면 승인하거나 반려할 수 있습니다.');
   }
-  function accountEditor(a) {
-    var st = ACC_ST[a.status] || ACC_ST.pending;
-    var mem = a.member_id || (a.status === 'pending' ? a.requested_member_id : '') || '';
-    var mopts = [['', '— 연결 안 함 (회원사 아님)']].concat(S.members.filter(function (m) { return m.relation === 'member'; }).map(function (m) {
+
+  /* 회원사 가입 신청 승인 블록 (가입 승인 메뉴와 접수함에서 함께 씀) */
+  function appBlock(sub) {
+    var d = sub.data || {}, ind = d.type === 'individual';
+    var name = (sub.org || (ind ? sub.name : '') || '').trim();
+    var same = S.members.find(function (m) { return norm(m.name) === norm(name); });
+    if (!isOpen(sub)) return '<div class="sec"><h3>회원사 가입 신청</h3><div class="muted">' + (sub.status === 'approved' ? '승인했습니다.' : '반려했습니다.') + (sub.reviewed_at ? ' (' + fmt(sub.reviewed_at) + ' · ' + esc(sub.reviewed_by || '') + ')' : '') + '</div></div>';
+    var h = '<div class="sec" data-app="' + sub.id + '"><h3>회원사 가입 신청</h3><dl class="kv">';
+    h += '<dt>구분</dt><dd>' + (ind ? '개인' : '기업') + '</dd><dt>' + (ind ? '소속' : '회사명') + '</dt><dd>' + esc(sub.org || '—') + '</dd><dt>희망 등급</dt><dd>' + esc(d.grade || '미정') + '</dd>';
+    if (d.layers && d.layers.length) h += '<dt>관심 계층</dt><dd>' + esc([].concat(d.layers).join(', ')) + '</dd>';
+    if (d.message) h += '<dt>문의 내용</dt><dd style="white-space:pre-line">' + esc(d.message) + '</dd>';
+    h += '<dt>신청일</dt><dd>' + fmt(sub.created_at) + '</dd></dl>';
+    if (same) h += '<div class="help" style="margin:6px 0">같은 이름의 회원사 ‘' + esc(same.name) + '’(' + esc(MST[same.status] ? MST[same.status][0] : same.status) + ' · ' + esc(same.relation === 'member' ? '회원' : same.relation === 'prospect' ? '참여 예정' : '협력기업') + ')가 이미 있습니다. 승인하면 그 회원사를 회원으로 바꾸고 연결합니다.</div>';
+    h += '<div class="two"><label class="field">등급<select class="in" data-appgrade>' + opts(GRADES, gradeOf(d.grade)) + '</select></label>' +
+      '<label class="field">사이트 회원사 목록<select class="in" data-apppub>' + opts([['1', '바로 공개'], ['0', '숨김 — 로고·소개를 넣은 뒤 공개']], ind ? '0' : '1') + '</select></label></div>';
+    h += '<div class="actions"><button class="btn or" type="button" data-appok="' + sub.id + '">승인 — 회원사로 등록</button><button class="btn bad" type="button" data-appno="' + sub.id + '">반려</button></div>';
+    return h + '<div class="help">승인하면 회원사로 등록하고' + (accountOf(sub) ? ' 신청자 계정을 회원사 계정으로 바꿉니다. 바로 랩 상세를 볼 수 있습니다.' : ' 신청자에게 메일로 알려 주세요. 신청자가 같은 이메일로 사이트에 가입하면 사무국이 소속을 연결해 주세요.') + '</div></div>';
+  }
+  function approveApp(sub, grade, pub) {
+    var d = sub.data || {}, ind = d.type === 'individual';
+    var name = (sub.org || (ind ? sub.name : '') || '').trim();
+    if (!name) return Promise.reject(new Error('회사명(개인은 이름)이 비어 있습니다'));
+    var same = S.members.find(function (m) { return norm(m.name) === norm(name); });
+    var layers = [].concat(d.layers || []).filter(function (x) { return /^L[1-5]$/.test(x); });
+    var row = { relation: 'member', status: 'active', grade: grade, member_type: ind ? 'individual' : 'company', is_public: pub };
+    var mp = same
+      ? sb.from('members').update(row).eq('id', same.id).select().single()
+      : sb.from('members').insert(Object.assign({ name: name, layers: layers, joined_on: new Date().toISOString().slice(0, 10), sort_order: 500 }, row)).select().single();
+    var acct = accountOf(sub);
+    return mp.then(function (x) {
+      var m = put(S.members, q(x));
+      var steps = [setSubStatus(sub, 'approved')];
+      if (acct) steps.push(sb.from('profiles').update({ member_id: m.id, requested_member_id: null, status: 'approved', approved_at: new Date().toISOString(), approved_by: S.user.email }).eq('id', acct.id).select().single().then(function (y) { put(S.accounts, q(y)); }));
+      return Promise.all(steps).then(function () { return m; });
+    });
+  }
+  function bindApp(root, done) {
+    root.querySelectorAll('[data-appok]').forEach(function (b) { b.onclick = function () {
+      var sub = byId(S.subs, b.dataset.appok), box = b.closest('[data-app]');
+      var grade = box.querySelector('[data-appgrade]').value, pub = box.querySelector('[data-apppub]').value === '1';
+      guard(b, approveApp(sub, grade, pub).then(function (m) { toast('승인했습니다 — ‘' + m.name + '’ 회원사로 등록' + (accountOf(sub) ? '하고 계정을 연결했습니다' : '했습니다') + (pub ? '' : ' (사이트에는 숨김)')); done(); }));
+    }; });
+    root.querySelectorAll('[data-appno]').forEach(function (b) { b.onclick = function () {
+      var sub = byId(S.subs, b.dataset.appno);
+      if (!window.confirm('이 가입 신청을 반려할까요? 신청자 계정은 일반 회원으로 남습니다.')) return;
+      guard(b, setSubStatus(sub, 'rejected').then(function () { toast('반려했습니다'); done(); }));
+    }; });
+  }
+
+  function accEditor(cur) {
+    var a = cur.a, kk = KINDS_ACC[cur.k];
+    var who = a || { name: cur.sub.name, email: cur.sub.email, phone: cur.sub.phone };
+    var h = '<form id="accf"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:20px">' + esc(who.name || '') + '</h2><span class="st ' + kk[1] + '">' + kk[0] + '</span></div>';
+    h += '<dl class="kv" style="margin-top:12px"><dt>이메일</dt><dd>' + esc(who.email || '') + '</dd><dt>연락처</dt><dd>' + esc(who.phone || '—') + '</dd>' + (a ? '<dt>가입일</dt><dd>' + fmt(a.created_at) + '</dd>' : '') + (a && a.member_id ? '<dt>연결된 회원사</dt><dd>' + esc(memberName(a.member_id)) + '</dd>' : '') + '</dl></form>';
+    if (cur.sub) return h + appBlock(cur.sub);
+    var mopts = [['', '— 연결 안 함 (일반 회원)']].concat(S.members.filter(function (m) { return m.relation === 'member'; }).map(function (m) {
       return [m.id, m.name + (m.status === 'active' ? '' : ' (' + (MST[m.status] ? MST[m.status][0] : m.status) + ')')];
     }));
+    if (cur.k === 'claim') {
+      h += '<div class="sec" id="claimbox"><h3>회원사 임직원 확인</h3><div class="help">‘' + esc(memberName(a.requested_member_id) || a.org_name || '') + '’ 소속이라고 가입했습니다. 맞으면 승인하세요. 승인하면 바로 랩 상세를 볼 수 있습니다.</div>' +
+        '<label class="field">소속 회원사<select class="in" name="claim_member">' + opts(mopts, a.requested_member_id || '') + '</select></label>' +
+        '<div class="actions"><button class="btn or" type="button" id="claimok">승인</button><button class="btn bad" type="button" id="claimno">반려 — 일반 회원으로</button></div></div>';
+      return h;
+    }
     var labs = S.projects.filter(function (p) { return p.published; });
-    var h = '<form id="accf"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:20px">' + esc(a.name) + '</h2><span class="st ' + st[1] + '">' + st[0] + '</span></div>';
-    h += '<dl class="kv" style="margin-top:12px"><dt>이메일</dt><dd>' + esc(a.email) + '</dd><dt>연락처</dt><dd>' + esc(a.phone || '—') + '</dd><dt>가입 때 적은 소속</dt><dd>' + esc(a.org_name || '—') + '</dd><dt>가입 때 고른 회원사</dt><dd>' + esc(memberName(a.requested_member_id) || '없음 (목록에 없는 이름을 적음)') + '</dd><dt>가입일</dt><dd>' + fmt(a.created_at) + '</dd>' + (a.approved_at ? '<dt>승인</dt><dd>' + fmt(a.approved_at) + ' · ' + esc(a.approved_by || '') + '</dd>' : '') + '</dl>';
-    h += '<label class="field">소속 회원사 연결<small>회원사를 연결하고 ‘승인’하면 모든 랩의 상세를 볼 수 있습니다. 연결한 회원사가 탈퇴·제명되면 자동으로 볼 수 없게 됩니다.</small><select class="in" name="member_id">' + opts(mopts, mem) + '</select></label>';
-    h += '<div class="field">회원사가 아니어도 볼 수 있게 허용할 랩<small>랩을 제안한 수요기관처럼 회원사가 아닌 계정에 특정 랩만 보여 줄 때 고르세요.</small><div class="checks">' +
-      (labs.length ? labs.map(function (p) { return '<label class="chk"><input type="checkbox" name="lab" value="' + p.id + '"' + ((a.lab_ids || []).indexOf(p.id) >= 0 ? ' checked' : '') + '> ' + esc(p.title) + '</label>'; }).join('') : '<span class="muted">공개된 랩이 없습니다</span>') + '</div></div>';
-    h += '<label class="field">사무국 메모<small>본인에게는 보이지 않습니다</small><textarea class="in" name="admin_note" rows="2">' + esc(a.admin_note || '') + '</textarea></label>';
-    h += '<div class="actions"><button class="btn or" type="button" data-accst="approved">승인</button><button class="btn ghost" type="button" data-accst="">저장만</button><button class="btn ghost" type="button" data-accst="pending">대기로</button><button class="btn bad" type="button" data-accst="rejected">반려</button><button class="btn bad" type="button" data-accst="suspended">이용 정지</button></div>';
-    h += '<div class="help" style="margin-top:12px">계정 자체를 지우려면 Supabase → Authentication → Users에서 그 이메일을 삭제하세요. 계정 정보도 함께 지워집니다.</div></form>';
+    h += '<div class="sec" id="managebox"><h3>계정 관리</h3><label class="field">소속 회원사<small>연결하면 랩 상세를 볼 수 있습니다. 연결한 회원사가 탈퇴·제명되면 자동으로 볼 수 없게 됩니다.</small><select class="in" name="m_member">' + opts(mopts, a.member_id || '') + '</select></label>';
+    h += '<div class="field">회원사가 아니어도 볼 수 있게 허용할 랩<small>랩을 제안한 수요기관처럼 특정 랩만 보여 줄 때 고르세요.</small><div class="checks">' +
+      (labs.length ? labs.map(function (p) { return '<label class="chk"><input type="checkbox" name="m_lab" value="' + p.id + '"' + ((a.lab_ids || []).indexOf(p.id) >= 0 ? ' checked' : '') + '> ' + esc(p.title) + '</label>'; }).join('') : '<span class="muted">공개된 랩이 없습니다</span>') + '</div></div>';
+    h += '<label class="field">사무국 메모<small>본인에게는 보이지 않습니다</small><textarea class="in" name="m_note" rows="2">' + esc(a.admin_note || '') + '</textarea></label>';
+    h += '<div class="actions"><button class="btn or" type="button" id="accsave">저장</button>' + (a.status === 'suspended' ? '<button class="btn ghost" type="button" id="accunsuspend">정지 해제</button>' : '<button class="btn bad" type="button" id="accsuspend">이용 정지</button>') + '</div>';
+    h += '<div class="help" style="margin-top:12px">계정 자체를 지우려면 Supabase → Authentication → Users에서 그 이메일을 삭제하세요. 계정 정보도 함께 지워집니다.</div></div>';
     return h;
   }
-  function saveAccount(form, status) {
-    var f = new FormData(form), a = byId(S.accounts, S.sel.accounts);
-    var row = { member_id: str(f, 'member_id'), lab_ids: f.getAll('lab'), admin_note: str(f, 'admin_note') };
-    if (status) row.status = status;
-    var next = status || a.status;
-    if (next === 'approved' && a.status !== 'approved') { row.approved_at = new Date().toISOString(); row.approved_by = S.user && S.user.email; }
-    if (next === 'approved' && !row.member_id && !row.lab_ids.length && !window.confirm('회원사도, 허용할 랩도 고르지 않았습니다. 이대로 승인하면 이 계정은 랩 상세를 볼 수 없습니다. 계속할까요?')) return Promise.resolve();
-    return sb.from('profiles').update(row).eq('id', a.id).select().single().then(function (x) {
-      var r = put(S.accounts, q(x));
-      toast(next === 'approved' ? (r.member_id ? '승인했습니다 — 이제 랩 상세를 볼 수 있습니다' : r.lab_ids.length ? '승인했습니다 — 허용한 랩만 볼 수 있습니다' : '승인했지만 볼 수 있는 랩이 없습니다') : (ACC_ST[next] ? ACC_ST[next][0] + '(으)로 저장했습니다' : '저장했습니다'));
-      render();
+  function updAccount(a, row, msg) {
+    return sb.from('profiles').update(row).eq('id', a.id).select().single().then(function (x) { put(S.accounts, q(x)); toast(msg); render(); });
+  }
+  function bindAccounts() {
+    app.querySelectorAll('[data-accf]').forEach(function (b) { b.onclick = function () { S.accF = b.dataset.accf; render(); }; });
+    bindApp(app, function () { render(); });
+    var a = byId(S.accounts, S.sel.accounts);
+    if (!a) return;
+    var now = function () { return new Date().toISOString(); };
+    on('claimok', function (e) {
+      var mid = app.querySelector('[name=claim_member]').value;
+      if (!mid) { toast('소속 회원사를 골라 주세요'); return; }
+      guard(e.target, updAccount(a, { member_id: mid, requested_member_id: null, status: 'approved', approved_at: now(), approved_by: S.user.email }, '승인했습니다 — 이제 랩 상세를 볼 수 있습니다'));
     });
+    on('claimno', function (e) { guard(e.target, updAccount(a, { requested_member_id: null, status: 'approved' }, '반려했습니다 — 일반 회원으로 남습니다')); });
+    on('accsave', function (e) {
+      var box = document.getElementById('managebox');
+      var mid = box.querySelector('[name=m_member]').value || null;
+      var row = { member_id: mid, lab_ids: Array.from(box.querySelectorAll('[name=m_lab]:checked')).map(function (x) { return x.value; }), admin_note: box.querySelector('[name=m_note]').value.trim() || null };
+      if (mid && !a.member_id) { row.approved_at = now(); row.approved_by = S.user.email; row.status = 'approved'; row.requested_member_id = null; }
+      guard(e.target, updAccount(a, row, mid ? '저장했습니다 — 회원사 계정입니다' : '저장했습니다'));
+    });
+    on('accsuspend', function (e) { if (window.confirm('이 계정의 이용을 정지할까요? 로그인은 되지만 랩 상세를 볼 수 없습니다.')) guard(e.target, updAccount(a, { status: 'suspended' }, '이용을 정지했습니다')); });
+    on('accunsuspend', function (e) { guard(e.target, updAccount(a, { status: 'approved' }, '정지를 해제했습니다')); });
   }
 
   /* ================= 3-1. 조직·임원 ================= */
@@ -786,6 +869,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
     app.querySelectorAll('[data-set]').forEach(function (b) { b.onclick = function () { guard(b, setSubStatus(r, b.dataset.set).then(function () { toast('‘' + SUB_ST[b.dataset.set][0] + '’(으)로 바꿨습니다'); render(); })); }; });
     on('savenote', function () { guard(null, sb.from('submissions').update({ admin_note: document.getElementById('note').value }).eq('id', r.id).select().single().then(function (x) { put(S.subs, q(x)); toast('메모를 저장했습니다'); })); });
     on('delsub', function () { if (!window.confirm('이 접수를 삭제할까요? 되돌릴 수 없습니다.')) return; guard(null, sb.from('submissions').delete().eq('id', r.id).then(function (x) { if (x.error) throw x.error; S.subs = S.subs.filter(function (y) { return y.id !== r.id; }); S.sel.inbox = null; toast('삭제했습니다'); render(); })); });
+    bindApp(app, function () { render(); });
     on('startjoin', function (e) { guard(e.target, startJoin(r).then(function (ship) { S.tab = 'join'; S.msSt = 'all'; S.sel.join = ship.id; toast('가입 절차를 시작했습니다'); render(); })); });
     on('topub', function () {
       var d = r.data || {};
@@ -821,18 +905,14 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FAFBFE}tr.row.sel td{backgroun
       on('logoclear', function () { clearFile('logo'); });
       on('delmember', function () {
         var m = byId(S.members, S.sel.members);
-        if (!window.confirm('‘' + m.name + '’ 회원사를 삭제할까요? 가입 절차 기록도 함께 지워집니다. 탈퇴·제명은 삭제 대신 상태를 바꾸는 것을 권합니다.')) return;
+        if (!window.confirm('‘' + m.name + '’ 회원사를 삭제할까요? 예전 가입 절차 기록도 함께 지워집니다. 탈퇴·제명은 삭제 대신 상태를 바꾸는 것을 권합니다.')) return;
         guard(null, sb.from('members').delete().eq('id', m.id).then(function (x) { if (x.error) throw x.error; removeFiles([m.logo_url]); S.members = S.members.filter(function (y) { return y.id !== m.id; }); S.ships = S.ships.filter(function (y) { return y.member_id !== m.id; }); S.sel.members = null; toast('삭제했습니다'); render(); }));
 
       });
     }
 
-    /* 회원 계정 */
-    app.querySelectorAll('[data-accf]').forEach(function (b) { b.onclick = function () { S.accF = b.dataset.accf; render(); }; });
-    var acf = document.getElementById('accf');
-    if (acf) {
-      acf.querySelectorAll('[data-accst]').forEach(function (b) { b.onclick = function () { guard(b, saveAccount(acf, b.dataset.accst || null)); }; });
-    }
+    /* 가입 승인 */
+    if (S.tab === 'accounts') bindAccounts();
 
     /* 조직·임원 */
     on('newofficer', function () { S.sel.officers = 'new'; S.draft = {}; render(); });
