@@ -128,7 +128,7 @@
   }
 
   function posts() {
-    return read('posts?select=id,category,title,summary,cover_url,event_start,event_end,location,date_label,pinned,published_at&order=pinned.desc,published_at.desc');
+    return read('posts?select=id,category,title,summary,cover_url,event_start,event_end,location,date_label,pinned,published_at,attachments,attachment_url,attachment_name&order=pinned.desc,published_at.desc');
   }
 
   function post(id) {

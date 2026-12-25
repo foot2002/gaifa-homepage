@@ -12,7 +12,8 @@
 <style>
 body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}@media(max-width:720px){.wrap{padding:0 20px}}
 .dots{background-image:radial-gradient(rgba(143,162,255,.16) 1px,transparent 1px);background-size:22px 22px}.tab:hover{background:#EEF0FA}.row:hover{background:#F6F7FB}
-.sh .tlm{animation:tlm 18s linear infinite}@keyframes tlm{to{transform:translateX(-896px)}}.ping{animation:ping 1.6s ease-out infinite}@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,138,31,.7)}to{box-shadow:0 0 0 10px rgba(255,138,31,0)}}
+@media(max-width:720px){a.row{grid-template-columns:auto minmax(0,1fr) 18px!important;grid-template-areas:"cat date arrow" "title title title";gap:8px 10px!important;padding:16px!important}a.row>span:nth-child(1){grid-area:cat;padding:5px 10px!important}a.row>span:nth-child(2){grid-area:date}a.row>span:nth-child(3){grid-area:title}a.row>span:nth-child(4){grid-area:arrow;justify-self:end}}
+.sh .tlm{animation:tlm 18s linear infinite}@keyframes tlm{to{transform:translateX(-1416px)}}.ping{animation:ping 1.6s ease-out infinite}@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,138,31,.7)}to{box-shadow:0 0 0 10px rgba(255,138,31,0)}}
 </style>
 </helmet>
 <div style="font-family:'Noto Sans KR',system-ui,sans-serif;background:#F6F7FB;color:#0B1030;min-height:100vh;word-break:keep-all">
@@ -23,8 +24,8 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <dc-import name="SiteNav" active="news" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:24px 0 56px">
 <div style="flex:1 1 400px;min-width:0">
-<div style="font-size:13px;color:#8FA2FF">홈 › 소식</div>
-<div style="margin-top:22px;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#8FA2FF">NEWS</div>
+<div style="font-size:14px;color:#8FA2FF">홈 › 소식</div>
+<div style="margin-top:22px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#8FA2FF">NEWS</div>
 <h1 style="margin:12px 0 0;font-size:clamp(36px,4vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.02em">협회 소식</h1>
 <p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA">공지, 보도자료, 행사 일정을 한곳에서 봅니다.</p>
 </div>
@@ -33,13 +34,13 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <defs><linearGradient id="nF" x1="0" x2="1"><stop offset="0" stop-color="#070B24"/><stop offset=".1" stop-color="#070B24" stop-opacity="0"/><stop offset=".9" stop-color="#070B24" stop-opacity="0"/><stop offset="1" stop-color="#070B24"/></linearGradient></defs>
 <path d="M0 236H640" stroke="#2A3270" stroke-width="2"/>
 <g class="tlm">
-<g><rect x="30" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#FF8A1F"/><text x="48" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#FF8A1F">2026.11.19</text><text x="48" y="162" font-size="15" font-weight="900" fill="#FFFFFF">AI풀스택 정책 간담회</text><text x="48" y="182" font-size="12" fill="#8F98C6">국회의원회관</text><path d="M130 198V236" stroke="#FF8A1F"/><circle cx="130" cy="236" r="6" fill="#FF8A1F"/></g>
-<g><rect x="254" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#3B9EFF"/><text x="272" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#3B9EFF">2026.11.28</text><text x="272" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립 회원 모집 마감</text><text x="272" y="182" font-size="12" fill="#8F98C6">임원사 · 정회원사</text><path d="M354 198V236" stroke="#3B9EFF"/><circle cx="354" cy="236" r="6" fill="#3B9EFF"/></g>
-<g><rect x="478" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#19C6B0"/><text x="496" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#19C6B0">예정</text><text x="496" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립총회</text><text x="496" y="182" font-size="12" fill="#8F98C6">일정 확정 후 공지</text><path d="M578 198V236" stroke="#19C6B0"/><circle cx="578" cy="236" r="6" fill="#19C6B0"/></g>
-<g><rect x="702" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#8B5CF6"/><text x="720" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#B79CFF">예정</text><text x="720" y="162" font-size="15" font-weight="900" fill="#FFFFFF">설립허가 신청</text><text x="720" y="182" font-size="12" fill="#8F98C6">산업통상부</text><path d="M802 198V236" stroke="#8B5CF6"/><circle cx="802" cy="236" r="6" fill="#8B5CF6"/></g>
-<g><rect x="926" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#FF8A1F"/><text x="944" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#FF8A1F">2026.11.19</text><text x="944" y="162" font-size="15" font-weight="900" fill="#FFFFFF">AI풀스택 정책 간담회</text><text x="944" y="182" font-size="12" fill="#8F98C6">국회의원회관</text><path d="M1026 198V236" stroke="#FF8A1F"/><circle cx="1026" cy="236" r="6" fill="#FF8A1F"/></g>
-<g><rect x="1150" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#3B9EFF"/><text x="1168" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#3B9EFF">2026.11.28</text><text x="1168" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립 회원 모집 마감</text><text x="1168" y="182" font-size="12" fill="#8F98C6">임원사 · 정회원사</text><path d="M1250 198V236" stroke="#3B9EFF"/><circle cx="1250" cy="236" r="6" fill="#3B9EFF"/></g>
-<g><rect x="1374" y="110" width="200" height="88" rx="14" fill="#0E1440" stroke="#19C6B0"/><text x="1392" y="138" font-family="Space Grotesk, sans-serif" font-size="13" fill="#19C6B0">예정</text><text x="1392" y="162" font-size="15" font-weight="900" fill="#FFFFFF">창립총회</text><text x="1392" y="182" font-size="12" fill="#8F98C6">일정 확정 후 공지</text><path d="M1474 198V236" stroke="#19C6B0"/><circle cx="1474" cy="236" r="6" fill="#19C6B0"/></g>
+<g><rect x="30" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#FF8A1F"/><text x="48" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#FF8A1F">2026.11.19</text><text x="48" y="162" font-size="16" font-weight="900" fill="#FFFFFF">AI풀스택 정책 간담회</text><text x="48" y="182" font-size="14" fill="#8F98C6">국회의원회관</text><path d="M195 198V236" stroke="#FF8A1F"/><circle cx="195" cy="236" r="6" fill="#FF8A1F"/></g>
+<g><rect x="384" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#3B9EFF"/><text x="402" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#3B9EFF">2026.11.28</text><text x="402" y="162" font-size="16" font-weight="900" fill="#FFFFFF">창립 회원 모집 마감</text><text x="402" y="182" font-size="14" fill="#8F98C6">임원사 · 정회원사</text><path d="M549 198V236" stroke="#3B9EFF"/><circle cx="549" cy="236" r="6" fill="#3B9EFF"/></g>
+<g><rect x="738" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#19C6B0"/><text x="756" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#19C6B0">예정</text><text x="756" y="162" font-size="16" font-weight="900" fill="#FFFFFF">창립총회</text><text x="756" y="182" font-size="14" fill="#8F98C6">일정 확정 후 공지</text><path d="M903 198V236" stroke="#19C6B0"/><circle cx="903" cy="236" r="6" fill="#19C6B0"/></g>
+<g><rect x="1092" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#8B5CF6"/><text x="1110" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#B79CFF">예정</text><text x="1110" y="162" font-size="16" font-weight="900" fill="#FFFFFF">설립허가 신청</text><text x="1110" y="182" font-size="14" fill="#8F98C6">산업통상부</text><path d="M1257 198V236" stroke="#8B5CF6"/><circle cx="1257" cy="236" r="6" fill="#8B5CF6"/></g>
+<g><rect x="1446" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#FF8A1F"/><text x="1464" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#FF8A1F">2026.11.19</text><text x="1464" y="162" font-size="16" font-weight="900" fill="#FFFFFF">AI풀스택 정책 간담회</text><text x="1464" y="182" font-size="14" fill="#8F98C6">국회의원회관</text><path d="M1611 198V236" stroke="#FF8A1F"/><circle cx="1611" cy="236" r="6" fill="#FF8A1F"/></g>
+<g><rect x="1800" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#3B9EFF"/><text x="1818" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#3B9EFF">2026.11.28</text><text x="1818" y="162" font-size="16" font-weight="900" fill="#FFFFFF">창립 회원 모집 마감</text><text x="1818" y="182" font-size="14" fill="#8F98C6">임원사 · 정회원사</text><path d="M1965 198V236" stroke="#3B9EFF"/><circle cx="1965" cy="236" r="6" fill="#3B9EFF"/></g>
+<g><rect x="2154" y="110" width="330" height="88" rx="14" fill="#0E1440" stroke="#19C6B0"/><text x="2172" y="138" font-family="Space Grotesk, sans-serif" font-size="14" fill="#19C6B0">예정</text><text x="2172" y="162" font-size="16" font-weight="900" fill="#FFFFFF">창립총회</text><text x="2172" y="182" font-size="14" fill="#8F98C6">일정 확정 후 공지</text><path d="M2319 198V236" stroke="#19C6B0"/><circle cx="2319" cy="236" r="6" fill="#19C6B0"/></g>
 </g>
 <rect x="0" y="0" width="640" height="320" fill="url(#nF)"/>
 </svg>
@@ -57,9 +58,9 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;overflow:hidden">
 <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
 <a href="{{n.href}}" class="row" style="display:grid;grid-template-columns:72px 110px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid #ECEEF6">
-<span style="font-size:12px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:{{n.bg}};color:{{n.ink}}">{{n.cat}}</span>
-<span style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#6B7393">{{n.date}}</span>
-<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px"><sc-if value="{{n.pinned}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-right:6px;padding:2px 7px;border-radius:999px;background:#FFF1E4;color:#B85A08;font-size:11px;font-weight:700;vertical-align:middle">고정</span></sc-if>{{n.title}}</span><span style="display:block;margin-top:3px;font-size:13px;color:#6B7393">{{n.sub}}</span></span>
+<span style="font-size:14px;font-weight:700;padding:5px 0;text-align:center;border-radius:999px;background:{{n.bg}};color:{{n.ink}}">{{n.cat}}</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:#6B7393">{{n.date}}</span>
+<span style="min-width:0"><span style="display:block;font-weight:900;font-size:16px"><sc-if value="{{n.pinned}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-right:6px;padding:2px 7px;border-radius:999px;background:#FFF1E4;color:#B85A08;font-size:13px;font-weight:700;vertical-align:middle">고정</span></sc-if>{{n.title}}<sc-if value="{{n.hasFile}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#E8F2FF;color:#1F63B3;font-size:13px;font-weight:700;vertical-align:middle">첨부</span></sc-if></span><span style="display:block;margin-top:3px;font-size:14px;color:#6B7393">{{n.sub}}</span></span>
 <span style="color:#A0A6C3">›</span>
 </a>
 </sc-for>
@@ -69,12 +70,12 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 
 <aside style="flex:1 1 340px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:24px;padding:24px">
 <div style="display:flex;justify-content:space-between;align-items:center"><button type="button" onClick="{{prevM}}" aria-label="이전 달" style="width:34px;height:34px;border-radius:10px;border:1px solid #E3E6F2;background:#FFFFFF">‹</button><div style="font-weight:900;font-size:18px">{{monthLabel}}</div><button type="button" onClick="{{nextM}}" aria-label="다음 달" style="width:34px;height:34px;border-radius:10px;border:1px solid #E3E6F2;background:#FFFFFF">›</button></div>
-<div style="margin-top:16px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;color:#8A90AE;font-weight:700"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px;color:#8A90AE;font-weight:700"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
 <div style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
-<sc-for list="{{cells}}" as="d" hint-placeholder-count="35"><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Space Grotesk',sans-serif;font-size:14px;background:{{d.bg}};color:{{d.ink}};font-weight:{{d.fw}}"><span>{{d.n}}</span><span style="width:6px;height:6px;border-radius:50%;background:{{d.dot}}"></span></div></sc-for>
+<sc-for list="{{cells}}" as="d" hint-placeholder-count="35"><div style="aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Space Grotesk',sans-serif;font-size:15px;background:{{d.bg}};color:{{d.ink}};font-weight:{{d.fw}}"><span>{{d.n}}</span><span style="width:6px;height:6px;border-radius:50%;background:{{d.dot}}"></span></div></sc-for>
 </div>
-<div style="margin-top:18px;font-weight:900;font-size:15px">이 달의 일정</div>
-<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="margin-top:18px;font-weight:900;font-size:16px">이 달의 일정</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:15px">
 <sc-for list="{{evs}}" as="e" hint-placeholder-count="2"><a href="{{e.href}}" style="display:flex;gap:10px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:{{e.color}}"></span><b style="font-family:'Space Grotesk',sans-serif;width:42px">{{e.day}}</b><span>{{e.t}}</span></a></sc-for>
 <sc-if value="{{noEv}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;align-items:center;color:#6B7393"><span class="ping" style="width:10px;height:10px;border-radius:50%;background:#FF8A1F"></span>창립총회 · 설립허가 신청은 일정 확정 후 표시됩니다</div></sc-if>
 </div>
@@ -142,9 +143,10 @@ class Component extends DCLogic {
     const COL = { '행사': '#FF8A1F', '공지': '#3B9EFF', '소식': '#4F5BFF' };
     const posts = st.posts || [];
     const dateOf = (p) => (API.dateOf ? API.dateOf(p) : (p.date_label || ''));
+    const hasFile = (n) => (Array.isArray(n.attachments) && n.attachments.some((a) => a && a.url)) || !!n.attachment_url;
     const items = posts.filter((n) => st.cat === '전체' || n.category === st.cat).map((n) => ({
       cat: n.category, date: dateOf(n), title: n.title || '', sub: n.summary || '',
-      pinned: !!n.pinned, href: '/NewsPost.dc.html?id=' + encodeURIComponent(n.id),
+      pinned: !!n.pinned, hasFile: hasFile(n), href: '/NewsPost.dc.html?id=' + encodeURIComponent(n.id),
       bg: (CS[n.category] || CS['소식'])[0], ink: (CS[n.category] || CS['소식'])[1]
     }));
     const cats = ['전체', '공지', '소식', '행사'].map((x) => ({ label: x === '전체' ? '전체' : x === '공지' ? '공지사항' : x === '소식' ? '협회 소식·보도자료' : '행사 일정', cls: st.cat === x ? 'tab on' : 'tab', pick: () => this.setState({ cat: x }) }));

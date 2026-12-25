@@ -28,8 +28,8 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <dc-import name="SiteNav" active="fullstack" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:24px 0 56px">
 <div style="flex:1 1 420px;min-width:0">
-<div style="font-size:13px;color:#8FA2FF">홈 › K-AI 풀스택</div>
-<div style="margin-top:22px;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#3B9EFF">K-AI FULL STACK</div>
+<div style="font-size:14px;color:#8FA2FF">홈 › K-AI 풀스택</div>
+<div style="margin-top:22px;font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#3B9EFF">K-AI FULL STACK</div>
 <h1 style="margin:12px 0 0;font-size:clamp(36px,4vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.02em">칩에서 서비스까지,<br>다섯 계층이 하나로</h1>
 <p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:520px">국산 기술을 반도체 · 인프라 · 파운데이션 모델 · 데이터·보안 · 도메인 서비스의 단일 공급망으로 묶고, 계층 사이의 연동을 표준으로 검증합니다.</p>
 </div>
@@ -44,7 +44,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <g class="xs x5"><polygon points="-60,0 0,30 0,42 -60,12" fill="#E06F0A"/><polygon points="0,30 60,0 60,12 0,42" fill="#B85A08"/><polygon points="0,-30 60,0 0,30 -60,0" fill="#FF8A1F"/></g>
 <circle class="pu" cx="0" cy="100" r="4" fill="#FFFFFF"/><circle class="pu" cx="0" cy="100" r="3" fill="#FFFFFF" style="animation-delay:-1.2s"/>
 </g>
-<g font-size="14" font-weight="700" fill="#FFFFFF">
+<g font-size="15" font-weight="700" fill="#FFFFFF">
 <g class="xl"><path d="M300 76h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="76" r="4" fill="#FF8A1F"/><text x="352" y="81">L5 도메인 서비스</text></g>
 <g class="xl" style="animation-delay:.08s"><path d="M300 118h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="118" r="4" fill="#19C6B0"/><text x="352" y="123">L4 데이터·보안</text></g>
 <g class="xl" style="animation-delay:.16s"><path d="M300 160h32" stroke="rgba(255,255,255,.4)"/><circle cx="340" cy="160" r="4" fill="#3B9EFF"/><text x="352" y="165">L3 파운데이션 모델</text></g>
@@ -64,34 +64,34 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <!-- ARCHITECTURE -->
 <section id="arch" style="padding:100px 0">
 <div class="wrap">
-<div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#4F5BFF">REFERENCE ARCHITECTURE</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#4F5BFF">REFERENCE ARCHITECTURE</div>
 <h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">K-AI Full-Stack 레퍼런스 아키텍처</h2>
 <p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275;max-width:760px">계층을 누르면 그 계층의 역할, 핵심 기술, 맡은 회원사, 이 계층을 찾는 리빙랩 트랙이 보입니다. 계층 사이에는 공통 API·데이터 인터페이스·보안·성능 기준이 흐릅니다.</p>
 <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
 <div style="flex:1 1 440px;min-width:0;background:#070B24;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:6px">
 <sc-for list="{{layers}}" as="l" hint-placeholder-count="6">
 <button type="button" class="lyr" onClick="{{l.pick}}" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:16px;border:none;background:{{l.bg}};color:#FFFFFF;transform:translateX({{l.dx}}px);opacity:{{l.op}}">
-<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;width:34px">{{l.id}}</span><span style="flex:1;font-weight:900;font-size:18px">{{l.name}}</span><span style="font-size:13px;opacity:.85">{{l.count}}곳</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;width:34px">{{l.id}}</span><span style="flex:1;font-weight:900;font-size:18px">{{l.name}}</span><span style="font-size:14px;opacity:.85">{{l.count}}곳</span>
 </button>
 <sc-if value="{{l.gap}}" hint-placeholder-val="{{ true }}"><div class="ifc" aria-hidden="true" style="height:8px;margin:0 30px;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(143,162,255,.55) 0 10px,transparent 10px 24px)"></div></sc-if>
 </sc-for>
-<div style="margin-top:10px;font-size:12px;color:#8F98C6;text-align:center">점선 = 계층 간 공통 API · 데이터 인터페이스 · 보안 · 성능 벤치마크</div>
+<div style="margin-top:10px;font-size:14px;color:#8F98C6;text-align:center">점선 = 계층 간 공통 API · 데이터 인터페이스 · 보안 · 성능 벤치마크</div>
 </div>
 <div style="flex:1.3 1 520px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:28px;padding:30px">
 <div style="display:flex;align-items:center;gap:12px"><span style="padding:6px 12px;border-radius:10px;background:{{cur.color}};color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700">{{cur.id}}</span><span style="font-size:26px;font-weight:900">{{cur.name}}</span></div>
 <p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">{{cur.desc}}</p>
-<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{cur.tech}}" as="t" hint-placeholder-count="4"><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:13px;font-weight:700;color:#2B3256">{{t}}</span></sc-for></div>
-<div style="margin-top:24px;font-size:13px;font-weight:700;color:#6B7393">맡은 회원사</div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{cur.tech}}" as="t" hint-placeholder-count="4"><span style="padding:7px 12px;border-radius:999px;background:#F1F3FA;font-size:14px;font-weight:700;color:#2B3256">{{t}}</span></sc-for></div>
+<div style="margin-top:24px;font-size:14px;font-weight:700;color:#6B7393">맡은 회원사</div>
 <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
 <sc-for list="{{cur.cos}}" as="c" hint-placeholder-count="6">
 <a href="{{c.href}}" class="lift" style="display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:64px;padding:10px 12px;border:1px solid #E3E6F2;border-radius:12px;background:#FFFFFF">
 <sc-if value="{{c.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{c.logo}}" alt="{{c.n}}" style="height:26px;max-width:120px;object-fit:contain;object-position:left"></sc-if>
-<sc-if value="{{c.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-weight:700;font-size:14px">{{c.n}}</span></sc-if>
-<span style="font-size:11px;color:{{c.tagColor}};font-weight:700">{{c.tag}}</span>
+<sc-if value="{{c.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-weight:700;font-size:15px">{{c.n}}</span></sc-if>
+<span style="font-size:13px;color:{{c.tagColor}};font-weight:700">{{c.tag}}</span>
 </a>
 </sc-for>
 </div>
-<div style="margin-top:22px;padding:14px 16px;border-radius:14px;background:#FFF4EA;font-size:14px;line-height:1.6"><b style="color:#E06F0A">이 계층을 찾는 리빙랩 트랙</b> · {{cur.tracks}}</div>
+<div style="margin-top:22px;padding:14px 16px;border-radius:14px;background:#FFF4EA;font-size:15px;line-height:1.6"><b style="color:#E06F0A">이 계층을 찾는 리빙랩 트랙</b> · {{cur.tracks}}</div>
 </div>
 </div>
 </div>
@@ -101,7 +101,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <section id="packages" style="background:#070B24;color:#FFFFFF;padding:100px 0;position:relative;overflow:hidden">
 <div class="dots" aria-hidden="true" style="position:absolute;inset:0"></div>
 <div class="wrap" style="position:relative">
-<div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#FF8A1F">K-AI PACKAGES</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#FF8A1F">K-AI PACKAGES</div>
 <h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">회원사를 조립해 만드는 산업별 통합 패키지</h2>
 <p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B9C1EA;max-width:760px">계층마다 맡은 회원사를 끼워 하나의 패키지로 공급합니다. 2027년에는 산업 특화 ‘다중 풀스택 참조 아키텍처’ 3종을 추가로 만듭니다.</p>
 <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
@@ -109,9 +109,9 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div class="lift" style="background:#0E1440;border:1px solid rgba(143,162,255,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px">
 <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:#3B4A9A">{{p.no}}</div>
 <div style="font-size:19px;font-weight:900">{{p.title}}</div>
-<div style="font-size:13px;line-height:1.6;color:#B9C1EA">{{p.desc}}</div>
+<div style="font-size:14px;line-height:1.6;color:#B9C1EA">{{p.desc}}</div>
 <div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
-<sc-for list="{{p.rows}}" as="r" hint-placeholder-count="5"><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;background:{{r.bg}};color:{{r.ink}};border:1px dashed {{r.bd}}">{{r.id}}</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;background:{{r.fill}};color:{{r.txt}}">{{r.who}}</span></div></sc-for>
+<sc-for list="{{p.rows}}" as="r" hint-placeholder-count="5"><div style="display:flex;gap:8px;align-items:stretch;min-height:30px"><span style="flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;background:{{r.bg}};color:{{r.ink}};border:1px dashed {{r.bd}}">{{r.id}}</span><span style="flex:1;display:flex;align-items:center;padding:4px 8px;border-radius:7px;font-size:14px;font-weight:700;background:{{r.fill}};color:{{r.txt}}">{{r.who}}</span></div></sc-for>
 </div>
 </div>
 </sc-for>
@@ -124,12 +124,12 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div class="wrap">
 <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1.4 1 520px;min-width:0">
-<div style="font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.2em;color:#4F5BFF">STANDARD &amp; CERTIFICATION</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.2em;color:#4F5BFF">STANDARD &amp; CERTIFICATION</div>
 <h2 style="margin:14px 0 0;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em">연동을 증명하는 표준과 인증</h2>
 <p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#4A5275">이기종 국산 기술이 함께 돌아간다는 것을 기준으로 확인하고 공인합니다. 참조표준 가이드라인은 중소·벤처 기업 누구나 무상으로 열람할 수 있습니다(정관 제4조).</p>
 <div style="margin-top:34px;position:relative">
 <div style="position:absolute;left:2%;right:2%;top:22px;height:2px;background:#C9CEEA"><span class="road"></span></div>
-<div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:13px">
+<div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:14px">
 <div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#8B5CF6;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700">1</div><div style="margin-top:10px;font-weight:900">참조표준 v1.0 제정</div><div style="margin-top:4px;color:#6B7393">2027</div></div>
 <div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#4F5BFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700">2</div><div style="margin-top:10px;font-weight:900">기술심의위원회</div><div style="margin-top:4px;color:#6B7393">분기별 심의</div></div>
 <div><div style="width:44px;height:44px;margin:0 auto;border-radius:12px;background:#3B9EFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700">3</div><div style="margin-top:10px;font-weight:900">연동 실적 시범 인증</div><div style="margin-top:4px;color:#6B7393">2027</div></div>
@@ -138,21 +138,21 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div>
 </div>
 <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
-<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#3B9EFF">성능</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">처리량 · 응답 지연 · 전성비</div></div>
-<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#19C6B0">경제성</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">총소유비용(TCO) · 전력비</div></div>
-<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#FF8A1F">신뢰성</div><div style="margin-top:6px;font-size:14px;line-height:1.6;color:#4A5275">망분리 가동 · 보안 · 가용성</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#3B9EFF">성능</div><div style="margin-top:6px;font-size:15px;line-height:1.6;color:#4A5275">처리량 · 응답 지연 · 전성비</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#19C6B0">경제성</div><div style="margin-top:6px;font-size:15px;line-height:1.6;color:#4A5275">총소유비용(TCO) · 전력비</div></div>
+<div style="padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><div style="font-weight:900;color:#FF8A1F">신뢰성</div><div style="margin-top:6px;font-size:15px;line-height:1.6;color:#4A5275">망분리 가동 · 보안 · 가용성</div></div>
 </div>
 </div>
 <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:24px">
 <div style="position:relative;width:260px;height:260px">
-<svg class="seal" viewBox="0 0 260 260" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="sealPath" d="M130 130m-104 0a104 104 0 1 1 208 0a104 104 0 1 1-208 0"/></defs><circle cx="130" cy="130" r="122" fill="none" stroke="#C9CEEA" stroke-width="2" stroke-dasharray="4 6"/><text font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" letter-spacing="5" fill="#4F5BFF"><textPath href="#sealPath">GAIFA · VERIFIED FULL-STACK · INTEROPERABILITY · </textPath></text></svg>
-<div style="position:absolute;inset:42px;border-radius:50%;background:#070B24;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 20px 50px rgba(7,11,36,.3)"><img src="/_blob/d727998a3cbfe7adb50ab04467828e3a" alt="" style="height:44px;width:auto"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em">VERIFIED</div><div style="font-size:12px;color:#B9C1EA">연동 실적 인증</div></div>
+<svg class="seal" viewBox="0 0 260 260" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="sealPath" d="M130 130m-104 0a104 104 0 1 1 208 0a104 104 0 1 1-208 0"/></defs><circle cx="130" cy="130" r="122" fill="none" stroke="#C9CEEA" stroke-width="2" stroke-dasharray="4 6"/><text font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" letter-spacing="5" fill="#4F5BFF"><textPath href="#sealPath">GAIFA · VERIFIED FULL-STACK · INTEROPERABILITY · </textPath></text></svg>
+<div style="position:absolute;inset:42px;border-radius:50%;background:#070B24;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 20px 50px rgba(7,11,36,.3)"><img src="/_blob/d727998a3cbfe7adb50ab04467828e3a" alt="" style="height:44px;width:auto"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em">VERIFIED</div><div style="font-size:14px;color:#B9C1EA">연동 실적 인증</div></div>
 </div>
-<a href="#" class="lift" style="width:100%;max-width:360px;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><span><b>참조표준 가이드라인 v1.0</b><br><span style="font-size:13px;color:#6B7393">2027 제정 후 무상 공개</span></span><span style="font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#EEF0FA;color:#4F5BFF">공개 예정</span></a>
+<a href="#" class="lift" style="width:100%;max-width:360px;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:16px;background:#FFFFFF;border:1px solid #E3E6F2"><span><b>참조표준 가이드라인 v1.0</b><br><span style="font-size:14px;color:#6B7393">2027 제정 후 무상 공개</span></span><span style="font-size:14px;font-weight:700;padding:6px 10px;border-radius:999px;background:#EEF0FA;color:#4F5BFF">공개 예정</span></a>
 </div>
 </div>
 <div style="margin-top:64px;border-radius:28px;background:#070B24;color:#FFFFFF;padding:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
-<div><div style="font-size:26px;font-weight:900">패키지는 리빙랩에서 검증됩니다</div><div style="margin-top:8px;color:#B9C1EA">현장 과제를 올리면 계층별 회원사가 팀을 꾸려 실증합니다</div></div>
+<div><div style="font-size:26px;font-weight:900">패키지는 리빙랩에서 검증됩니다</div><div style="margin-top:8px;color:#B9C1EA">현장 랩을 올리면 계층별 회원사가 팀을 꾸려 실증합니다</div></div>
 <a href="/LabIntro.dc.html" style="background:#FF8A1F;color:#1A0C00;font-weight:700;padding:15px 24px;border-radius:12px">리빙랩 둘러보기 →</a>
 </div>
 </div>

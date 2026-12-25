@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>과제 제안하기</title>
+<title>랩 제안하기</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -23,7 +23,7 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div class="wrap" style="position:relative">
 <dc-import name="SiteNav" active="lab" bg="transparent" pad-x="{{ 0 }}" hint-size="100%,84px"></dc-import>
 <div style="padding:18px 0 44px">
-<div style="font-size:13px;color:#8FA2FF"><a href="/LabIntro.dc.html">리빙랩</a> › 과제 제안하기</div>
+<div style="font-size:14px;color:#8FA2FF"><a href="/LabIntro.dc.html">리빙랩</a> › 랩 제안하기</div>
 <h1 style="margin:14px 0 0;font-size:clamp(34px,3.6vw,50px);font-weight:900;letter-spacing:-.02em">현장의 문제를 올려 주세요</h1>
 <p style="margin:12px 0 0;font-size:17px;line-height:1.7;color:#B9C1EA;max-width:680px">회원이 아니어도 무료입니다. 사무국이 확인한 뒤 보드에 공개하고, 계층별 회원사가 팀을 꾸립니다. 기업 비밀이 있으면 기관명을 가리거나 비공개로 진행할 수 있습니다.</p>
 </div>
@@ -34,43 +34,43 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 <div data-form="proposal" style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #E3E6F2;border-radius:26px;padding:32px;position:relative">
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><div><div style="height:6px;border-radius:3px;background:{{s.bar}}"></div><div style="margin-top:10px;font-size:13px;font-weight:700;color:{{s.ink}}">{{s.no}} {{s.label}}</div></div></sc-for>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><div><div style="height:6px;border-radius:3px;background:{{s.bar}}"></div><div style="margin-top:10px;font-size:14px;font-weight:700;color:{{s.ink}}">{{s.no}} {{s.label}}</div></div></sc-for>
 </div>
 
 <div style="display:{{d1}}">
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:18px">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>기관명</b><input name="org" class="fld" type="text" autocomplete="organization" placeholder="예: ○○시청, ○○제조" onChange="{{setOrg}}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>담당자 이름</b><input name="name" class="fld" type="text" autocomplete="name"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>담당자 이메일</b><input name="email" class="fld" type="email" autocomplete="email" placeholder="name@example.com"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>연락처 (선택)</b><input name="phone" class="fld" type="tel" autocomplete="tel"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>기관명</b><input name="org" class="fld" type="text" autocomplete="organization" placeholder="예: ○○시청, ○○제조" onChange="{{setOrg}}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>담당자 이름</b><input name="name" class="fld" type="text" autocomplete="name"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>담당자 이메일</b><input name="email" class="fld" type="email" autocomplete="email" placeholder="name@example.com"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>연락처 (선택)</b><input name="phone" class="fld" type="tel" autocomplete="tel"></label>
 </div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>과제명</b><input name="title" class="fld" type="text" placeholder="한 줄로 — 예: 제조 라인 비전 품질검사" onChange="{{setTitle}}"></label>
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px"><b>산업</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{inds}}" as="i" hint-placeholder-count="8"><button type="button" onClick="{{i.pick}}" style="padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid {{i.bd}};background:{{i.bg}};color:{{i.ink}}">{{i.label}}</button></sc-for></div></div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>풀고 싶은 문제</b><textarea name="problem" class="fld" rows="4" placeholder="지금 어떤 일이 어렵고, AI로 무엇이 달라지길 바라는지"></textarea></label>
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px"><b>현장 · 데이터 환경</b><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px"><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="온프레미스 필요" type="checkbox">온프레미스 필요</label><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="망분리 환경" type="checkbox">망분리 환경</label><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="클라우드 사용 가능" type="checkbox">클라우드 사용 가능</label><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="보유 데이터 있음" type="checkbox">보유 데이터 있음</label></div></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>랩명</b><input name="title" class="fld" type="text" placeholder="한 줄로 — 예: 제조 라인 비전 품질검사" onChange="{{setTitle}}"></label>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px"><b>산업</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{inds}}" as="i" hint-placeholder-count="8"><button type="button" onClick="{{i.pick}}" style="padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1.5px solid {{i.bd}};background:{{i.bg}};color:{{i.ink}}">{{i.label}}</button></sc-for></div></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>풀고 싶은 문제</b><textarea name="problem" class="fld" rows="4" placeholder="지금 어떤 일이 어렵고, AI로 무엇이 달라지길 바라는지"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px"><b>현장 · 데이터 환경</b><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:14px"><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="온프레미스 필요" type="checkbox">온프레미스 필요</label><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="망분리 환경" type="checkbox">망분리 환경</label><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="클라우드 사용 가능" type="checkbox">클라우드 사용 가능</label><label style="display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:10px;background:#F1F3FA"><input name="env" value="보유 데이터 있음" type="checkbox">보유 데이터 있음</label></div></div>
 </div>
 </div>
 
 <div style="display:{{d2}}">
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:18px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>기대 성과</b><textarea name="outcome" class="fld" rows="4" placeholder="무엇이 얼마나 좋아지면 성공인지 — 숫자가 없으면 실증 설계 때 함께 정합니다"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>기대 성과</b><textarea name="outcome" class="fld" rows="4" placeholder="무엇이 얼마나 좋아지면 성공인지 — 숫자가 없으면 실증 설계 때 함께 정합니다"></textarea></label>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>희망 시작 시기</b><select name="start" class="fld"><option>3개월 이내</option><option>6개월 이내</option><option>미정</option></select></label>
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px"><b>재원</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{funds}}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{f.pick}}" style="padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px;border:1.5px solid {{f.bd}};background:{{f.bg}};color:{{f.ink}}">{{f.label}}</button></sc-for></div></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>희망 시작 시기</b><select name="start" class="fld"><option>3개월 이내</option><option>6개월 이내</option><option>미정</option></select></label>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px"><b>재원</b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{funds}}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{f.pick}}" style="padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid {{f.bd}};background:{{f.bg}};color:{{f.ink}}">{{f.label}}</button></sc-for></div></div>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px"><b>필요할 것 같은 계층 <span style="font-weight:500;color:#8A90AE">(모르면 비워 두세요. 사무국이 함께 정합니다)</span></b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{lays}}" as="l" hint-placeholder-count="5"><button type="button" onClick="{{l.pick}}" style="padding:10px 14px;border-radius:12px;font-weight:700;font-size:13px;border:1.5px solid {{l.color}};background:{{l.bg}};color:{{l.ink}}">{{l.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px"><b>필요할 것 같은 계층 <span style="font-weight:500;color:#8A90AE">(모르면 비워 두세요. 사무국이 함께 정합니다)</span></b><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{lays}}" as="l" hint-placeholder-count="5"><button type="button" onClick="{{l.pick}}" style="padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;border:1.5px solid {{l.color}};background:{{l.bg}};color:{{l.ink}}">{{l.label}}</button></sc-for></div></div>
 </div>
 </div>
 
 <div style="display:{{d3}}">
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:18px">
-<div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><b>공개 범위</b>
-<sc-for list="{{scopes}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" style="display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:14px;border:1.5px solid {{c.bd}};background:{{c.bg}}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid {{c.bd}};display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:{{c.dot}}"></span></span><span><b>{{c.label}}</b><br><span style="font-size:13px;color:#6B7393">{{c.desc}}</span></span></button></sc-for>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><b>공개 범위</b>
+<sc-for list="{{scopes}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" style="display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:14px;border:1.5px solid {{c.bd}};background:{{c.bg}}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid {{c.bd}};display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:{{c.dot}}"></span></span><span><b>{{c.label}}</b><br><span style="font-size:14px;color:#6B7393">{{c.desc}}</span></span></button></sc-for>
 </div>
-<div style="display:flex;flex-direction:column;gap:6px;font-size:14px"><b>첨부 자료</b><span class="fld" style="color:#6B7393;border-style:dashed;padding:16px;line-height:1.6">현장 사진, 데이터 명세, 공고문 등은 접수 뒤 사무국이 보내 드리는 메일에 회신으로 보내 주세요.</span></div>
-<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6"><input name="publish_ok" data-bool="" type="checkbox" style="margin-top:4px">사무국이 확인한 뒤 선택한 범위로 보드에 공개하는 데 동의합니다. 등록과 매칭은 무료이고, 실증 비용 분담은 과제마다 따로 정합니다.</label>
-<label class="gf-consent"><input name="consent" data-bool="" type="checkbox"><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b><small>수집 항목: 기관명, 담당자 이름, 이메일, 연락처 · 목적: 과제 검토 회신과 실증 매칭 · 보유 기간: 처리 완료 후 1년. 동의하지 않으실 수 있으나, 그 경우 온라인 접수가 되지 않습니다.</small></span></label>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:15px"><b>첨부 자료</b><span class="fld" style="color:#6B7393;border-style:dashed;padding:16px;line-height:1.6">현장 사진, 데이터 명세, 공고문 등은 접수 뒤 사무국이 보내 드리는 메일에 회신으로 보내 주세요.</span></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6"><input name="publish_ok" data-bool="" type="checkbox" style="margin-top:4px">사무국이 확인한 뒤 선택한 범위로 보드에 공개하는 데 동의합니다. 등록과 매칭은 무료이고, 실증 비용 분담은 랩마다 따로 정합니다.</label>
+<label class="gf-consent"><input name="consent" data-bool="" type="checkbox"><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b><small>수집 항목: 기관명, 담당자 이름, 이메일, 연락처 · 목적: 랩 검토 회신과 실증 매칭 · 보유 기간: 처리 완료 후 1년. 동의하지 않으실 수 있으나, 그 경우 온라인 접수가 되지 않습니다.</small></span></label>
 <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="gf-hp">
 </div>
 </div>
@@ -79,9 +79,9 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 <div style="margin-top:28px;text-align:center;padding:30px 0">
 <div class="pop" style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:#19C6B0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900">✓</div>
 <h2 style="margin:18px 0 0;font-size:26px;font-weight:900">제안이 접수되었습니다</h2>
-<p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#4A5275">사무국이 확인한 뒤 연락드립니다. 공개 범위와 필요 계층을 확정하면 보드의 ‘팀 모집’ 단계에 올라갑니다.</p>
-<div style="margin:24px auto 0;max-width:520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;font-weight:700"><div style="padding:12px;border-radius:12px;background:#E9FAF7;color:#0D7D70">✓ 접수</div><div style="padding:12px;border-radius:12px;background:#F1F3FA">사무국 검토</div><div style="padding:12px;border-radius:12px;background:#F1F3FA">보드 공개 · 팀 모집</div></div>
-<a href="/LivingLab.dc.html" style="display:inline-block;margin-top:24px;background:#070B24;color:#FFFFFF;font-weight:700;padding:13px 20px;border-radius:12px">실증 과제 보드 보기</a>
+<p style="margin:10px 0 0;font-size:16px;line-height:1.7;color:#4A5275">사무국이 확인한 뒤 연락드립니다. 공개 범위와 필요 계층을 확정하면 보드의 ‘팀 모집’ 단계에 올라갑니다.</p>
+<div style="margin:24px auto 0;max-width:520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px;font-weight:700"><div style="padding:12px;border-radius:12px;background:#E9FAF7;color:#0D7D70">✓ 접수</div><div style="padding:12px;border-radius:12px;background:#F1F3FA">사무국 검토</div><div style="padding:12px;border-radius:12px;background:#F1F3FA">보드 공개 · 팀 모집</div></div>
+<a href="/LivingLab.dc.html" style="display:inline-block;margin-top:24px;background:#070B24;color:#FFFFFF;font-weight:700;padding:13px 20px;border-radius:12px">랩 보드 보기</a>
 </div>
 </sc-if>
 
@@ -95,17 +95,17 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:po
 </div>
 
 <aside style="flex:1 1 340px;min-width:0;position:relative">
-<div style="font-size:13px;font-weight:700;color:#6B7393;margin-bottom:12px">보드에 이렇게 보입니다</div>
+<div style="font-size:14px;font-weight:700;color:#6B7393;margin-bottom:12px">보드에 이렇게 보입니다</div>
 <div class="float" style="background:#FFFFFF;border:1px solid #E3E6F2;border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(11,16,48,.12);display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">{{indLabel}}</span><span style="font-size:11px;font-weight:700;color:#8F68FF">① 팀 모집</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1F3FA;color:#2B3256">{{indLabel}}</span><span style="font-size:13px;font-weight:700;color:#8F68FF">① 팀 모집</span></div>
 <div style="font-size:16px;font-weight:900;line-height:1.4">{{titleShow}}</div>
-<div style="font-size:12px;color:#6B7393">{{orgShow}}</div>
+<div style="font-size:14px;color:#6B7393">{{orgShow}}</div>
 <div style="display:flex;flex-direction:column;gap:3px">
-<sc-for list="{{preview}}" as="p" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:700;background:{{p.bg}};border:1.5px {{p.line}} {{p.bd}};color:{{p.ink}}"><span>{{p.lbl}}</span><span>{{p.state}}</span></div></sc-for>
+<sc-for list="{{preview}}" as="p" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;background:{{p.bg}};border:1.5px {{p.line}} {{p.bd}};color:{{p.ink}}"><span>{{p.lbl}}</span><span>{{p.state}}</span></div></sc-for>
 </div>
-<div style="font-size:12px;font-weight:700;color:#E06F0A">{{footShow}}</div>
+<div style="font-size:14px;font-weight:700;color:#E06F0A">{{footShow}}</div>
 </div>
-<div style="margin-top:16px;padding:16px;border-radius:14px;background:#070B24;color:#C9D0F5;font-size:13px;line-height:1.7">재원: <b style="color:#FFFFFF">{{fundLabel}}</b><br>공개 범위: <b style="color:#FFFFFF">{{scopeLabel}}</b></div>
+<div style="margin-top:16px;padding:16px;border-radius:14px;background:#070B24;color:#C9D0F5;font-size:14px;line-height:1.7">재원: <b style="color:#FFFFFF">{{fundLabel}}</b><br>공개 범위: <b style="color:#FFFFFF">{{scopeLabel}}</b></div>
 </aside>
 </div>
 </section>
@@ -120,7 +120,7 @@ class Component extends DCLogic {
     const API = window.GAIFA_API; const st = this.state;
     if (!API || st.pBusy) return;
     const f = API.collect(e.target.closest('[data-form]'));
-    if (st.step === 1 && API.missing(f, ['org', 'name', 'email', 'title', 'problem']).length) { this.setState({ pErr: '기관명, 담당자 이름, 올바른 이메일, 과제명, 풀고 싶은 문제를 입력해 주세요.' }); return; }
+    if (st.step === 1 && API.missing(f, ['org', 'name', 'email', 'title', 'problem']).length) { this.setState({ pErr: '기관명, 담당자 이름, 올바른 이메일, 랩명, 풀고 싶은 문제를 입력해 주세요.' }); return; }
     if (st.step < 3) { this.setState({ step: st.step + 1, pErr: '' }); return; }
     if (f.consent !== true) { this.setState({ pErr: '개인정보 수집·이용에 동의해 주세요.' }); return; }
     if (st.scope !== 'private' && f.publish_ok !== true) { this.setState({ pErr: '보드 공개에 동의하거나, 공개 범위를 ‘비공개’로 바꿔 주세요.' }); return; }
@@ -139,12 +139,12 @@ class Component extends DCLogic {
     const inds = ['제조', '공공', '의료', '물류', '에너지', '데이터센터', '산업안전', '기타'].map((x) => ({ label: x, bg: st.ind === x ? '#070B24' : '#FFFFFF', bd: st.ind === x ? '#070B24' : '#E3E6F2', ink: st.ind === x ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ ind: x }) }));
     const funds = ['자체 예산', '정부 실증사업', '미정'].map((x) => ({ label: x, bg: st.fund === x ? '#070B24' : '#FFFFFF', bd: st.fund === x ? '#070B24' : '#E3E6F2', ink: st.fund === x ? '#FFFFFF' : '#2B3256', pick: () => this.setState({ fund: x }) }));
     const lays = ['L5', 'L4', 'L3', 'L2', 'L1'].map((id) => { const on = st.lays.includes(id); return { label: NM[id], color: COL[id], bg: on ? COL[id] : '#FFFFFF', ink: on ? '#FFFFFF' : COL[id], pick: () => this.setState({ lays: on ? st.lays.filter((x) => x !== id) : st.lays.concat(id) }) }; });
-    const SC = [['open', '전체 공개', '기관명과 과제를 모두 공개합니다'], ['anon', '기관명 비공개', '과제는 공개하고 기관명은 가립니다'], ['private', '비공개', '보드에 올리지 않고 사무국이 직접 매칭합니다']];
+    const SC = [['open', '전체 공개', '기관명과 랩을 모두 공개합니다'], ['anon', '기관명 비공개', '랩은 공개하고 기관명은 가립니다'], ['private', '비공개', '보드에 올리지 않고 사무국이 직접 매칭합니다']];
     const scopes = SC.map((c) => ({ label: c[1], desc: c[2], bd: st.scope === c[0] ? '#4F5BFF' : '#E3E6F2', bg: st.scope === c[0] ? '#F3F4FF' : '#FFFFFF', dot: st.scope === c[0] ? '#4F5BFF' : 'transparent', pick: () => this.setState({ scope: c[0] }) }));
     const preview = ['L5', 'L4', 'L3', 'L2', 'L1'].map((id) => st.lays.includes(id)
       ? { lbl: NM[id], state: '모집', bg: COL[id] + '14', bd: COL[id], line: 'dashed', ink: COL[id] }
       : { lbl: NM[id], state: '—', bg: 'transparent', bd: '#E3E6F2', line: 'dashed', ink: '#B4B9D0' });
-    const orgShow = st.scope === 'anon' ? '[기관명 비공개]' : st.scope === 'private' ? '비공개 과제 — 보드에 표시되지 않음' : (st.org || '[기관명]');
+    const orgShow = st.scope === 'anon' ? '[기관명 비공개]' : st.scope === 'private' ? '비공개 랩 — 보드에 표시되지 않음' : (st.org || '[기관명]');
     return {
       steps, inds, funds, lays, scopes, preview,
       d1: st.step === 1 ? 'block' : 'none', d2: st.step === 2 ? 'block' : 'none', d3: st.step === 3 ? 'block' : 'none', done: st.step === 4, showNav: st.step < 4,
@@ -154,7 +154,7 @@ class Component extends DCLogic {
       next: (e) => this.goNext(e),
       setTitle: (e) => this.setState({ title: e.target.value }),
       setOrg: (e) => this.setState({ org: e.target.value }),
-      indLabel: st.ind, titleShow: st.title || '[과제명]', orgShow,
+      indLabel: st.ind, titleShow: st.title || '[랩명]', orgShow,
       footShow: st.lays.length ? '계층 ' + st.lays.length + '개 모집 중' : '필요 계층은 사무국과 함께 정합니다',
       fundLabel: st.fund, scopeLabel: (SC.find((c) => c[0] === st.scope) || SC[0])[1]
     };
